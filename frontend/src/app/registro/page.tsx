@@ -96,7 +96,7 @@ function RegistroContent() {
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [registroError, setRegistroError] = useState<string | null>(null)
-  const { grupo } = useTenant()
+  const { grupo, grupos } = useTenant()
 
   const { register, handleSubmit, watch, control, setValue, formState: { errors }, trigger } = useForm<z.infer<typeof registroSchema>>({
     resolver: zodResolver(registroSchema) as never,
@@ -528,12 +528,19 @@ function RegistroContent() {
                         <label className="flex items-center gap-2 font-bold dark:text-dclr2 text-[1em]">
                           <input type="radio" value={grupo.nombre} checked readOnly {...register('perteneceNuaMana')} /> {grupo.nombre}
                         </label>
-                      ) : (
-                        ['Grupo Guía Scout San Francisco', 'Grupo Guías y Scouts Nua Mana', 'Otro'].map(g => (
+                      ) : (grupos && grupos.length > 0) ? (
+                        [...grupos.map(g => g.nombre), 'Otro'].map(g => (
                           <label key={g} className="flex items-center gap-2 font-bold dark:text-dclr2 text-[1em]">
                             <input type="radio" value={g} {...register('perteneceNuaMana')} /> {g}
                           </label>
                         ))
+                      ) : (
+                        <input
+                          type="text"
+                          placeholder="Nombre del Grupo Scout"
+                          {...register('perteneceNuaMana')}
+                          className={inputStyle}
+                        />
                       )}
                     </div>
                   </div>

@@ -1,0 +1,39 @@
+# Supabase configuration for Distritos_Guias_Scouts (Instancia aislada Multi-Tenant)
+project_id = "distritos-scouts-local"
+
+[api]
+enabled = true
+port = 54521
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54522
+shadow_port = 54520
+major_version = 15
+
+[studio]
+enabled = true
+port = 54523
+
+[inbucket]
+enabled = true
+port = 54524
+
+[storage]
+enabled = true
+file_size_limit = "50mb"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000", "http://*.localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = true

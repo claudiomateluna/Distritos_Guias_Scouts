@@ -1,0 +1,117 @@
+'use client'
+
+import React, { createContext, useContext, useState, useEffect } from 'react'
+import type { Distrito, Grupo } from '@/types'
+import { supabase } from '@/lib/supabase'
+
+interface TenantContextType {
+  isDistrito: boolean
+  subdomain: string | null
+  distrito: Distrito | null
+  grupo: Grupo | null
+  grupos: Grupo[]
+  loading: boolean
+}
+
+const TenantContext = createContext<TenantContextType>({
+  isDistrito: true,
+  subdomain: null,
+  distrito: null,
+  grupo: null,
+  grupos: [],
+  loading: true,
+})
+
+export function TenantProvider({
+  children,
+  initialSubdomain,
+}: {
+  children: React.ReactNode
+  initialSubdomain?: string | null
+}) {
+  const [subdomain, setSubdomain] = useState<string | null>(initialSubdomain || null)
+  const [distrito, setDistrito] = useState<Distrito | null>(null)
+  const [grupo, setGrupo] = useState<Grupo | null>(null)
+  const [grupos, setGrupos] = useState<Grupo[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let detectedSubdomain: string | null = initialSubdomain || null
+
+    if (!detectedSubdomain && typeof window !== 'undefined') {
+      const hostname = window.location.hostname
+      const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
+      const rootHost = rootDomain.split(':')[0]
+
+      if (hostname.endsWith('.localhost')) {
+        detectedSubdomain = hostname.replace('.localhost', '')
+      } else if (hostname.endsWith(`.${rootHost}`)) {
+        detectedSubdomain = hostname.replace(`.${rootHost}`, '')
+      }
+
+      if (detectedSubdomain === 'www' || detectedSubdomain === '') {
+        detectedSubdomain = null
+      }
+    }
+
+    setSubdomain(detectedSubdomain)
+
+    async function loadTenantData() {
+      try {
+        const { data: distData } = await supabase
+          .from('distritos')
+          .select('*')
+          .limit(1)
+          .maybeSingle()
+
+        if (distData) {
+          setDistrito(distData)
+        }
+
+        const { data: gruposData } = await supabase
+          .from('grupos')
+          .select('*')
+          .eq('activo', true)
+          .order('nombre')
+
+        if (gruposData) {
+          setGrupos(gruposData)
+        }
+
+        if (detectedSubdomain && gruposData) {
+          const matchedGrupo = gruposData.find(
+            (g) => g.subdominio.toLowerCase() === detectedSubdomain?.toLowerCase()
+          ) || null
+          setGrupo(matchedGrupo)
+        } else {
+          setGrupo(null)
+        }
+      } catch (err) {
+        console.error('Error cargando datos de tenant:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadTenantData()
+  }, [initialSubdomain])
+
+  const isDistrito = !subdomain || !grupo
+
+  return (
+    <TenantContext.Provider
+      value={{
+        isDistrito,
+        subdomain,
+        distrito,
+        grupo,
+        grupos,
+        loading,
+      }}
+    >
+      {children}
+    </TenantContext.Provider>
+  )
+}
+
+export const useTenant = () => useContext(TenantContext)

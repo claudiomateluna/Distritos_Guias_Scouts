@@ -1,0 +1,186 @@
+# Guía Definitiva de Despliegue Multi-Tenant en Dokploy (VPS) ⚜️
+
+Esta guía detalla paso a paso cómo desplegar la plataforma **`Distritos_Guias_Scouts`** en un servidor VPS económico ($4 a $7 USD/mes) utilizando **Dokploy**, con soporte para **subdominios dinámicos ilimitados** (`grupo1.distritolagranja.cl`, `grupo2.distritolagranja.cl`, etc.) y certificados SSL automáticos Wildcard de Let's Encrypt.
+
+---
+
+## 🏛️ 1. Arquitectura Multi-Tenant
+
+A diferencia de levantar un contenedor y una base de datos por cada grupo (lo cual saturaría la memoria RAM de cualquier VPS en pocos grupos), **`Distritos_Guias_Scouts`** utiliza una arquitectura de **Tenant Discriminator (Inquilino Único Compartido)**:
+
+```mermaid
+graph TD
+    Client[Navegador / PWA] --> Traefik[Traefik Proxy Dokploy]
+    Traefik -->|distritolagranja.cl| Apex[Portal de Distrito Next.js]
+    Traefik -->|*.distritolagranja.cl| Group[Portal de Grupo Next.js]
+    Apex --> NextApp[Contenedor Next.js 16 App Router]
+    Group --> NextApp
+    NextApp -->|RLS + grupo_id| SupaDB[(PostgreSQL / Supabase)]
+```
+
+### Ventajas Técnicas:
+1. **Consumo mínimo de recursos:** Un solo contenedor Next.js (~150 MB RAM) y una sola instancia PostgreSQL (~350 MB RAM) pueden albergar 20, 50 o más grupos scouts del distrito sin costo adicional.
+2. **Cero reconfiguración por cada grupo nuevo:** Al añadir un nuevo grupo a la tabla `public.grupos` en la base de datos, el subdominio funciona **al instante** sin tener que reiniciar servidores, modificar Traefik ni re-desplegar la aplicación.
+3. **Aislamiento de seguridad total:** Las políticas de Row Level Security (RLS) en PostgreSQL garantizan que los dirigentes, guiadoras y miembros de un grupo solo tengan acceso a los datos de su propio `grupo_id`.
+
+---
+
+## 📋 2. Requisitos Previos
+
+1. **Dominio Propio del Distrito:** Un dominio registrado (ej. `distritolagranja.cl` en NIC Chile o cualquier registrador).
+2. **Cuenta Gratuita en Cloudflare:** Usaremos Cloudflare como DNS para emitir el certificado Wildcard SSL (`*.distritolagranja.cl`) mediante el desafío DNS-01 de Let's Encrypt.
+3. **Servidor VPS:**
+   - **Recomendados:** Hetzner Cloud (CPX11 o CPX21), Contabo, DigitalOcean o Linode.
+   - **Especificaciones mínimas:** 2 vCPU, 4 GB de RAM, 40 GB de disco SSD/NVMe, Ubuntu 22.04 / 24.04 LTS.
+
+---
+
+## ☁️ 3. Configuración de DNS en Cloudflare
+
+1. Agrega tu dominio a Cloudflare y cambia los nameservers en tu proveedor de dominio (ej. en NIC Chile pon los 2 nameservers que te dé Cloudflare).
+2. En el panel de Cloudflare, ve a **DNS** -> **Records** y crea los siguientes registros:
+
+| Tipo | Nombre | Contenido / Destino | Proxy Status | Propósito |
+| :--- | :--- | :--- | :--- | :--- |
+| **A** | `@` | `IP_DE_TU_VPS` | **DNS only (Gris)** | Dominio principal de distrito (`distritolagranja.cl`) |
+| **A** | `*` | `IP_DE_TU_VPS` | **DNS only (Gris)** | Wildcard para todos los subdominios de grupo |
+
+> [!IMPORTANT]
+> Deja el estado en **DNS Only (nube gris)** para que Traefik pueda validar el desafío de certificados SSL directamente con Let's Encrypt sin interferencia de proxies intermediarios.
+
+3. **Crear Token de API en Cloudflare para Let's Encrypt:**
+   - En Cloudflare, ve a tu Perfil -> **API Tokens** -> **Create Token**.
+   - Usa la plantilla **Edit zone DNS**.
+   - En **Zone Resources**, selecciona `Include` -> `Specific zone` -> Tu dominio (`distritolagranja.cl`).
+   - Genera el token y copia el secreto (ej: `AbC123...`).
+
+---
+
+## 🚀 4. Instalación de Dokploy en el Servidor VPS
+
+Conéctate a tu VPS mediante SSH:
+
+```bash
+ssh root@IP_DE_TU_VPS
+```
+
+Ejecuta el script oficial de instalación de Dokploy en un solo comando:
+
+```bash
+curl -sSL https://dokploy.com/install.sh | sh
+```
+
+Al terminar, accede a `http://IP_DE_TU_VPS:3000` en tu navegador y crea la cuenta de superadministrador de Dokploy.
+
+---
+
+## 🔒 5. Configurar Certificado SSL Wildcard en Dokploy (Traefik)
+
+Para que todos los subdominios presentes y futuros (`*.distritolagranja.cl`) tengan HTTPS automático con candado verde:
+
+1. En el panel lateral de Dokploy, entra en **Settings** -> **Traefik**.
+2. En la sección de variables de entorno de Traefik, agrega el token de Cloudflare:
+   ```env
+   CF_DNS_API_TOKEN=TU_TOKEN_DE_CLOUDFLARE_AQUI
+   ```
+3. En la sección de **Certificates Resolvers** de Traefik, configura el desafío DNS:
+   ```yaml
+   certificatesResolvers:
+     letsencrypt:
+       acme:
+         email: tu-email@distritolagranja.cl
+         storage: /etc/dokploy/traefik/acme.json
+         dnsChallenge:
+           provider: cloudflare
+           resolvers:
+             - "1.1.1.1:53"
+             - "8.8.8.8:53"
+   ```
+4. Guarda y reinicia Traefik desde el botón de Dokploy.
+
+---
+
+## 🗄️ 6. Desplegar Supabase en Dokploy
+
+1. En Dokploy, haz clic en **Create Project** (ej: `Distrito La Granja`).
+2. En **Services**, haz clic en **Compose** o **Open Source Templates** y selecciona **Supabase**.
+3. Despliega el template con un solo clic.
+4. Una vez desplegado, entra a la base de datos PostgreSQL e importa el archivo consolidado:
+   - Archivo: `supabase/schema.sql` (o `supabase/migrations/00000000000000_initial_schema.sql`).
+   - Opcional: ejecuta `supabase/seed.sql` para tener los grupos iniciales de prueba.
+
+---
+
+## 🌐 7. Desplegar la Aplicación Next.js PWA en Dokploy
+
+1. En tu proyecto de Dokploy, haz clic en **Create Service** -> **Application**.
+2. **Origen del Código:** Conecta tu repositorio Git (`Distritos_Guias_Scouts`).
+3. **Build Settings:**
+   - **Build Type:** `Dockerfile`
+   - **Dockerfile Path:** `frontend/Dockerfile`
+   - **Context Path:** `frontend`
+4. **Dominios y Enrutamiento (Traefik):**
+   - Agrega tu dominio apex y el wildcard:
+     - `distritolagranja.cl`
+     - `*.distritolagranja.cl`
+   - **Certificate Resolver:** Selecciona `letsencrypt`.
+   - **Port:** `3000`.
+5. **Variables de Entorno (Environment Variables):**
+   Configura las siguientes variables en Dokploy:
+   ```env
+   NODE_ENV=production
+   NEXT_PUBLIC_ROOT_DOMAIN=distritolagranja.cl
+   NEXT_PUBLIC_SITE_URL=https://distritolagranja.cl
+   NEXT_PUBLIC_SUPABASE_URL=https://supabase.distritolagranja.cl
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
+   SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key
+   NEXT_PUBLIC_AUTH_DOMAIN=distritolagranja.cl
+   RESEND_API_KEY=re_tu_api_key_de_resend
+   RESEND_FROM_EMAIL=notificaciones@distritolagranja.cl
+   ```
+6. Haz clic en **Deploy**. Dokploy compilará el Dockerfile multi-etapa optimizado (`standalone`) y levantará el contenedor en menos de 3 minutos.
+
+---
+
+## 🧪 8. Pruebas Locales en tu Computadora (Desarrollo)
+
+Para probar los subdominios en tu máquina local sin necesidad de comprar dominios ni VPS:
+
+1. Abre el bloc de notas como Administrador y edita el archivo:
+   `C:\Windows\System32\drivers\etc\hosts`
+2. Añade las siguientes líneas al final:
+   ```text
+   127.0.0.1 localhost
+   127.0.0.1 sanfrancisco.localhost
+   127.0.0.1 nuamana.localhost
+   ```
+3. Guarda el archivo.
+4. En el frontend de `Distritos_Guias_Scouts`:
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+5. Abre en tu navegador:
+   - `http://localhost:3000` -> Verás el **Portal de Distrito** (Directorio de grupos, comisiones de rama, actividades distritales).
+   - `http://sanfrancisco.localhost:3000` -> Verás el **Sitio Oficial del Grupo San Francisco** con su propia identidad, colores, blog e inicio de sesión.
+   - `http://nuamana.localhost:3000` -> Verás el **Sitio Oficial del Grupo Nua Mana**.
+
+---
+
+## ➕ 9. ¿Cómo agregar un nuevo Grupo Scout al Distrito?
+
+¡No necesitas tocar Dokploy ni re-compilar la aplicación! Solo inserta una fila en la tabla `public.grupos` en Supabase:
+
+```sql
+INSERT INTO public.grupos (distrito_id, nombre, slug, subdominio, activo, configuracion)
+VALUES (
+    'd1000000-0000-0000-0000-000000000001',
+    'Grupo Guía Scout San Juan Bautista',
+    'san-juan-bautista',
+    'sanjuan',
+    true,
+    '{"nombre_corto": "San Juan", "slogan": "Siempre Adelante", "colores": {"primario": "#1d4ed8", "secundario": "#f59e0b"}}'::jsonb
+);
+```
+
+En ese mismo instante, `https://sanjuan.distritolagranja.cl` estará disponible con su propia plataforma activa.

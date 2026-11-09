@@ -1,0 +1,145 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import * as z from 'zod'
+import { supabase } from '@/lib/supabase'
+import Link from 'next/link'
+import SecondaryHeader from '@/components/SecondaryHeader'
+import { validarRut } from '@/lib/validation-utils'
+import { useTenant } from '@/contexts/TenantContext'
+
+const loginSchema = z.object({
+  rut: z.string().min(8, 'RUT inválido').refine(validarRut, { message: 'RUT inválido' }),
+  password: z.string().min(6, 'Mínimo 6 caracteres'),
+})
+
+type LoginFormData = z.infer<typeof loginSchema>
+
+export default function LoginPage() {
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [setupSuccess, setSetupSuccess] = useState(false)
+  const { grupo, isDistrito, distrito } = useTenant()
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      if (params.get('setup') === 'success') {
+        setSetupSuccess(true)
+      }
+    }
+  }, [])
+
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  })
+
+  const onSubmit = async (data: LoginFormData) => {
+    setLoading(true)
+    setError(null)
+    try {
+      const authDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN || 'distrito.internal'
+      const emailAlias = `${data.rut.toLowerCase()}@${authDomain}`
+
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email: emailAlias,
+        password: data.password,
+      })
+
+      if (authError) throw authError
+
+      window.location.href = '/panel' 
+    } catch {
+      setError('Credenciales inválidas. Verifica tu RUT y contraseña.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-clr1 dark:bg-dclr1 font-body transition-colors">
+      <SecondaryHeader />
+      
+      <main className="max-w-[1080px] mx-auto px-6 py-32 flex justify-center">
+        <div className="w-full max-w-md bg-clr1 dark:bg-dclr1 rounded-[3rem] p-10 shadow-2xl border border-clr7 dark:border-dclr7 animate-in fade-in zoom-in duration-700">
+          
+          <div className="text-center mb-10">
+            <div className="inline-block p-4 bg-clr4 dark:bg-dclr4 rounded-full mb-4 shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-clr1 dark:text-dclr1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h1 className="text-2xl font-black font-display text-clr4 dark:text-dclr4 uppercase leading-tight">
+              {grupo ? grupo.nombre : (distrito?.nombre || 'Distrito Guía y Scout')}
+            </h1>
+            <p className="text-clr2 dark:text-dclr2 text-xs font-bold uppercase tracking-widest mt-3 italic">
+              {grupo ? 'Iniciar Sesión en el Grupo' : 'Acceso al Portal de Distrito'}
+            </p>
+          </div>
+
+          {setupSuccess && (
+            <div className="mb-6 p-4 rounded-2xl bg-green-500/10 border border-green-500/30 text-green-700 dark:text-green-400 text-[0.85em] text-center font-bold">
+              🎉 ¡Instalación completada exitosamente! Ingresa ahora con tu R.U.T. y contraseña recién creados.
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <div>
+              <label className="block text-[0.8em] font-black uppercase tracking-widest text-clr4 dark:text-dclr4 mb-2 ml-4">R.U.N. de Usuario</label>
+              <input 
+                type="text" 
+                {...register('rut')} 
+                placeholder="12345678-9"
+                onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                  let v = e.currentTarget.value.toUpperCase().replace(/[^0-9K]/g, ''); 
+                  if (v.length > 1) v = v.slice(0, -1) + '-' + v.slice(-1); 
+                  e.currentTarget.value = v;
+                }}
+                className="w-full bg-clr1 dark:bg-dclr1 border-2 border-transparent border-clr7 dark:border-dclr7 focus:border-clr6 dark:focus:border-dclr6 rounded-2xl p-4 text-clr2 dark:text-dclr2 outline-none transition-all font-bold text-lg text-center tracking-widest shadow-inner placeholder:text-clr3/50 dark:placeholder:text-dclr3/50" 
+              />
+              {errors.rut && <p className="text-clr7 dark:text-dclr7 text-[0.8em] mt-2 ml-4 font-black uppercase tracking-wider">{errors.rut.message}</p>}
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-2 ml-4">
+                <label className="text-[0.8em] font-black uppercase tracking-widest text-clr4 dark:text-dclr4">Contraseña</label>
+                <Link href="/recuperar-contrasena" className="text-[0.75em] text-clr3 dark:text-dclr3 hover:text-clr4 font-bold tracking-wider uppercase transition-colors">¿Olvidaste tu contraseña?</Link>
+              </div>
+              <input 
+                type="password" 
+                {...register('password')} 
+                className="w-full bg-clr1 dark:bg-dclr1 border-2 border-transparent border-clr7 dark:border-dclr7 focus:border-clr6 dark:focus:border-dclr6 rounded-2xl p-4 text-clr2 dark:text-dclr2 outline-none transition-all font-bold text-lg tracking-widest shadow-inner" 
+              />
+              {errors.password && <p className="text-clr7 dark:text-dclr7 text-[0.8em] mt-2 ml-4 font-black uppercase tracking-wider">{errors.password.message}</p>}
+            </div>
+
+            {error && (
+              <div className="p-4 bg-clr7/20 dark:bg-dclr7/20 border-2 border-clr7 dark:border-dclr7 rounded-2xl text-clr7 dark:text-dclr7 text-[0.8em] font-black text-center uppercase tracking-wide">
+                {error}
+              </div>
+            )}
+
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="w-full bg-clr4 dark:bg-dclr4 hover:bg-clr6 dark:hover:bg-dclr6 text-clr1 dark:text-dclr1 font-black font-display py-5 rounded-2xl transition-all shadow-xl hover:shadow-2xl uppercase tracking-widest text-lg disabled:opacity-50"
+            >
+              {loading ? 'Entrando...' : 'Ingresar'}
+            </button>
+          </form>
+
+          <div className="mt-8 text-center pt-6 border-t border-clr7/30">
+            <Link 
+              href="/setup" 
+              className="text-[0.75em] text-clr3 dark:text-dclr3 hover:text-clr4 font-bold uppercase tracking-wider transition-colors block mb-2"
+            >
+              ¿Primera instalación? Asistente Inicial (/setup) ⚜️
+            </Link>
+          </div>
+        </div>
+      </main>
+    </div>
+  )
+}

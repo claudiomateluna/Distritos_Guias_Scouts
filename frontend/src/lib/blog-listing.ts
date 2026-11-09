@@ -93,6 +93,7 @@ export interface BlogArticleRow {
   titulo: string;
   extracto: string | null;
   imagen_destacada: string | null;
+  grupo_id?: string | null;
   articulo_categorias: Array<{ categoria_id: number | null; categorias: CategoriaRow | null }> | null;
 }
 
@@ -108,9 +109,9 @@ const LINKED_CATS = 'articulo_categorias(categoria_id, categorias(id, nombre, sl
 const LINKED_CATS_INNER = 'articulo_categorias!inner(categoria_id, categorias(id, nombre, slug, parent_id))';
 
 /** Only the columns the grid renders — `contenido`/`metadata` would bloat the SSR payload for nothing. */
-export const BLOG_LISTING_SELECT = `id, slug, titulo, extracto, imagen_destacada, ${LINKED_CATS}`;
+export const BLOG_LISTING_SELECT = `id, slug, titulo, extracto, imagen_destacada, grupo_id, ${LINKED_CATS}`;
 
-export function buildListingQuery(client: SupabaseClient, filters: BlogFilters, pageNum: number) {
+export function buildListingQuery(client: SupabaseClient, filters: BlogFilters, pageNum: number, grupoId?: string | null) {
   const selectStr = filters.category !== 'todas'
     ? `id, slug, titulo, extracto, imagen_destacada, ${LINKED_CATS_INNER}`
     : BLOG_LISTING_SELECT;
@@ -121,6 +122,14 @@ export function buildListingQuery(client: SupabaseClient, filters: BlogFilters, 
     .eq('estado', 'publicado')
     .order('created_at', { ascending: false })
     .order('id', { ascending: true });
+
+  if (grupoId) {
+    query = query.or(`grupo_id.eq.${grupoId},grupo_id.is.null`);
+  }
+
+  if (grupoId) {
+    query = query.or(`grupo_id.eq.${grupoId},grupo_id.is.null`);
+  }
 
   if (filters.q) {
     query = query.or(`titulo.ilike.%${filters.q}%,extracto.ilike.%${filters.q}%`);

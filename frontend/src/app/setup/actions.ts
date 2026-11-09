@@ -15,98 +15,83 @@ function getAdminClient() {
 
 export interface FirstRunStatus {
   isFirstRun: boolean;
+  distritoCount: number;
   adminCount: number;
 }
 
-export interface SetupUnitInput {
-  id: number;
-  activa: boolean;
-  nombreUnidad: string;
-}
-
-export interface SetupFormData {
-  // 1. Identidad
-  nombreGrupo: string;
-  nombreCorto: string;
-  pretitulo: string;
-  lema: string;
+export interface SetupDistrictFormData {
+  nombreDistrito: string;
+  slugDistrito: string;
+  region: string;
   zona: string;
-  distrito: string;
-  comuna: string;
-
-  // 2. Unidades
-  unidades: SetupUnitInput[];
-
-  // 3. Administrador
+  lemaDistrital: string;
+  dominioRaiz: string;
+  emailContacto: string;
   adminNombres: string;
   adminApellidos: string;
   adminRut: string;
   adminEmail: string;
   adminPassword: string;
   adminTelefono: string;
-  adminReligion: string;
-  adminSexo: string;
-  adminFechaNacimiento: string;
-
-  // 4. Seguridad
-  claveRegistro: string;
+  cargoDistrital: string;
 }
 
 /**
- * Consulta si el sistema se encuentra en estado de Primer Uso (0 administradores).
+ * Consulta si el sistema se encuentra en estado de Primer Uso Distrital (0 distritos o 0 administradores distritales).
  */
 export async function checkIsFirstRun(): Promise<FirstRunStatus> {
   try {
     const supabase = getAdminClient();
-    const { count, error } = await supabase
+
+    const { count: distCount } = await supabase
+      .from('distritos')
+      .select('*', { count: 'exact', head: true });
+
+    const { count: adminCount } = await supabase
       .from('perfiles')
       .select('*', { count: 'exact', head: true })
-      .eq('rol_id', 1);
+      .eq('rol_id', 1)
+      .is('grupo_id', null);
 
-    if (error) {
-      console.error('Error al verificar estado de primer uso:', error);
-      return { isFirstRun: false, adminCount: 1 };
-    }
+    const dCount = distCount || 0;
+    const aCount = adminCount || 0;
 
-    const adminCount = count || 0;
     return {
-      isFirstRun: adminCount === 0,
-      adminCount,
+      isFirstRun: dCount === 0 || aCount === 0,
+      distritoCount: dCount,
+      adminCount: aCount,
     };
   } catch (err) {
-    console.error('Excepción al consultar primer uso:', err);
-    return { isFirstRun: false, adminCount: 1 };
+    console.error('Excepción al consultar primer uso distrital:', err);
+    return { isFirstRun: false, distritoCount: 1, adminCount: 1 };
   }
 }
 
 /**
- * Procesa y finaliza el Asistente de Configuración Inicial (First-Run Wizard).
- * Solo se ejecuta si NO existe ningún administrador registrado.
+ * Procesa y finaliza el Asistente de Configuración Inicial del Distrito.
  */
-export async function completeSetupAction(data: SetupFormData): Promise<{
+export async function completeDistrictSetupAction(data: SetupDistrictFormData): Promise<{
   success: boolean;
   error?: string;
   authRut?: string;
 }> {
   try {
-    // 1. Verificación de seguridad: Impedir ejecución si ya existe un administrador
     const { isFirstRun } = await checkIsFirstRun();
     if (!isFirstRun) {
       return {
         success: false,
-        error: 'El sistema ya fue configurado previamente. El asistente inicial está deshabilitado por seguridad.',
+        error: 'El distrito ya fue configurado previamente. El asistente inicial está deshabilitado por seguridad.',
       };
     }
 
-    // 2. Validaciones básicas de integridad
-    if (!data.nombreGrupo || !data.nombreCorto) {
-      return { success: false, error: 'El nombre del grupo es obligatorio.' };
+    if (!data.nombreDistrito?.trim()) {
+      return { success: false, error: 'El nombre del distrito es obligatorio.' };
     }
     if (!data.adminRut || !validarRut(data.adminRut)) {
-      return { success: false, error: 'El R.U.T. del administrador no es válido.' };
+      return { success: false, error: 'El R.U.T. de la jefatura distrital no es válido.' };
     }
     if (!data.adminEmail || !data.adminEmail.includes('@')) {
-      return { success: false, error: 'El correo electrónico del administrador es inválido.' };
+      return { success: false, error: 'El correo electrónico es inválido.' };
     }
     if (!data.adminPassword || data.adminPassword.length < 6) {
       return { success: false, error: 'La contraseña debe tener al menos 6 caracteres.' };
@@ -114,10 +99,35 @@ export async function completeSetupAction(data: SetupFormData): Promise<{
 
     const supabase = getAdminClient();
     const cleanRut = data.adminRut.trim().toUpperCase().replace(/\./g, '');
+    const cleanSlug = data.slugDistrito?.trim() || data.nombreDistrito.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, '-');
 
-    // 3. Crear usuario en auth.users
-    const siteDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN || process.env.NEXT_PUBLIC_SITE_DOMAIN || 'distrito.internal';
-    const authInternalEmail = `${cleanRut}@${siteDomain}`;
+    // 1. Crear Distrito en public.distritos
+    const { data: distritoData, error: distritoError } = await supabase
+      .from('distritos')
+      .insert({
+        nombre: data.nombreDistrito.trim(),
+        slug: cleanSlug,
+        region: data.region?.trim() || 'Región Metropolitana',
+        lema: data.lemaDistrital?.trim() || 'Coordinando la acción educativa y el servicio scout.',
+        logo_url: '/agsch.svg',
+        configuracion: {
+          dominio: data.dominioRaiz?.trim() || 'distrito.cl',
+          email_contacto: data.emailContacto?.trim() || data.adminEmail.trim(),
+          zona: data.zona?.trim() || 'Zona Scout',
+        },
+      })
+      .select('id')
+      .single();
+
+    if (distritoError) {
+      console.error('Error al insertar distrito:', distritoError);
+      return { success: false, error: `Error al crear distrito: ${distritoError.message}` };
+    }
+
+    // 2. Crear Superadministrador en auth.users
+    const authDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN || data.dominioRaiz || 'distrito.internal';
+    const authInternalEmail = `${cleanRut.toLowerCase()}@${authDomain}`;
+
     const { data: authData, error: authError } = await supabase.auth.admin.createUser({
       email: authInternalEmail,
       password: data.adminPassword,
@@ -130,16 +140,13 @@ export async function completeSetupAction(data: SetupFormData): Promise<{
     });
 
     if (authError || !authData.user) {
-      console.error('Error al crear usuario auth en setup:', authError);
-      return {
-        success: false,
-        error: authError?.message || 'No se pudo crear la cuenta de usuario del administrador.',
-      };
+      console.error('Error al crear usuario auth distrital:', authError);
+      return { success: false, error: authError?.message || 'No se pudo crear la cuenta del administrador distrital.' };
     }
 
     const userId = authData.user.id;
 
-    // 4. Crear perfil en public.perfiles con rol_id = 1 (Admin) y estado 'aprobado'
+    // 3. Crear Perfil en public.perfiles con atributos distritales
     const { error: perfilError } = await supabase.from('perfiles').upsert({
       id: userId,
       nombres: data.adminNombres.trim(),
@@ -147,39 +154,38 @@ export async function completeSetupAction(data: SetupFormData): Promise<{
       rut: cleanRut,
       email: data.adminEmail.trim().toLowerCase(),
       telefono: data.adminTelefono?.trim() || '+56900000000',
-      religion: data.adminReligion || 'Laica / No profesa',
-      sexo: data.adminSexo || 'No especifica',
-      fecha_nacimiento: data.adminFechaNacimiento || '1990-01-01',
-      direccion: 'Local del Grupo',
-      comuna: data.comuna || data.distrito || 'Santiago',
-      rol_id: 1, // Administrador Maestro
+      religion: 'Laica / No profesa',
+      sexo: 'No especifica',
+      fecha_nacimiento: '1985-01-01',
+      direccion: 'Sede Distrital',
+      comuna: data.zona || 'Santiago',
+      rol_id: 1, // Superadmin
+      grupo_id: null, // Pertenece al Distrito Apex
+      es_equipo_distrital: true,
+      cargo_distrital: data.cargoDistrital?.trim() || 'Director de Distrito',
       estado: 'aprobado',
     });
 
     if (perfilError) {
-      console.error('Error al guardar perfil admin en setup:', perfilError);
-      return {
-        success: false,
-        error: `Error al crear perfil de administrador: ${perfilError.message}`,
-      };
+      console.error('Error al guardar perfil admin distrital:', perfilError);
+      return { success: false, error: `Error al crear perfil distrital: ${perfilError.message}` };
     }
 
-    // 5. Guardar configuración institucional en public.configuracion_sitio
+    // 4. Guardar configuración distrital en public.configuracion_sitio (grupo_id = NULL)
     const brandingEntries = [
-      { categoria: 'branding', clave: 'nombre_grupo', valor: data.nombreGrupo.trim(), descripcion: 'Nombre oficial del Grupo Scout' },
-      { categoria: 'branding', clave: 'nombre_corto', valor: data.nombreCorto.trim(), descripcion: 'Nombre corto para encabezados' },
-      { categoria: 'branding', clave: 'pretitulo', valor: (data.pretitulo || 'Guías y Scouts').trim(), descripcion: 'Texto pre-título' },
-      { categoria: 'branding', clave: 'lema', valor: (data.lema || 'Siempre Listos').trim(), descripcion: 'Lema del Grupo' },
-      { categoria: 'branding', clave: 'zona', valor: (data.zona || 'Zona').trim(), descripcion: 'Zona scout oficial' },
-      { categoria: 'branding', clave: 'distrito', valor: (data.distrito || 'Distrito').trim(), descripcion: 'Distrito scout oficial' },
-      { categoria: 'seguridad', clave: 'clave_registro', valor: (data.claveRegistro || '2005').trim(), descripcion: 'Clave de registro de miembros' },
-      { categoria: 'seo', clave: 'title', valor: `${data.nombreGrupo.trim()} - ${data.lema || 'Siempre Listos'}`, descripcion: 'Título SEO del sitio' },
-      { categoria: 'seo', clave: 'description', valor: `Portal oficial del ${data.nombreGrupo.trim()}. Educación para la vida, empoderamiento juvenil y aventuras al aire libre.`, descripcion: 'Descripción SEO' },
+      { categoria: 'branding', clave: 'nombre_grupo', valor: data.nombreDistrito.trim(), descripcion: 'Nombre del Distrito' },
+      { categoria: 'branding', clave: 'nombre_corto', valor: data.nombreDistrito.trim(), descripcion: 'Nombre corto distrital' },
+      { categoria: 'branding', clave: 'lema', valor: (data.lemaDistrital || 'Siempre Listos para Servir').trim(), descripcion: 'Lema distrital' },
+      { categoria: 'branding', clave: 'zona', valor: (data.zona || 'Zona').trim(), descripcion: 'Zona oficial' },
+      { categoria: 'branding', clave: 'distrito', valor: data.nombreDistrito.trim(), descripcion: 'Distrito oficial' },
+      { categoria: 'seo', clave: 'title', valor: `${data.nombreDistrito.trim()} - Asociación de Guías y Scouts de Chile`, descripcion: 'Título SEO Distrital' },
+      { categoria: 'seo', clave: 'description', valor: `Portal oficial del ${data.nombreDistrito.trim()}. Coordinación de grupos scouts, actividades y formación juvenil.`, descripcion: 'Descripción SEO' },
     ];
 
     for (const entry of brandingEntries) {
       await supabase.from('configuracion_sitio').upsert(
         {
+          distrito_id: distritoData.id,
           categoria: entry.categoria,
           clave: entry.clave,
           valor: JSON.stringify(entry.valor),
@@ -190,25 +196,11 @@ export async function completeSetupAction(data: SetupFormData): Promise<{
       );
     }
 
-    // 6. Actualizar nombres propios de las unidades activas
-    if (data.unidades && data.unidades.length > 0) {
-      for (const u of data.unidades) {
-        if (u.nombreUnidad?.trim()) {
-          await supabase
-            .from('unidades')
-            .update({ nombre_unidad: u.nombreUnidad.trim() })
-            .eq('id', u.id);
-        }
-      }
-    }
-
-    // 7. Revalidar etiquetas de caché de Next.js
     try {
       revalidateTag('site-config', { expire: 60 });
       revalidatePath('/', 'layout');
-      revalidatePath('/panel', 'layout');
     } catch {
-      // Ignorar en entornos de testing donde revalidateTag no tiene contexto de request
+      // safe
     }
 
     return {
@@ -216,10 +208,10 @@ export async function completeSetupAction(data: SetupFormData): Promise<{
       authRut: cleanRut,
     };
   } catch (err: unknown) {
-    console.error('Excepción general en completeSetupAction:', err);
+    console.error('Excepción general en completeDistrictSetupAction:', err);
     return {
       success: false,
-      error: err instanceof Error ? err.message : 'Error inesperado al completar la configuración.',
+      error: err instanceof Error ? err.message : 'Error inesperado al inicializar el distrito.',
     };
   }
 }

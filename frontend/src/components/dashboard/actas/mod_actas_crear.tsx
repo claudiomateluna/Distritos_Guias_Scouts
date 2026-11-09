@@ -53,7 +53,9 @@ const TIPOS_ACTA = [
   'Reunión de Sábado', 
   'Comité de Padres', 
   'Reunión de Apoderados', 
-  'Consejo de Grupo'
+  'Consejo de Grupo',
+  'Consejo de Distrito',
+  'Asamblea de Distrito'
 ]
 
 const NIVELES_CONFIDENCIALIDAD = ['Pública', 'Pública Interna', 'Restringida', 'Confidencial']
@@ -192,6 +194,18 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
         } else if (tipo === 'Consejo de Grupo') {
           const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', [...getRoleIds('dirigentes'), ...getRoleIds('directivaPadres')]).neq('estado', 'inactivo')
           return data || []
+        } else if (tipo === 'Consejo de Distrito') {
+          const { data } = await supabase.from('perfiles').select('*, roles(name)').or('cargo_grupo.in.(responsable_grupo,asistente_grupo),es_equipo_distrital.eq.true').neq('estado', 'inactivo')
+          return data || []
+        } else if (tipo === 'Asamblea de Distrito') {
+          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo')
+          return data || []
+        } else if (tipo === 'Consejo de Distrito') {
+          const { data } = await supabase.from('perfiles').select('*, roles(name)').or('cargo_grupo.in.(responsable_grupo,asistente_grupo),es_equipo_distrital.eq.true').neq('estado', 'inactivo')
+          return data || []
+        } else if (tipo === 'Asamblea de Distrito') {
+          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo')
+          return data || []
         }
         return []
       })()
@@ -302,12 +316,14 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
     
     try {
       let currentActaId = editingActa?.id
+      const isActaDistrital = actaData.tipo.includes('Distrito')
       const payload = {
         tipo: actaData.tipo,
         fecha: actaData.fecha,
         resumen: actaData.resumen,
         confidencialidad: actaData.confidencialidad,
         unidad_id: actaData.tipo === 'Consejo de Unidad' ? perfil.unidad_id : null,
+        grupo_id: isActaDistrital ? null : perfil.grupo_id,
         proxima_reunion: actaData.proxima_reunion || null,
         observaciones_finales: actaData.observaciones_finales,
         estado: estadoActa

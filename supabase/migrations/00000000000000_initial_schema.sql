@@ -23,8 +23,13 @@ CREATE TABLE IF NOT EXISTS public.grupos (
     nombre TEXT NOT NULL,
     slug TEXT NOT NULL UNIQUE,
     subdominio TEXT NOT NULL UNIQUE,
+    codigo_activacion TEXT UNIQUE,
+    activo BOOLEAN DEFAULT false,
+    activado_en TIMESTAMPTZ,
+    direccion_local TEXT,
+    horarios_funcionamiento TEXT,
+    historia_resumen TEXT,
     dominio_personalizado TEXT,
-    activo BOOLEAN DEFAULT true,
     configuracion JSONB DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT now()
 );
@@ -36,6 +41,7 @@ CREATE POLICY "Lectura publica de grupos" ON public.grupos FOR SELECT USING (tru
 CREATE INDEX IF NOT EXISTS idx_grupos_distrito ON public.grupos(distrito_id);
 CREATE INDEX IF NOT EXISTS idx_grupos_subdominio ON public.grupos(subdominio);
 CREATE INDEX IF NOT EXISTS idx_grupos_slug ON public.grupos(slug);
+CREATE INDEX IF NOT EXISTS idx_grupos_codigo_activacion ON public.grupos(codigo_activacion);
 
 CREATE OR REPLACE FUNCTION public.current_user_grupo_id()
 RETURNS UUID AS $$
@@ -923,7 +929,11 @@ CREATE TABLE IF NOT EXISTS "public"."perfiles" (
     "tiene_intolerancia" boolean DEFAULT false,
     "describe_intolerancia" "text",
     "enfermedades_cronicas_json" "jsonb" DEFAULT '[]'::"jsonb",
-    "progresion_etapa_id" integer
+    "progresion_etapa_id" integer,
+    "grupo_id" uuid REFERENCES public.grupos(id) ON DELETE SET NULL,
+    "cargo_distrital" text DEFAULT NULL,
+    "es_equipo_distrital" boolean DEFAULT false,
+    "cargo_grupo" text DEFAULT NULL
 );
 
 
@@ -5765,3 +5775,6 @@ CREATE POLICY "perfiles_unidades_write"
 
 GRANT ALL ON TABLE public.perfiles_unidades TO authenticated;
 GRANT ALL ON TABLE public.perfiles_unidades TO service_role;
+CREATE INDEX IF NOT EXISTS idx_perfiles_grupo_id ON public.perfiles(grupo_id);
+CREATE INDEX IF NOT EXISTS idx_perfiles_cargo_grupo ON public.perfiles(cargo_grupo);
+CREATE INDEX IF NOT EXISTS idx_perfiles_es_equipo_distrital ON public.perfiles(es_equipo_distrital);

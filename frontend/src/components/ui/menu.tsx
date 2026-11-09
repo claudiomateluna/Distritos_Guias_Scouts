@@ -11,6 +11,7 @@ import { enhanceMenuTitles, buildUnitNameMap } from '@/lib/unit-title';
 import type { UnitNameRow } from '@/lib/unit-title';
 import type { MenuItemNode } from '@/lib/menu-items.types';
 import { useSiteConfigSafe } from '@/contexts/site-config-context';
+import { useTenant } from '@/contexts/TenantContext';
 import {
   IconoInicio,
   IconoAcercaDe,
@@ -129,6 +130,7 @@ function MenuIcon({ icono }: { icono: string | null }) {
 }
 
 const SidebarDrawer = ({ isOpen, onClose }: SidebarDrawerProps) => {
+  const { isDistrito, grupos } = useTenant();
   const router = useRouter();
   const config = useSiteConfigSafe();
   const pretitulo = config?.branding.pretitulo ?? 'Guías y Scouts';
@@ -209,6 +211,34 @@ const SidebarDrawer = ({ isOpen, onClose }: SidebarDrawerProps) => {
           menuTree = enhanceMenuTitles(HARDCODED_MENU_TREE, unidadesMap, unitRows);
         } else {
           menuTree = [];
+        }
+        if (isDistrito) {
+          menuTree = menuTree.map(item => {
+            if (item.id === 'menu-nuestras-unidades' || item.titulo === 'Nuestras Unidades') {
+              return {
+                id: 'menu-nuestros-grupos',
+                parent_id: null,
+                titulo: 'Nuestros Grupos',
+                href: '/grupos',
+                icono: 'IconoUnidades',
+                orden: item.orden,
+                visible: true,
+                roles_permitidos: [],
+                children: (grupos || []).map((g, i) => ({
+                  id: `menu-grupo-${g.id}`,
+                  parent_id: 'menu-nuestros-grupos',
+                  titulo: g.nombre,
+                  href: `/grupos#${g.slug}`,
+                  icono: 'IconoUnidades',
+                  orden: i + 1,
+                  visible: true,
+                  roles_permitidos: [],
+                  children: [],
+                })),
+              };
+            }
+            return item;
+          });
         }
         setMenuItems(menuTree);
         setCurrentView(null);

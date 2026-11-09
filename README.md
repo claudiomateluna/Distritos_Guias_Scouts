@@ -1,269 +1,144 @@
 # Plataforma Web Multi-Tenant (PWA) para Distritos de Guías y Scouts ⚜️
 
 > **Plataforma unificada para Distritos Scouts y sus Grupos federados.**  
-> Permite a una organización superior distrital (ej: `distritolagranja.cl`) albergar de forma autónoma y segura a múltiples grupos scouts en sus propios subdominios (`sanfrancisco.distritolagranja.cl`, `nuamana.distritolagranja.cl`, etc.), compartiendo un único servidor VPS sin consumo excesivo de memoria RAM.
+> Permite a una organización distrital (ej: `distritolagranja.cl`) albergar de forma autónoma, soberana y segura a todos sus grupos scouts en sus propios subdominios (`sanfrancisco.distritolagranja.cl`, `nuamana.distritolagranja.cl`), compartiendo un único servidor VPS económico sin duplicar bases de datos ni agotar la memoria RAM.
 
 [Basada en la arquitectura de la PWA del Grupo Guías y Scouts Nua Mana](https://nuamana.cl)
 
-> 🚀 **¿Vas a desplegar el distrito en Dokploy con subdominios y SSL Wildcard?**  
-> Consulta la **[Guía de Despliegue en Dokploy (DOKPLOY_DEPLOY.md)](DOKPLOY_DEPLOY.md)** para la configuración de Traefik, Cloudflare DNS-01 Challenge y variables de entorno.
+> 🚀 **Documentación Técnica Específica de Infraestructura:**  
+> Consulta la **[Guía de Despliegue en Dokploy (DOKPLOY_DEPLOY.md)](DOKPLOY_DEPLOY.md)** para la configuración de Traefik, certificados SSL Wildcard Let's Encrypt con DNS-01 Challenge y variables de entorno.
 
-> 📘 **¿Quieres conocer en detalle cómo opera cada módulo de grupo?**  
-> Consulta el **[Manual de Uso Completo de la Plataforma](MANUAL_DE_USO.md)** para una explicación detallada paso a paso de cada una de las 12 pestañas del `/panel` (Dirigentes, Guiadoras y Apoderados) y las 8 zonas de personalización de `/administracion`.
-
----
-
-## 🧭 ¿Qué es esta aplicación y para qué le sirve a mi Grupo?
-
-Esta aplicación es una **PWA (Progressive Web App)**: una página web moderna que los dirigentes, guiadoras y apoderados pueden instalar en sus celulares como si fuera una aplicación de Android o iPhone, pero sin pagar nada ni pasar por tiendas de aplicaciones. Además, almacena información en la memoria interna del teléfono para que durante campamentos y excursiones sin señal puedas seguir consultando fichas médicas y teléfonos de emergencia al instante.
-
-### ¿Qué puede hacer tu grupo con ella?
-- 📋 **Fichas Personales Digitales:** Información de apoderados, guiadoras, dirigentes, niños, niñas y jóvenes al alcance de la mano.
-- 🩺 **Fichas Médicas en el Bolsillo:** El apoderado llena la ficha médica una sola vez. En campamentos y salidas, la jefatura tiene los grupos sanguíneos, alergias, enfermedades y contactos de emergencia sin carpetas de papel.
-- ✍️ **Autorizaciones de Salida Oficiales (PDF):** Generación automática de autorizaciones en formato PDF con firma digital, lista de participantes y constancia oficial para Carabineros y el Distrito Scout.
-- 📖 **Sistema de Actas:** Registro ordenado de reuniones de unidades, consejos de grupo y asambleas de apoderados, con confirmación de lectura y seguimiento de acuerdos.
-- 💰 **Tesorería y Libro de Caja:** Cobro de cuotas, seguimiento de pagos por campamento, subida de comprobantes de transferencia por los apoderados y rendición de cuentas según los estándares de la Asociación de Guías y Scouts de Chile (AGSCh).
-- ⚜️ **Seguimiento de la Progresión:** Cobertura de las 6 ramas (Bandada, Manada, Compañía, Tropa, Avanzada y Clan) en las 6 áreas de desarrollo, con hitos, ceremonias y registro de especialidades.
-- 🏕️ **Menús y Logística de Campamentos:** Cálculo automático de kilos de ingredientes para compras según el número de asistentes, cotización de buses y cronograma de cocina.
-- 🧙‍♂️ **Asistente de Configuración Inicial (`/setup`):** Configura la identidad de tu grupo, ramas activas y crea la cuenta de Jefatura en 4 pasos visuales en tu navegador, sin escribir comandos de base de datos.
+> 📘 **Manual de Usuario por Pestañas:**  
+> Consulta el **[Manual de Uso Completo (MANUAL_DE_USO.md)](MANUAL_DE_USO.md)** para conocer a fondo cada una de las 12 pestañas del `/panel` (fichas médicas, libro de caja, actas, progresión, etc.).
 
 ---
 
-## 💰 Comparativa de Costos: ¿VPS o Nube Gratuita?
+## 🗺️ Índice General
 
-| Característica | 🚀 Servidor VPS Propio (Recomendado) | ☁️ Nube Gratuita (Vercel + Supabase Free) |
-| :--- | :--- | :--- |
-| **Costo Mensual** | **~$4 a $6 USD / mes** (~$4.500 CLP) | **$0 / mes** |
-| **Límite de Fotos / Archivos** | **Sin límites** (limitado solo por el disco del VPS, ej: 40-100 GB) | Máximo 1 GB (se llena rápido con fotos de campamentos) |
-| **Tiempo de Inactividad** | Servidor siempre encendido (24/7) | Supabase pausa la base de datos tras 7 días de inactividad |
-| **Correos Institucionales** | **Gratis** vía Cloudflare Email Routing + Resend | Requiere configuración externa |
-| **Dominio Propio** | Compatible con `.cl` o cualquier dominio | Compatible |
-
-> [!TIP]
-> **Nuestra Recomendación:** Si tu grupo tiene más de 30 miembros o realiza campamentos con frecuencia, **un servidor VPS propio con Dokploy** es la opción más sólida, soberana y económica a largo plazo. Si solo quieres probar la plataforma antes de invertir, puedes comenzar con la opción de la nube gratuita.
-
----
-
-## 🗺️ Índice de Contenidos
-
-- 📘 **[Manual de Uso de la Plataforma (Guía de cada pestaña)](MANUAL_DE_USO.md)**
-1. [🚀 Opción Recomendada: Despliegue en VPS con Dokploy, Cloudflare y Resend](#-opción-recomendada-despliegue-en-vps-con-dokploy-cloudflare-y-resend)
-   - [Paso 1: Contratar tu VPS y Dominio](#paso-1-contratar-tu-vps-y-dominio)
-   - [Paso 2: Configurar Cloudflare (DNS, CDN y Correos Entrantes Gratis)](#paso-2-configurar-cloudflare-dns-cdn-y-correos-entrantes-gratis)
-   - [Paso 3: Configurar Resend (Correos Salientes Transaccionales)](#paso-3-configurar-resend-correos-salientes-transaccionales)
-   - [Paso 4: Instalar Dokploy en tu VPS (1 solo comando)](#paso-4-instalar-dokploy-en-tu-vps-1-solo-comando)
-   - [Paso 5: Desplegar Supabase con 1 clic en Dokploy](#paso-5-desplegar-supabase-con-1-clic-en-dokploy)
-   - [Paso 6: Desplegar la Aplicación Web (Next.js PWA)](#paso-6-desplegar-la-aplicación-web-nextjs-pwa)
-   - [Paso 7: Completar el Asistente de Configuración Inicial (`/setup`)](#paso-7-completar-el-asistente-de-configuración-inicial-setup)
-2. [☁️ Opción Alternativa: Despliegue Gratuito en la Nube (GitHub + Supabase Cloud + Vercel)](#️-opción-alternativa-despliegue-gratuito-en-la-nube)
-3. [📱 Cómo instalar la PWA en celulares Android y iPhone](#-cómo-instalar-la-pwa-en-celulares-android-y-iphone)
-4. [⚜️ Consejos para la Jefatura de Grupo](#️-consejos-para-la-jefatura-de-grupo)
+1. [🏛️ Arquitectura del Sistema: ¿Cómo funciona?](#️-arquitectura-del-sistema)
+2. [🧭 PARTE I: Guía Paso a Paso para el Encargado del Distrito](#-parte-i-guía-para-el-encargado-del-distrito)
+   - [Paso 1: Contratar VPS y Dominio Distrital](#paso-1-contratar-vps-y-dominio-distrital)
+   - [Paso 2: Configurar Cloudflare con Wildcard (1 sola vez)](#paso-2-configurar-cloudflare-con-wildcard)
+   - [Paso 3: Configurar Resend para todo el Distrito](#paso-3-configurar-resend-para-todo-el-distrito)
+   - [Paso 4: Desplegar en Dokploy (1 solo comando)](#paso-4-desplegar-en-dokploy)
+   - [Paso 5: Completar el Asistente Distrital (`/setup`)](#paso-5-completar-el-asistente-distrital-setup)
+   - [Paso 6: Crear un Grupo y Entregarle su Código de Activación](#paso-6-crear-un-grupo-y-entregarle-su-código-de-activación)
+3. [🏕️ PARTE II: Guía Paso a Paso para el Encargado de Cada Grupo](#-parte-ii-guía-para-el-encargado-de-cada-grupo)
+   - [Paso 1: Recibir el Enlace y Código de Activación](#paso-1-recibir-el-enlace-y-código-de-activación)
+   - [Paso 2: Completar el Asistente de Grupo (`/setup-grupo`)](#paso-2-completar-el-asistente-de-grupo-setup-grupo)
+   - [Paso 3: Gestionar el Grupo en el `/panel`](#paso-3-gestionar-el-grupo-en-el-panel)
+   - [Paso 4: Personalizar la Página Web en `/administracion`](#paso-4-personalizar-la-página-web-en-administracion)
+4. [🔒 PARTE III: Preguntas Frecuentes, Seguridad y Gobernanza](#-parte-iii-preguntas-frecuentes-seguridad-y-gobernanza)
 
 ---
 
-# 🚀 Opción Recomendada: Despliegue en VPS con Dokploy, Cloudflare y Resend
+## 🏛️ Arquitectura del Sistema
 
-Esta ruta te da control total de los datos de tu grupo scout, almacenamiento amplio para fotografías y correos electrónicos con el nombre de tu grupo.
+```mermaid
+flowchart TD
+    DNS["Cloudflare DNS (*.distritolagranja.cl)"] --> Traefik["Traefik Proxy (Dokploy VPS)"]
+    Traefik -->|distritolagranja.cl| Apex["Portal Distrital (Directorio, Comisiones, Actas Distritales)"]
+    Traefik -->|sanfrancisco.distritolagranja.cl| GroupSF["Grupo San Francisco (Azul/Amarillo)"]
+    Traefik -->|nuamana.distritolagranja.cl| GroupNM["Grupo Nua Mana (Rojo/Amarillo)"]
+    Apex --> SingleDB[("PostgreSQL Único con RLS + grupo_id")]
+    GroupSF --> SingleDB
+    GroupNM --> SingleDB
+```
 
----
-
-### Paso 1: Contratar tu VPS y Dominio
-
-1. **Tu Dominio Web:**
-   - En Chile, puedes registrar tu dominio en [nic.cl](https://www.nic.cl) (por ejemplo: `migrupoguiascout.cl` por ~$9.950 CLP al año).
-   - A nivel internacional, puedes usar Namecheap, Cloudflare Registrar o Porkbun (ej: `.org` o `.com`).
-2. **Tu Servidor VPS:**
-   Contrata un servidor virtual con **Ubuntu 22.04 LTS o 24.04 LTS**. Opciones recomendadas:
-   - **[Hetzner Cloud](https://www.hetzner.com/cloud):** Plan *CX22* (~€4/mes, 2 vCPU, 4 GB RAM, 40 GB NVMe en Alemania/Finlandia). Excelente rendimiento y estabilidad.
-   - **[Contabo](https://contabo.com):** Plan *Cloud VPS 1* (~$5.5 USD/mes, 4 vCPU, 6 GB RAM, 100 GB NVMe).
-   - **DigitalOcean / Linode:** Droplet de 4 GB RAM (~$20 USD/mes).
-3. Una vez contratado el servidor, la empresa te entregará la **Dirección IP pública** de tu VPS (ej: `198.51.100.25`) y la contraseña de acceso `root`.
-
----
-
-### Paso 2: Configurar Cloudflare (DNS, CDN y Correos Entrantes Gratis)
-
-Cloudflare protegerá tu servidor contra ataques, acelerará la carga de la página mediante caché perimetral y te dará **correos institucionales gratuitos**.
-
-1. **Crear cuenta en Cloudflare:**
-   - Entra a [cloudflare.com](https://www.cloudflare.com) y regístrate gratis.
-   - Haz clic en **Add a domain** y escribe tu dominio (ej: `migrupoguiascout.cl`).
-   - Elige el plan **Free** ($0).
-2. **Cambiar los Nameservers en tu registrador (NIC Chile):**
-   - Cloudflare te mostrará 2 servidores de nombres (ej: `bob.ns.cloudflare.com` y `elsa.ns.cloudflare.com`).
-   - Ve a [nic.cl](https://www.nic.cl), edita tu dominio y en la sección *Servidores de Nombre (DNS)* reemplaza los existentes por los dos que te dio Cloudflare.
-3. **Crear los registros DNS en Cloudflare:**
-   En la pestaña **DNS** de Cloudflare, agrega dos registros tipo `A` apuntando a la IP de tu VPS con la **nube naranja activada (Proxied)**:
-   - Tipo: `A` | Nombre: `@` | Contenido: `TU_IP_DEL_VPS` | Proxy: **Activado** (para tu web: `migrupoguiascout.cl`)
-   - Tipo: `A` | Nombre: `api` | Contenido: `TU_IP_DEL_VPS` | Proxy: **Activado** (para tu backend: `api.migrupoguiascout.cl`)
-4. **Configurar SSL en Cloudflare:**
-   - Ve a la pestaña **SSL/TLS**.
-   - Selecciona el modo de cifrado: **Full (strict)**.
-5. **Configurar Cloudflare Email Routing (Correos Entrantes Gratis):**
-   - Ve a la pestaña **Email Routing** en Cloudflare y presiona **Get Started**.
-   - Cloudflare añadirá automáticamente los registros MX necesarios a tu DNS.
-   - En la sección **Routing Rules**, crea las casillas que tu grupo necesite y vincúlalas a correos personales reales:
-     - `contacto@migrupoguiascout.cl` ➔ `jefedegrupo@gmail.com`
-     - `tesoreria@migrupoguiascout.cl` ➔ `tesoreriascout@gmail.com`
-   - ¡Listo! Ahora cualquier persona puede escribir a los correos oficiales de tu grupo y los mensajes llegarán directamente al Gmail o Outlook de los dirigentes.
+- **Consumo Mínimo de Recursos:** Un solo contenedor Next.js (~150MB RAM) y una sola base de datos (~350MB RAM) operan todo el distrito y sus 20 o más grupos.
+- **Cero Trabajo Repetitivo de DNS:** Gracias al Wildcard `*`, los nuevos grupos funcionan inmediatamente sin tocar Cloudflare ni Traefik.
+- **Sindicación Automática de Artículos:** Los comunicados oficiales del distrito se reflejan automáticamente en los blogs de todos los grupos con la insignia `⚜️ Comunicado Distrital`.
+- **Cuenta Única:** Mismo RUT para el grupo y el distrito.
 
 ---
 
-### Paso 3: Configurar Resend (Correos Salientes Transaccionales)
+## 🧭 PARTE I: Guía para el Encargado del Distrito
 
-Para que tu plataforma envíe automáticamente correos de bienvenida con los datos de acceso, recuperación de contraseña y avisos de campamento a apoderados y autoridades:
+### Paso 1: Contratar VPS y Dominio Distrital
+1. **Dominio:** Registra el dominio oficial de tu distrito (ej: `distritolagranja.cl` en NIC Chile).
+2. **Servidor VPS:** Contrata un servidor con Ubuntu 22.04 / 24.04 (mínimo 2 vCPU, 4 GB RAM) en Hetzner (CPX11 o CPX21), Contabo o DigitalOcean (~$4 a $7 USD/mes).
 
-1. Entra a [resend.com](https://resend.com) y crea una cuenta gratuita (incluye 3.000 correos gratis al mes).
-2. Ve a **Domains** ➔ **Add Domain** y escribe tu dominio (ej: `migrupoguiascout.cl`).
-3. Resend te mostrará 3 registros DNS (MX, TXT SPF y TXT DKIM `resend._domainkey`).
-4. Ve a tu panel de **DNS en Cloudflare** y añade esos 3 registros exactamente como indica Resend. En menos de 5 minutos, Resend mostrará tu dominio como **Verified**.
-5. Ve a **API Keys** en Resend, haz clic en **Create API Key**, nómbrala *"Dokploy Scout"* y copia la clave generada (comienza con `re_...`). Guárdala en un bloc de notas.
+### Paso 2: Configurar Cloudflare con Wildcard
+1. Agrega tu dominio en [Cloudflare](https://dash.cloudflare.com) y apunta los nameservers de tu registrador a Cloudflare.
+2. En Cloudflare -> **DNS** -> **Records**, agrega dos registros:
+   - **Registro A:** Nombre `@`, Contenido `IP_DE_TU_VPS`, Proxy: **DNS Only (gris)**.
+   - **Registro A:** Nombre `*` (Wildcard), Contenido `IP_DE_TU_VPS`, Proxy: **DNS Only (gris)**.
+   > [!IMPORTANT]
+   > Al poner `*`, ¡nunca más tendrás que entrar a Cloudflare a crear registros para grupos nuevos! Todos los subdominios presentes y futuros ya apuntan a tu VPS.
+3. En Cloudflare -> **Mi Perfil** -> **API Tokens** -> **Create Token** -> Plantilla **Edit zone DNS** para tu dominio distrital. Guarda este token secreto (lo necesitará Traefik para el SSL automático).
 
----
+### Paso 3: Configurar Resend para todo el Distrito
+1. Crea una cuenta gratuita en [Resend](https://resend.com) (3.000 correos/mes gratis).
+2. Agrega tu dominio `distritolagranja.cl`, copia los 3 registros DNS que te indica y agrégalos en Cloudflare.
+3. Genera una API Key (`re_...`). **Todos los grupos del distrito usarán esta misma cuenta**, enviando correos de bienvenida, alertas de salida y recuperaciones de contraseña desde `notificaciones@distritolagranja.cl` sin costo para los grupos.
 
-### Paso 4: Instalar Dokploy en tu VPS (1 solo comando)
-
-Dokploy es un panel de control web moderno para servidores que instala y gestiona Docker, certificados SSL y bases de datos con interfaz gráfica.
-
-1. Abre tu terminal (en Windows puedes usar PowerShell o PuTTY; en Mac/Linux la Terminal):
-   ```bash
-   ssh root@TU_IP_DEL_VPS
-   ```
-2. Ejecuta el comando oficial de instalación de Dokploy:
+### Paso 4: Desplegar en Dokploy
+1. Conéctate a tu VPS por SSH: `ssh root@IP_DE_TU_VPS`.
+2. Instala Dokploy con 1 comando:
    ```bash
    curl -sSL https://dokploy.com/install.sh | sh
    ```
-3. El instalador configurará Docker, Traefik y Dokploy automáticamente (toma unos 2 minutos).
-4. Cuando termine, abre tu navegador y entra a:
-   ```
-   http://TU_IP_DEL_VPS:3000
-   ```
-5. La primera pantalla te pedirá crear tu **cuenta de Administrador de Dokploy** (email y contraseña maestra).
+3. Entra a `http://IP_DE_TU_VPS:3000` y crea tu cuenta de administrador de Dokploy.
+4. En **Settings** -> **Traefik**, agrega `CF_DNS_API_TOKEN=tu_token_de_cloudflare` y activa el desafío DNS Let's Encrypt (ver detalle en [`DOKPLOY_DEPLOY.md`](DOKPLOY_DEPLOY.md)).
+5. Despliega **Supabase** en Dokploy y carga el archivo consolidado [`supabase/schema.sql`](supabase/schema.sql).
+6. Despliega la aplicación **Next.js PWA** conectando este repositorio con Dockerfile en `frontend/Dockerfile` y dominios: `distritolagranja.cl, *.distritolagranja.cl`.
+
+### Paso 5: Completar el Asistente Distrital (`/setup`)
+1. Abre en tu navegador `https://distritolagranja.cl/setup`.
+2. Completa los 3 pasos:
+   - *Paso 1:* Nombre oficial del Distrito, Zona Scout y Lema.
+   - *Paso 2:* Dominio distrital (`distritolagranja.cl`) y correo de contacto.
+   - *Paso 3:* Cuenta de la Jefatura Distrital (RUT, Nombres, Email, Contraseña).
+3. Haz clic en **Finalizar y Crear Distrito**. El asistente quedará bloqueado permanentemente por seguridad.
+
+### Paso 6: Crear un Grupo y Entregarle su Código de Activación
+1. Inicia sesión en `https://distritolagranja.cl/login` con el RUT y contraseña de la jefatura distrital.
+2. Ve a la pestaña **Grupos** (`/panel/grupos`).
+3. Haz clic en **"➕ Nuevo Grupo Scout"**:
+   - Nombre: *Grupo Guía Scout San Francisco*
+   - Subdominio: *sanfrancisco*
+4. El sistema creará el grupo en estado pendiente y generará un **Código de Activación Único** (ej: `DIST-SF-82A1`).
+5. Copia la plantilla de mensaje con un solo clic y envíasela por WhatsApp o correo a la Jefatura del Grupo:
+   > *"Hola Jefatura de Grupo San Francisco, ya está creada la plataforma de tu grupo en nuestro distrito. Entra a este enlace con el código DIST-SF-82A1 para configurar los colores, unidades y la cuenta de administrador de tu grupo: https://sanfrancisco.distritolagranja.cl/setup-grupo?codigo=DIST-SF-82A1"*
 
 ---
 
-### Paso 5: Desplegar Supabase con 1 clic en Dokploy
+## 🏕️ PARTE II: Guía para el Encargado de Cada Grupo
 
-1. En el panel de Dokploy, haz clic en **Projects** ➔ **Create Project** (nómbralo con el nombre de tu grupo `MiGrupoGuiaScout`).
-2. Entra al proyecto y haz clic en **Create Service** ➔ **Templates**.
-3. Busca **Supabase** y presiona **Create**.
-4. En la pestaña **Environment**:
-   - Define contraseñas seguras para `POSTGRES_PASSWORD` y `JWT_SECRET` (puedes usar un generador de contraseñas de 32 caracteres).
-   - Genera tu `ANON_KEY` y `SERVICE_ROLE_KEY` o utiliza las provistas por el template.
-   - En `API_EXTERNAL_URL`, coloca tu subdominio de API (ej: `https://api.migrupoguiascout.cl`).
-5. En la pestaña **Domains**:
-   - Agrega tu subdominio: `api.migrupoguiascout.cl`.
-   - Selecciona el contenedor de la API Gateway (`kong`) en el puerto `8000`.
-   - Activa el certificado SSL con **Let's Encrypt**.
+### Paso 1: Recibir el Enlace y Código de Activación
+- Como Jefatura de Grupo, recibirás de tu distrito un enlace similar a:
+  `https://sanfrancisco.distritolagranja.cl/setup-grupo?codigo=DIST-SF-82A1`
 
-> [!IMPORTANT]
-> **Verificación en Cloudflare antes de presionar Deploy:**
-> Para que Dokploy pueda emitir el certificado SSL gratuito y conectar tu aplicación, el subdominio `api` debe estar creado en tu panel de **Cloudflare (Paso 2, punto 3)** como un registro tipo `A` con nombre `api` apuntando a la IP de tu VPS. Si no lo creaste antes, agrégalo en Cloudflare ahora.
+### Paso 2: Completar el Asistente de Grupo (`/setup-grupo`)
+Abre el enlace en tu navegador. El asistente te guiará en 4 pasos visuales:
+1. **Identidad y Colores:** Confirma el nombre de tu grupo, slogan y selecciona los dos colores oficiales de tu pañolín (ej: azul y amarillo).
+2. **Local y Horarios:** Dirección donde se reúnen (ej: parroquia, colegio o parque) y horarios de funcionamiento (ej: sábados 15:30 a 18:30 hrs).
+3. **Unidades Activas:** Marca cuáles de las 6 ramas funcionan en tu grupo (Bandada, Manada, Compañía, Tropa, Avanzada, Clan) y personaliza el nombre de cada una.
+4. **Cuenta de Jefatura y Clave de Registro:** Ingresa tu RUT, correo real, contraseña maestra y define la clave secreta con la que tus apoderados y miembros podrán registrarse.
+5. Haz clic en **Finalizar y Entrar al Grupo**. Tu sitio y panel quedan activos al instante.
 
-6. Presiona **Deploy**.
-7. **Cargar el Esquema de Base de Datos:**
-   - Abre Supabase Studio desde Dokploy (o a través del puerto configurado).
-   - Ve a la pestaña **SQL Editor**.
-   - Abre el archivo [`supabase/schema.sql`](supabase/schema.sql) de este repositorio, cópialo, pégalo en el editor y presiona **Run**.
-   - ¡Listo! Todas las tablas, roles scouts, áreas de progresión y catálogos quedarán creados en 5 segundos.
+### Paso 3: Gestionar el Grupo en el `/panel`
+Accede a `https://sugrupo.distrito.cl/login` con tu RUT:
+- 📋 **Fichas y Seguros:** Revisa los datos médicos, contactos de emergencia y emite autorizaciones de salida en PDF timbradas.
+- 📖 **Actas de Grupo:** Redacta y haz firmar digitalmente las actas de tu Consejo de Grupo y asambleas locales.
+- 💰 **Tesorería Local:** Lleva el libro de caja de tu grupo, cuotas y pagos de campamentos de forma autónoma.
+- ⚜️ **Progresión y Bitácora:** Supervisa las especialidades, etapas de progresión y libros de rama de tus jóvenes.
 
----
-
-### Paso 6: Desplegar la Aplicación Web (Next.js PWA)
-
-1. En el mismo proyecto de Dokploy, haz clic en **Create Service** ➔ **Application**.
-2. Nómbrala `Web-PWA`.
-3. En la pestaña **Source**, selecciona **GitHub** y conecta tu repositorio privado (el que creaste en tu cuenta de GitHub).
-4. En la pestaña **Build**, Dokploy detectará automáticamente el archivo [`frontend/Dockerfile`](frontend/Dockerfile) optimizado para Next.js Standalone.
-5. En la pestaña **Environment**, agrega las siguientes variables:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://api.migrupoguiascout.cl
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
-   SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key_de_supabase
-   NEXT_PUBLIC_SITE_URL=https://migrupoguiascout.cl
-   RESEND_API_KEY=re_tu_clave_de_resend
-   RESEND_FROM_EMAIL=Mi Grupo Guia Scout <contacto@migrupoguiascout.cl>
-   NEXT_PUBLIC_REGISTRATION_KEY=2005
-   ```
-6. En la pestaña **Domains**:
-   - Agrega tu dominio principal: `migrupoguiascout.cl` (y opcionalmente `www.migrupoguiascout.cl`).
-   - Apunta al puerto `3000`.
-   - Activa el certificado SSL con **Let's Encrypt**.
-   *(Asegúrate de que este dominio coincida con el registro `A` con nombre `@` que configuraste en Cloudflare en el Paso 2).*
-7. Presiona **Deploy**. Dokploy compilará la aplicación y la publicará en internet.
+### Paso 4: Personalizar la Página Web en `/administracion`
+Desde el panel, entra a `/administracion` para personalizar a tu gusto el sitio público de tu grupo:
+- Sube fotos de tus campamentos y cambia los textos de bienvenida.
+- Configura las redes sociales de tu grupo (Instagram, Facebook, etc.).
+- Las modificaciones que hagas solo afectan a tu subdominio y nunca a los demás grupos.
 
 ---
 
-### Paso 7: Completar el Asistente de Configuración Inicial (`/setup`)
+## 🔒 PARTE III: Preguntas Frecuentes y Gobernanza
 
-Una vez desplegada la web, **no necesitas ejecutar comandos de base de datos**:
+### ¿Puede el equipo de distrito ver o modificar la tesorería de mi grupo?
+**NO.** Cada grupo scout tiene autonomía financiera y de gobierno local. Las políticas de seguridad en la base de datos (Row Level Security) bloquean estrictamente las consultas cruzadas: el equipo distrital solo puede ver la tesorería distrital, y cada grupo solo su propia tesorería.
 
-1. Abre tu navegador y visita:
-   ```
-   https://migrupoguiascout.cl/setup
-   ```
-   *(Si entras a `/login`, la web detectará automáticamente que el sitio no tiene jefatura y te mostrará el botón hacia el asistente).*
+### ¿Cómo funcionan las firmas en las Actas Distritales?
+Cuando el Director de Distrito redacta un acta en `distrito.cl/panel/actas` (Consejo de Distrito o Asamblea), el sistema le permite convocar automáticamente a los **Responsables de Grupo** y **Asistentes de Grupo** de todos los grupos registrados. Cada uno entra con su RUT a `distrito.cl/panel/actas` y firma digitalmente.
 
-2. **Completa los 4 pasos del Asistente:**
-   - **Paso 1: Identidad Institucional:** Escribe el nombre completo de tu grupo, nombre corto, lema, zona y distrito scout.
-   - **Paso 2: Unidades y Ramas:** Marca qué ramas tiene tu grupo (Bandada, Manada, Compañía, Tropa, Avanzada, Clan) y personaliza el nombre de cada una (ej: *Manada Seeonee*).
-   - **Paso 3: Cuenta de Jefatura:** Ingresa tu nombre, tu R.U.T. personal, tu correo electrónico y tu contraseña. Esta cuenta se convertirá automáticamente en el **Administrador Maestro** del sistema.
-   - **Paso 4: Clave de Registro:** Define la clave secreta que compartirás con tus dirigentes y apoderados para que puedan registrarse en la aplicación (ej: `scout2026`).
-
-3. Haz clic en **¡Completar y Comenzar! ⚜️**.
-
-El sistema guardará toda la configuración en la base de datos, creará tu usuario administrador y te redirigirá a la pantalla de ingreso. Además, **el asistente `/setup` quedará bloqueado permanentemente** para que nadie más pueda reiniciar el sistema.
-
-¡Felicidades! Tu grupo guía y scout ya tiene su plataforma digital activa, rápida y soberana.
-
----
-
-# ☁️ Opción Alternativa: Despliegue Gratuito en la Nube
-
-Si no cuentas con una VPS y prefieres desplegar con costo $0 utilizando planes gratuitos en la nube:
-
-1. **Crear cuenta en GitHub:** Sube este repositorio a tu cuenta privada de [github.com](https://github.com).
-2. **Crear proyecto en Supabase Cloud:**
-   - Regístrate gratis en [supabase.com](https://supabase.com).
-   - Crea un proyecto nuevo (anota la contraseña de la base de datos).
-   - Ve a **SQL Editor**, copia el contenido de [`supabase/schema.sql`](supabase/schema.sql) y ejecútalo.
-3. **Crear los Buckets de Storage en Supabase:**
-   En la sección **Storage**, crea los 4 buckets requeridos: `autorizaciones`, `firmas`, `fichas_medicas` y `comprobantes` (configúralos como privados o con las políticas RLS provistas).
-4. **Desplegar en Vercel:**
-   - Entra a [vercel.com](https://vercel.com) con tu cuenta de GitHub.
-   - Importa tu repositorio y selecciona el directorio raíz como `frontend`.
-   - Agrega las variables de entorno (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, etc.).
-   - Haz clic en **Deploy**.
-5. Abre la URL generada por Vercel, entra a `/setup` y completa el asistente de configuración inicial.
-
----
-
-## 📱 ¿Cómo instalar la PWA en celulares Android y iPhone?
-
-La aplicación es una PWA instalable, por lo que apoderados y dirigentes no tienen que pagar ni buscar en tiendas comerciales:
-
-- **En Android (Google Chrome):**
-  1. Abre la web de tu grupo en Chrome.
-  2. Aparecerá un aviso en la parte inferior que dice *"Agregar a la pantalla principal"* (o toca los 3 puntos arriba a la derecha y presiona **Instalar aplicación**).
-  3. Quedará un ícono en la pantalla de inicio junto a tus demás aplicaciones.
-- **En iPhone (Safari):**
-  1. Abre la web en Safari.
-  2. Toca el botón **Compartir** (el ícono cuadrado con una flecha hacia arriba en la barra inferior).
-  3. Desplaza hacia abajo y selecciona **Agregar al inicio** (Add to Home Screen).
-  4. Presiona **Agregar**.
-
----
-
-## ⚜️ Consejos para la Jefatura de Grupo
-
-1. **Comparte la Clave de Registro con prudencia:** Entrega la clave secreta definida en el asistente solo en reuniones de apoderados o por los canales oficiales del grupo para evitar registros no autorizados.
-2. **Validación de Dirigentes y Guiadoras:** Cuando un dirigente se registre en `/registro`, su cuenta quedará inicialmente en estado *"Pendiente"*. Entra a `/panel/usuarios` con tu cuenta de Jefatura y cámbiale el estado a *"Aprobado"* para habilitarle el acceso a las fichas y actas.
-3. **Fichas Médicas Siempre Vigentes:** Pide a los apoderados que actualicen su ficha médica al inicio de cada ronda anual o antes de los campamentos de verano e invierno.
-
----
-
-## 📄 Licencia
-
-Este proyecto es software libre bajo la licencia **MIT**. Puedes usarlo, compartirlo, adaptarlo y mejorarlo con total libertad para el beneficio de tu Grupo Guía y Scout y del Escultismo en general.
-
-*¡Buena Caza y Siempre Listos para Servir!* ⚜️
+### ¿Cómo llegan los artículos del distrito a los grupos?
+Cualquier artículo o comunicado que la jefatura distrital publique desde el portal distrital aparece automáticamente en el blog de todos los grupos federados con la insignia oficial `⚜️ Comunicado Distrital`, manteniendo a toda la comunidad informada sin trabajo manual de copia.

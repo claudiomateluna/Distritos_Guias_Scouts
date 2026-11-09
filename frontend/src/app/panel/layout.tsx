@@ -6,19 +6,21 @@ import { DashboardProvider, useDashboardContext } from '@/contexts/DashboardCont
 import SecondaryHeader from '@/components/SecondaryHeader'
 import { canSeeAllTabs, isInactive } from '@/lib/roles'
 import { getBitacoraName } from '@/lib/bitacora-utils'
+import { useTenant } from '@/contexts/TenantContext'
 
 const tabs = [
   { key: 'ficha', label: 'Ficha', icon: 'icono_ficha.svg', href: '/panel/ficha', alwaysShow: true },
-  { key: 'unidad', label: 'Unidad', icon: 'icono_unidad.svg', href: '/panel/unidad', requiresUnit: true },
-  { key: 'usuarios', label: 'Grupo', icon: 'icono_grupo.svg', href: '/panel/usuarios', requiresDirectivo: true },
+  { key: 'grupos', label: 'Grupos', icon: 'icono_grupo.svg', href: '/panel/grupos', isDistritoOnly: true },
+  { key: 'unidad', label: 'Unidad', icon: 'icono_unidad.svg', href: '/panel/unidad', requiresUnit: true, isGroupOnly: true },
+  { key: 'usuarios', label: 'Miembros', icon: 'icono_grupo.svg', href: '/panel/usuarios', requiresDirectivo: true, isGroupOnly: true },
   { key: 'actas', label: 'Actas', icon: 'icono_actas.svg', href: '/panel/actas', requiresCanSeeAll: true },
   { key: 'tesoreria', label: 'Tesoreria', icon: 'icono_tesoreria.svg', href: '/panel/tesoreria', requiresTeso: true },
-  { key: 'ciclo', label: 'Ciclo', icon: 'icono_ciclo.svg', href: '/panel/ciclo', requiresDirectivoOrNnj: true },
+  { key: 'ciclo', label: 'Ciclo', icon: 'icono_ciclo.svg', href: '/panel/ciclo', requiresDirectivoOrNnj: true, isGroupOnly: true },
   { key: 'articulos', label: 'Articulos', icon: 'icono_articulos.svg', href: '/panel/articulos', requiresDirectivoOrNnj: true },
-  { key: 'tally', label: 'Bitacora', icon: 'icono_tally.svg', href: '/panel/tally', requiresDirectivoOrNnj: true },
-  { key: 'progresion', label: 'Progresion', icon: 'icono_progresion.svg', href: '/panel/progresion', alwaysShow: true },
+  { key: 'tally', label: 'Bitacora', icon: 'icono_tally.svg', href: '/panel/tally', requiresDirectivoOrNnj: true, isGroupOnly: true },
+  { key: 'progresion', label: 'Progresion', icon: 'icono_progresion.svg', href: '/panel/progresion', alwaysShow: true, isGroupOnly: true },
   { key: 'inventario', label: 'Inventario', icon: 'icono_inventario.svg', href: '/panel/inventario', requiresCanSeeAll: true },
-  { key: 'campamentos', label: 'Campamentos', icon: 'icono_programar_actividad.svg', href: '/panel/campamentos', requiresCanSeeAll: true },
+  { key: 'campamentos', label: 'Campamentos', icon: 'icono_programar_actividad.svg', href: '/panel/campamentos', requiresCanSeeAll: true, isGroupOnly: true },
 ]
 
 function PanelLayoutContent({ children }: { children: React.ReactNode }) {
@@ -42,7 +44,11 @@ function PanelLayoutContent({ children }: { children: React.ReactNode }) {
 
   const activeTab = tabs.find(t => pathname.startsWith(t.href))?.key || 'ficha'
 
+  const { isDistrito } = useTenant()
+
   const visibleTabs = tabs.filter(tab => {
+    if ((tab as any).isDistritoOnly && !isDistrito) return false
+    if ((tab as any).isGroupOnly && isDistrito) return false
     if (tab.alwaysShow) return true
     if (tab.requiresDirectivo && !directivo) return false
     if (tab.requiresUnit && !canSeeUnits) return false

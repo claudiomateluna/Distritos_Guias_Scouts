@@ -313,7 +313,14 @@ export default function BlogListing({
                   {post.imagen_destacada ? <img src={post.imagen_destacada} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" alt={post.titulo} /> : <div className="w-full h-full flex items-center justify-center text-blclr6 opacity-20 text-4xl font-display uppercase italic">Nua Mana</div>}
                 </div>
                 <div className="p-4 flex flex-col flex-1">
-                  <span className="text-[0.8em] text-blclr3 dark:text-bldclr3 uppercase font-bold">{mainCatName}</span>
+                  <div className="flex justify-between items-center mb-1 gap-2">
+                    <span className="text-[0.8em] text-blclr3 dark:text-bldclr3 uppercase font-bold">{mainCatName}</span>
+                    {!post.grupo_id && (
+                      <span className="px-2 py-0.5 rounded-full text-[0.65em] font-black uppercase tracking-wider bg-blclr4 text-blclr1 shadow-sm shrink-0">
+                        ⚜️ Distrito
+                      </span>
+                    )}
+                  </div>
                   <h2 className="text-[1.1em] font-bold font-display leading-tight mb-4 text-blclr4 dark:text-bldclr4 group-hover:text-blclr10 dark:group-hover:text-bldclr10 transition-colors uppercase">{post.titulo}</h2>
                   <p className="text-[1em] text-blclr9 dark:text-bldclr9 line-clamp-3 leading-relaxed font-body mb-6 italic">{post.extracto}</p>
                   <div className="mt-auto flex justify-between items-center"><span className="text-[1em] font-bold uppercase text-blclr10 dark:text-bldclr10 group-hover:translate-x-2 transition-transform duration-300 font-display">Leer más →</span></div>

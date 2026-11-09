@@ -27,8 +27,13 @@ export interface Grupo {
   nombre: string
   slug: string
   subdominio: string
-  dominio_personalizado?: string | null
+  codigo_activacion?: string | null
   activo: boolean
+  activado_en?: string | null
+  direccion_local?: string | null
+  horarios_funcionamiento?: string | null
+  historia_resumen?: string | null
+  dominio_personalizado?: string | null
   configuracion?: Record<string, any>
   created_at?: string
 }
@@ -127,6 +132,9 @@ export interface Perfil {
   rol_id: number | null
   unidad_id?: number | null
   grupo_id?: string | null
+  cargo_distrital?: string | null
+  es_equipo_distrital?: boolean | null
+  cargo_grupo?: string | null
   created_at?: string | null
   pertenece_grupo_nua_mana?: boolean | null
   apoderado_id?: string | null
@@ -233,6 +241,8 @@ export interface ActaParticipante {
 
 export interface Acta {
   id: string
+  distrito_id?: string | null
+  grupo_id?: string | null
   titulo?: string | null
   fecha: string
   unidad_id?: number | null

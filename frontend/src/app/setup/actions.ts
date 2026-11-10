@@ -141,6 +141,7 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
 
     if (authError || !authData.user) {
       console.error('Error al crear usuario auth distrital:', authError);
+      await supabase.from('distritos').delete().eq('id', distritoData.id);
       return { success: false, error: authError?.message || 'No se pudo crear la cuenta del administrador distrital.' };
     }
 
@@ -168,6 +169,8 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
 
     if (perfilError) {
       console.error('Error al guardar perfil admin distrital:', perfilError);
+      await supabase.auth.admin.deleteUser(userId);
+      await supabase.from('distritos').delete().eq('id', distritoData.id);
       return { success: false, error: `Error al crear perfil distrital: ${perfilError.message}` };
     }
 

@@ -142,6 +142,7 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
 
     if (perfilErr) {
       console.error('Error al crear perfil de jefatura:', perfilErr);
+      await supabase.auth.admin.deleteUser(userId);
       return { success: false, error: `Error al crear perfil: ${perfilErr.message}` };
     }
 

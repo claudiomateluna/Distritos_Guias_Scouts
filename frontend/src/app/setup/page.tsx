@@ -14,6 +14,7 @@ export default function SetupDistrictWizardPage() {
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [generalError, setGeneralError] = useState<string | null>(null);
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const [formData, setFormData] = useState<SetupDistrictFormData>({
     nombreDistrito: 'Distrito La Granja',
@@ -31,6 +32,9 @@ export default function SetupDistrictWizardPage() {
     adminTelefono: '+56 9 ',
     cargoDistrital: 'Director de Distrito',
   });
+
+  const isRutValid = validarRut(formData.adminRut);
+  const passwordsMatch = formData.adminPassword.length >= 6 && formData.adminPassword === confirmPassword;
 
   useEffect(() => {
     async function verify() {
@@ -73,7 +77,7 @@ export default function SetupDistrictWizardPage() {
     setGeneralError(null);
 
     if (!validarRut(formData.adminRut)) {
-      setGeneralError('El R.U.T. de la jefatura distrital no es válido.');
+      setGeneralError('El R.U.T. de la jefatura distrital no es válido. Revisa el número y el dígito verificador.');
       return;
     }
     if (!formData.adminEmail.includes('@')) {
@@ -82,6 +86,10 @@ export default function SetupDistrictWizardPage() {
     }
     if (formData.adminPassword.length < 6) {
       setGeneralError('La contraseña debe tener un mínimo de 6 caracteres.');
+      return;
+    }
+    if (formData.adminPassword !== confirmPassword) {
+      setGeneralError('Las contraseñas no coinciden. Por favor confirma la contraseña exactamente igual.');
       return;
     }
 
@@ -325,8 +333,19 @@ export default function SetupDistrictWizardPage() {
                         setFormData({ ...formData, adminRut: v });
                       }}
                       placeholder="12345678-9"
-                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                        formData.adminRut.length >= 8
+                          ? isRutValid
+                            ? 'border-green-500 focus:border-green-600'
+                            : 'border-red-500 focus:border-red-600'
+                          : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                      }`}
                     />
+                    {formData.adminRut.length >= 3 && (
+                      <p className={`text-[0.75em] mt-1 font-bold ${isRutValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                        {isRutValid ? '✓ R.U.T. válido' : '✕ R.U.T. inválido (formato: 12345678-9 o 12345678-K)'}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
@@ -358,6 +377,21 @@ export default function SetupDistrictWizardPage() {
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                      Teléfono de Contacto
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.adminTelefono}
+                      onChange={(e) => setFormData({ ...formData, adminTelefono: e.target.value })}
+                      placeholder="+56 9 1234 5678"
+                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
                       Contraseña Maestra (mínimo 6 caracteres) *
                     </label>
                     <input
@@ -368,6 +402,35 @@ export default function SetupDistrictWizardPage() {
                       placeholder="••••••••"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
+                    {formData.adminPassword.length > 0 && formData.adminPassword.length < 6 && (
+                      <p className="text-[0.75em] mt-1 text-red-500 font-bold">
+                        ✕ Mínimo 6 caracteres
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                      Confirmar Contraseña *
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                        confirmPassword.length > 0
+                          ? passwordsMatch
+                            ? 'border-green-500 focus:border-green-600'
+                            : 'border-red-500 focus:border-red-600'
+                          : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                      }`}
+                    />
+                    {confirmPassword.length > 0 && (
+                      <p className={`text-[0.75em] mt-1 font-bold ${passwordsMatch ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                        {passwordsMatch ? '✓ Las contraseñas coinciden' : '✕ Las contraseñas no coinciden'}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

@@ -19,6 +19,7 @@ function SetupGrupoContent() {
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const [formData, setFormData] = useState<SetupGroupFormData>({
     codigoActivacion: initialCode,
@@ -46,6 +47,9 @@ function SetupGrupoContent() {
     adminTelefono: '+56 9 ',
     claveRegistro: '2005',
   });
+
+  const isRutValid = validarRut(formData.adminRut);
+  const passwordsMatch = formData.adminPassword.length >= 6 && formData.adminPassword === confirmPassword;
 
   // Validar código si ya viene por URL
   useEffect(() => {
@@ -101,7 +105,7 @@ function SetupGrupoContent() {
     setErrorMsg(null);
 
     if (!validarRut(formData.adminRut)) {
-      setErrorMsg('El R.U.T. de la jefatura no es válido.');
+      setErrorMsg('El R.U.T. de la jefatura no es válido. Revisa el número y el dígito verificador.');
       return;
     }
     if (!formData.adminEmail.includes('@')) {
@@ -110,6 +114,10 @@ function SetupGrupoContent() {
     }
     if (formData.adminPassword.length < 6) {
       setErrorMsg('La contraseña debe tener al menos 6 caracteres.');
+      return;
+    }
+    if (formData.adminPassword !== confirmPassword) {
+      setErrorMsg('Las contraseñas no coinciden. Por favor confirma la contraseña exactamente igual.');
       return;
     }
 
@@ -433,8 +441,19 @@ function SetupGrupoContent() {
                           setFormData({ ...formData, adminRut: v });
                         }}
                         placeholder="12345678-9"
-                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                        className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                          formData.adminRut.length >= 8
+                            ? isRutValid
+                              ? 'border-green-500 focus:border-green-600'
+                              : 'border-red-500 focus:border-red-600'
+                            : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                        }`}
                       />
+                      {formData.adminRut.length >= 3 && (
+                        <p className={`text-[0.75em] mt-1 font-bold ${isRutValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                          {isRutValid ? '✓ R.U.T. válido' : '✕ R.U.T. inválido (formato: 12345678-9 o 12345678-K)'}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
@@ -464,20 +483,50 @@ function SetupGrupoContent() {
                         placeholder="••••••••"
                         className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                       />
+                      {formData.adminPassword.length > 0 && formData.adminPassword.length < 6 && (
+                        <p className="text-[0.75em] mt-1 text-red-500 font-bold">
+                          ✕ Mínimo 6 caracteres
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                        Clave de Registro para Miembros *
+                        Confirmar Contraseña *
                       </label>
                       <input
-                        type="text"
+                        type="password"
                         required
-                        value={formData.claveRegistro}
-                        onChange={(e) => setFormData({ ...formData, claveRegistro: e.target.value })}
-                        placeholder="2005"
-                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                          confirmPassword.length > 0
+                            ? passwordsMatch
+                              ? 'border-green-500 focus:border-green-600'
+                              : 'border-red-500 focus:border-red-600'
+                            : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                        }`}
                       />
+                      {confirmPassword.length > 0 && (
+                        <p className={`text-[0.75em] mt-1 font-bold ${passwordsMatch ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                          {passwordsMatch ? '✓ Las contraseñas coinciden' : '✕ Las contraseñas no coinciden'}
+                        </p>
+                      )}
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                      Clave de Registro para Miembros *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.claveRegistro}
+                      onChange={(e) => setFormData({ ...formData, claveRegistro: e.target.value })}
+                      placeholder="2005"
+                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                    />
                   </div>
                 </div>
               )}

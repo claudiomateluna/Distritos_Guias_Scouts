@@ -2689,7 +2689,7 @@ CREATE POLICY "Lectura selectiva de bitácoras" ON "public"."bitacoras_unidad" F
   OR ("unidad_id" = (SELECT "perfiles"."unidad_id" FROM "public"."perfiles" WHERE ("perfiles"."id" = "auth"."uid"())))
   OR (EXISTS (SELECT 1 FROM "public"."perfiles_unidades" pu WHERE ((pu."perfil_id" = "auth"."uid"()) AND (pu."unidad_id" = "bitacoras_unidad"."unidad_id")))))
   AND ((NOT "excluir_dirigentes") OR ("excluir_dirigentes" AND ((SELECT "perfiles"."rol_id" FROM "public"."perfiles" WHERE ("perfiles"."id" = "auth"."uid"())) > 8)))
-)
+);
 
 
 
@@ -2747,7 +2747,7 @@ CREATE POLICY "NNJ y Admins pueden crear entradas" ON "public"."bitacoras_unidad
     OR (EXISTS (SELECT 1 FROM "public"."perfiles_unidades" pu WHERE ((pu."perfil_id" = "auth"."uid"()) AND (pu."unidad_id" = "bitacoras_unidad"."unidad_id"))))
     OR (EXISTS (SELECT 1 FROM "public"."perfiles" WHERE (("perfiles"."id" = "auth"."uid"()) AND ("perfiles"."rol_id" = 1))))
   ))
-)
+);
 
 
 

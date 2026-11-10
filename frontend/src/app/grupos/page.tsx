@@ -118,7 +118,7 @@ export default function DirectoriGruposPage() {
                   <div className="p-6 bg-clr7/20 dark:bg-dclr7/20 border-t border-clr7 dark:border-dclr7 flex flex-col sm:flex-row gap-3">
                     <a
                       href={targetUrl}
-                      className="flex-1 py-3 px-6 rounded-xl bg-clr4 dark:bg-dclr4 text-clr1 dark:text-dclr1 font-black uppercase text-[0.8em] tracking-wider text-center hover:opacity-90 transition-all shadow-md"
+                      className="flex-1 py-3 px-6 rounded-xl bg-clr4 dark:bg-dclr4 text-white font-black uppercase text-[0.8em] tracking-wider text-center hover:opacity-90 transition-all shadow-md"
                     >
                       Entrar al Sitio del Grupo ➔
                     </a>

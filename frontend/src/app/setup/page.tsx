@@ -126,7 +126,7 @@ export default function SetupDistrictWizardPage() {
             </p>
             <Link
               href="/login"
-              className="inline-block py-3 px-8 rounded-xl bg-clr4 dark:bg-dclr4 text-clr1 dark:text-dclr1 font-black uppercase text-[0.8em] tracking-wider hover:opacity-90 transition-all shadow-md"
+              className="inline-block py-3 px-8 rounded-xl bg-clr4 dark:bg-dclr4 text-white font-black uppercase text-[0.8em] tracking-wider hover:opacity-90 transition-all shadow-md"
             >
               Ir a Iniciar Sesión ➔
             </Link>
@@ -389,7 +389,7 @@ export default function SetupDistrictWizardPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="py-3 px-8 rounded-xl bg-clr4 dark:bg-dclr4 text-clr1 dark:text-dclr1 font-black uppercase text-[0.8em] tracking-wider hover:opacity-90 transition-all shadow-md"
+                  className="py-3 px-8 rounded-xl bg-clr4 dark:bg-dclr4 text-white font-black uppercase text-[0.8em] tracking-wider hover:opacity-90 transition-all shadow-md"
                 >
                   Siguiente →
                 </button>

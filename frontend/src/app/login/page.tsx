@@ -52,15 +52,39 @@ export default function LoginPage() {
     setLoading(true)
     setError(null)
     try {
-      const authDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN || 'distrito.internal'
-      const emailAlias = `${data.rut.toLowerCase()}@${authDomain}`
+      const cleanRut = data.rut.trim().toUpperCase().replace(/\./g, '').toLowerCase()
 
-      const { error: authError } = await supabase.auth.signInWithPassword({
-        email: emailAlias,
-        password: data.password,
-      })
+      // Candidatos de dominio para resolución resiliente de alias
+      const candidateDomains = [
+        distrito?.configuracion?.dominio,
+        process.env.NEXT_PUBLIC_AUTH_DOMAIN,
+        'distrito.internal',
+        'distrito.cl',
+      ].filter((d): d is string => Boolean(d) && !d.includes(':'))
 
-      if (authError) throw authError
+      const uniqueDomains = Array.from(new Set(candidateDomains))
+
+      let lastError: any = null
+      let authenticated = false
+
+      for (const domain of uniqueDomains) {
+        const emailAlias = `${cleanRut}@${domain}`
+        const { error: authError } = await supabase.auth.signInWithPassword({
+          email: emailAlias,
+          password: data.password,
+        })
+
+        if (!authError) {
+          authenticated = true
+          break
+        } else {
+          lastError = authError
+        }
+      }
+
+      if (!authenticated) {
+        throw lastError
+      }
 
       window.location.href = '/panel' 
     } catch {

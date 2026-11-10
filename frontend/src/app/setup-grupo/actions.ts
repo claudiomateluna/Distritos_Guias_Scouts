@@ -100,8 +100,10 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
     const cleanRut = data.adminRut.trim().toUpperCase().replace(/\./g, '');
 
     // 1. Crear usuario en auth.users
-    const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'distrito.cl';
-    const authEmail = `${cleanRut.toLowerCase()}@${rootDomain}`;
+    const { data: distData } = await supabase.from('distritos').select('configuracion').limit(1).maybeSingle();
+    const distConfigDomain = (distData?.configuracion as any)?.dominio;
+    const authDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN || (distConfigDomain && !distConfigDomain.includes(':') ? distConfigDomain : 'distrito.cl');
+    const authEmail = `${cleanRut.toLowerCase()}@${authDomain}`;
 
     const { data: authData, error: authError } = await supabase.auth.admin.createUser({
       email: authEmail,

@@ -58,8 +58,8 @@ function getSupabase() {
 
 export const DEFAULT_SITE_CONFIG: SiteConfigRecord = {
   branding: {
-    nombre_grupo: 'Grupo Guías y Scouts',
-    nombre_corto: 'Mi Grupo',
+    nombre_grupo: 'Distrito Guías y Scouts',
+    nombre_corto: 'Mi Distrito',
     pretitulo: 'Guías y Scouts',
     slogan: 'Siempre Guia - Siempre Scout',
     mision: 'Nuestra misión es contribuir a la educación de jóvenes para que participen en la construcción de un mundo mejor, donde las personas se desarrollen plenamente y jueguen un papel constructivo en la sociedad.',

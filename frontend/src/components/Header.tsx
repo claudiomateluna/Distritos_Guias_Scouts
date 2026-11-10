@@ -17,6 +17,7 @@ import {
 } from './ui/iconos';
 import { useTheme } from '@/contexts/theme-context';
 import { useSiteConfigSafe } from '@/contexts/site-config-context';
+import { useTenant } from '@/contexts/TenantContext';
 import { supabase } from '@/lib/supabase';
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -32,7 +33,7 @@ const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 const FALLBACK = {
   logo_header: '/images/logos/agsch.webp',
   pretitulo: 'Guías y Scouts',
-  nombre_corto: 'Mi Grupo',
+  nombre_corto: 'Mi Distrito',
   slogan: 'Siempre Guia - Siempre Scout',
   label_panel: 'Mi Panel',
   label_login: 'Acceder',
@@ -48,7 +49,13 @@ const Header = () => {
   const config = useSiteConfigSafe();
   const logoHeader = config?.branding.logo_header ?? FALLBACK.logo_header;
   const pretitulo = config?.branding.pretitulo ?? FALLBACK.pretitulo;
-  const nombreCorto = config?.branding.nombre_corto ?? FALLBACK.nombre_corto;
+  const { isDistrito, distrito, grupo } = useTenant();
+  const defaultNombreCorto = isDistrito
+    ? (distrito?.nombre ? `Distrito ${distrito.nombre}` : FALLBACK.nombre_corto)
+    : (grupo?.nombre || 'Mi Grupo');
+  const nombreCorto = (config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Grupo')
+    ? config.branding.nombre_corto
+    : defaultNombreCorto;
   const slogan = config?.branding.slogan ?? FALLBACK.slogan;
   const labelPanel = config?.navigation.label_panel ?? FALLBACK.label_panel;
   const labelLogin = config?.navigation.label_login ?? FALLBACK.label_login;

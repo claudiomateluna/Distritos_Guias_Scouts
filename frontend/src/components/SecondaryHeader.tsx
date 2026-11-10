@@ -7,6 +7,7 @@ import Menubar from './ui/menu';
 import { IconoMenu, IconoAcceso } from './ui/iconos';
 import { useTheme } from '@/contexts/theme-context';
 import { useSiteConfigSafe } from '@/contexts/site-config-context';
+import { useTenant } from '@/contexts/TenantContext';
 import { supabase } from '@/lib/supabase';
 
 const SecondaryHeader = () => {
@@ -19,7 +20,13 @@ const SecondaryHeader = () => {
   const config = useSiteConfigSafe();
   const logoHeader = config?.branding.logo_header ?? '/images/logos/agsch.webp';
   const pretitulo = config?.branding.pretitulo ?? 'Guías y Scouts';
-  const nombreCorto = config?.branding.nombre_corto ?? 'Mi Grupo';
+  const { isDistrito, distrito, grupo } = useTenant();
+  const defaultNombreCorto = isDistrito
+    ? (distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Mi Distrito')
+    : (grupo?.nombre || 'Mi Grupo');
+  const nombreCorto = (config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Grupo')
+    ? config.branding.nombre_corto
+    : defaultNombreCorto;
   const slogan = config?.branding.slogan ?? 'Siempre Guia - Siempre Scout';
   const [title, setTitle] = useState('');
 

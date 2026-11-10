@@ -5240,7 +5240,7 @@ INSERT INTO public.configuracion_sitio (categoria, clave, valor, descripcion) VA
 ('pwa', 'icon_1024', '"/icon-1024x1024.png"', 'Ícono 1024x1024 de la PWA'),
 ('branding', 'mision', '"Nuestra misión es contribuir a la educación de jóvenes para que participen en la construcción de un mundo mejor, donde las personas se desarrollen plenamente y jueguen un papel constructivo en la sociedad."', 'Texto de misión en el footer'),
 ('branding', 'motto', '"Educación para la vida • Empoderamiento juvenil • Un mundo mejor"', 'Motto en el pie de página'),
-('branding', 'nombre_corto', '"Mi Grupo"', 'Nombre corto para headers y footers'),
+('branding', 'nombre_corto', '"Mi Distrito"', 'Nombre corto para headers y footers'),
 ('branding', 'nombre_grupo', '"Grupo de Guías y Scouts"', 'Nombre completo del grupo'),
 ('branding', 'pretitulo', '"Guías y Scouts"', 'Texto sobre el nombre institucional'),
 ('branding', 'slogan', '"Siempre Guia - Siempre Scout"', 'Slogan o lema del grupo'),

@@ -29,7 +29,7 @@ export async function generateStaticParams() {
   ]
 }
 
-export const UNIT_ICONS: Record<string, string> = {
+const UNIT_ICONS: Record<string, string> = {
   bandada: '/images/logos/iconos_golondrinas.svg',
   manada: '/images/logos/iconos_lobatos.svg',
   compania: '/images/logos/iconos_guias.svg',

@@ -185,7 +185,6 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
     for (const entry of brandingEntries) {
       await supabase.from('configuracion_sitio').upsert(
         {
-          distrito_id: distritoData.id,
           categoria: entry.categoria,
           clave: entry.clave,
           valor: JSON.stringify(entry.valor),

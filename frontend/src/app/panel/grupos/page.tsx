@@ -72,7 +72,7 @@ export default function PanelGruposDistritoPage() {
           <h2 className="text-xl font-black uppercase text-pclr4 dark:text-pdclr4 flex items-center gap-2">
             <span>⚜️</span> Grupos Scouts del Distrito
           </h2>
-          <p className="text-[0.8em] text-pclr2 dark:text-pdclr2 opacity-75 mt-1 font-medium">
+          <p className="text-[0.85em] text-pclr4 dark:text-pdclr4 opacity-80 mt-1 font-medium">
             Administra los grupos federados en tu distrito y genera códigos de activación para las nuevas jefaturas.
           </p>
         </div>
@@ -148,12 +148,12 @@ export default function PanelGruposDistritoPage() {
 
       {/* Lista de Grupos */}
       {loading ? (
-        <div className="p-12 text-center text-[0.85em] opacity-60 italic">Cargando grupos del distrito...</div>
+        <div className="p-12 text-center text-[0.85em] text-pclr4 dark:text-pdclr4 opacity-70 italic">Cargando grupos del distrito...</div>
       ) : grupos.length === 0 ? (
         <div className="p-12 text-center bg-pclr1 dark:bg-pdclr1 rounded-2xl border border-dashed border-pclr13 dark:border-pdclr13">
           <span className="text-4xl block mb-2">🏕️</span>
-          <p className="font-bold text-[0.9em] opacity-80">Aún no hay grupos creados en este distrito.</p>
-          <p className="text-[0.75em] opacity-60 mt-1">Haz clic en &quot;Nuevo Grupo Scout&quot; para registrar el primer grupo.</p>
+          <p className="font-bold text-[0.9em] text-pclr4 dark:text-pdclr4 opacity-90">Aún no hay grupos creados en este distrito.</p>
+          <p className="text-[0.8em] text-pclr4 dark:text-pdclr4 opacity-70 mt-1">Haz clic en &quot;Nuevo Grupo Scout&quot; para registrar el primer grupo.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -166,12 +166,12 @@ export default function PanelGruposDistritoPage() {
             return (
               <div
                 key={g.id}
-                className="p-6 rounded-2xl bg-pclr1 dark:bg-pdclr1 border border-pclr13 dark:border-pdclr13 space-y-4 hover:border-pclr4 transition-all"
+                className="p-6 rounded-2xl bg-pclr1 dark:bg-pdclr1 border border-pclr13 dark:border-pdclr13 space-y-4 hover:border-pclr4 dark:hover:border-pdclr4 transition-all"
               >
                 <div className="flex justify-between items-start">
                   <div>
                     <h3 className="font-black text-lg text-pclr4 dark:text-pdclr4">{g.nombre}</h3>
-                    <p className="text-[0.8em] font-mono opacity-70">
+                    <p className="text-[0.8em] font-mono text-pclr4 dark:text-pdclr4 opacity-80">
                       Subdominio: <span className="font-bold">{g.subdominio}</span>
                     </p>
                   </div>
@@ -187,7 +187,7 @@ export default function PanelGruposDistritoPage() {
                 </div>
 
                 {g.direccion_local && (
-                  <p className="text-[0.8em] opacity-75">
+                  <p className="text-[0.8em] text-pclr4 dark:text-pdclr4 opacity-80">
                     📍 {g.direccion_local} {g.horarios_funcionamiento ? `• ${g.horarios_funcionamiento}` : ''}
                   </p>
                 )}
@@ -221,7 +221,7 @@ export default function PanelGruposDistritoPage() {
                       href={`${targetUrl}/setup-grupo?codigo=${g.codigo_activacion}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="py-2 px-4 rounded-xl border border-pclr13 font-bold uppercase text-[0.75em] text-center hover:bg-pclr13/20 transition-all"
+                      className="py-2 px-4 rounded-xl border border-pclr13 dark:border-pdclr13 text-pclr4 dark:text-pdclr4 font-bold uppercase text-[0.75em] text-center hover:bg-pclr13/20 dark:hover:bg-pdclr13/20 transition-all"
                       title="Enlace para configurar"
                     >
                       Asistente
@@ -244,7 +244,7 @@ export default function PanelGruposDistritoPage() {
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="text-lg font-bold opacity-60 hover:opacity-100"
+                className="text-lg font-bold text-pclr4 dark:text-pdclr4 opacity-60 hover:opacity-100 transition-opacity"
               >
                 ✕
               </button>
@@ -271,7 +271,7 @@ export default function PanelGruposDistritoPage() {
                     }
                   }}
                   placeholder="Ej: Grupo Guía Scout San Francisco"
-                  className="w-full p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-pclr1 dark:bg-pdclr1 text-pclr2 dark:text-pdclr2 font-bold text-[0.9em] outline-none focus:border-pclr4"
+                  className="w-full p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-white dark:bg-[#151515] text-pclr4 dark:text-pdclr4 placeholder:text-pclr7/70 dark:placeholder:text-pdclr7/70 font-bold text-[0.9em] outline-none focus:border-pclr4 dark:focus:border-pdclr4 focus:ring-1 focus:ring-pclr4 dark:focus:ring-pdclr4 transition-all"
                 />
               </div>
 
@@ -288,9 +288,9 @@ export default function PanelGruposDistritoPage() {
                       setSubdominio(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))
                     }
                     placeholder="sanfrancisco"
-                    className="flex-1 p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-pclr1 dark:bg-pdclr1 text-pclr2 dark:text-pdclr2 font-bold text-[0.9em] outline-none focus:border-pclr4 font-mono"
+                    className="flex-1 p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-white dark:bg-[#151515] text-pclr4 dark:text-pdclr4 placeholder:text-pclr7/70 dark:placeholder:text-pdclr7/70 font-bold text-[0.9em] outline-none focus:border-pclr4 dark:focus:border-pdclr4 focus:ring-1 focus:ring-pclr4 dark:focus:ring-pdclr4 transition-all font-mono"
                   />
-                  <span className="text-[0.8em] font-mono opacity-60">.{process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'distrito.cl'}</span>
+                  <span className="text-[0.8em] font-mono text-pclr4 dark:text-pdclr4 opacity-75 font-semibold">.{process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'distrito.cl'}</span>
                 </div>
               </div>
 
@@ -298,14 +298,14 @@ export default function PanelGruposDistritoPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="py-2.5 px-5 rounded-xl border border-pclr13 text-[0.8em] font-bold uppercase"
+                  className="py-2.5 px-5 rounded-xl border border-pclr13 dark:border-pdclr13 text-pclr4 dark:text-pdclr4 hover:bg-pclr13/30 dark:hover:bg-pdclr13/30 text-[0.8em] font-bold uppercase transition-all"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="py-2.5 px-6 rounded-xl bg-pclr4 dark:bg-pdclr4 text-pclr1 dark:text-pdclr1 text-[0.8em] font-black uppercase hover:opacity-90 disabled:opacity-50"
+                  className="py-2.5 px-6 rounded-xl bg-pclr4 dark:bg-pdclr4 text-pclr1 dark:text-pdclr1 text-[0.8em] font-black uppercase hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer shadow-md"
                 >
                   {creating ? 'Creando...' : 'Crear y Generar Código ➔'}
                 </button>

@@ -234,7 +234,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigRecord = {
     // Base light (10)
     clr1: '#FFFFFF',
     clr2: '#1d1d1d',
-    clr3: '#95a5a6',
+    clr3: '#64748b',
     clr4: '#001558',
     clr5: '#FEB135',
     clr6: '#3eb34b',
@@ -245,7 +245,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigRecord = {
     // Base dark (10)
     dclr1: '#121212',
     dclr2: '#b0b0b0',
-    dclr3: '#8a8a8a',
+    dclr3: '#94a3b8',
     dclr4: '#ef4b3a',
     dclr5: '#ffcf33',
     dclr6: '#33a345',
@@ -610,7 +610,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigRecord = {
     pclr6: '#3eb34b', pdclr6: '#33a345',
     pclr6_opacity: 100, pdclr6_opacity: 100,
     // 7. Pestaña Inactiva
-    pclr7: '#95a5a6', pdclr7: '#8a8a8a',
+    pclr7: '#64748b', pdclr7: '#94a3b8',
     pclr7_opacity: 100, pdclr7_opacity: 100,
     // 8. Pestaña Activa / Acento
     pclr8: '#001558', pdclr8: '#ef4b3a',
@@ -628,7 +628,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigRecord = {
     pclr12: '#FFFFFF', pdclr12: '#FFFFFF',
     pclr12_opacity: 100, pdclr12_opacity: 100,
     // 13. Separadores Internos
-    pclr13: '#e9ecef', pdclr13: '#3c3c3c',
+    pclr13: '#cbd5e1', pdclr13: '#475569',
     pclr13_opacity: 100, pdclr13_opacity: 100,
     // 14. Bordes / Focus
     pclr14: '#001558', pdclr14: '#ef4b3a',

@@ -43,11 +43,6 @@ CREATE INDEX IF NOT EXISTS idx_grupos_subdominio ON public.grupos(subdominio);
 CREATE INDEX IF NOT EXISTS idx_grupos_slug ON public.grupos(slug);
 CREATE INDEX IF NOT EXISTS idx_grupos_codigo_activacion ON public.grupos(codigo_activacion);
 
-CREATE OR REPLACE FUNCTION public.current_user_grupo_id()
-RETURNS UUID AS $$
-  SELECT grupo_id FROM public.perfiles WHERE id = auth.uid()
-$$ LANGUAGE sql STABLE SECURITY DEFINER;
-
 -- ==============================================================================
 -- PLANTILLA BASE OPEN-SOURCE: PWA GESTIÓN GRUPOS GUÍAS Y SCOUTS
 -- ESQUEMA CONSOLIDADO Y COMPLETO DE BASE DE DATOS (SUPABASE / POSTGRESQL 15+)
@@ -5778,3 +5773,8 @@ GRANT ALL ON TABLE public.perfiles_unidades TO service_role;
 CREATE INDEX IF NOT EXISTS idx_perfiles_grupo_id ON public.perfiles(grupo_id);
 CREATE INDEX IF NOT EXISTS idx_perfiles_cargo_grupo ON public.perfiles(cargo_grupo);
 CREATE INDEX IF NOT EXISTS idx_perfiles_es_equipo_distrital ON public.perfiles(es_equipo_distrital);
+
+CREATE OR REPLACE FUNCTION public.current_user_grupo_id()
+RETURNS UUID AS $$
+  SELECT grupo_id FROM public.perfiles WHERE id = auth.uid()
+$$ LANGUAGE sql STABLE SECURITY DEFINER;

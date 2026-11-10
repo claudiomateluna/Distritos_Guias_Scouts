@@ -1421,53 +1421,7 @@ CREATE TABLE IF NOT EXISTS "public"."unidades" (
 
 ALTER TABLE "public"."unidades" OWNER TO "postgres";
 
--- ============================================================================
--- ASIGNACION MULTI-UNIDAD PARA DIRIGENTES Y GUIADORAS
--- ============================================================================
 
-CREATE TABLE IF NOT EXISTS public.perfiles_unidades (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    perfil_id UUID NOT NULL REFERENCES public.perfiles(id) ON DELETE CASCADE,
-    unidad_id INTEGER NOT NULL REFERENCES public.unidades(id) ON DELETE CASCADE,
-    es_principal BOOLEAN DEFAULT false,
-    created_at TIMESTAMPTZ DEFAULT now(),
-    CONSTRAINT perfiles_unidades_perfil_unidad_key UNIQUE (perfil_id, unidad_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_perfiles_unidades_perfil_id ON public.perfiles_unidades(perfil_id);
-CREATE INDEX IF NOT EXISTS idx_perfiles_unidades_unidad_id ON public.perfiles_unidades(unidad_id);
-
-ALTER TABLE public.perfiles_unidades ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "perfiles_unidades_select" ON public.perfiles_unidades;
-CREATE POLICY "perfiles_unidades_select"
-    ON public.perfiles_unidades
-    FOR SELECT
-    TO authenticated
-    USING (true);
-
-DROP POLICY IF EXISTS "perfiles_unidades_write" ON public.perfiles_unidades;
-CREATE POLICY "perfiles_unidades_write"
-    ON public.perfiles_unidades
-    FOR ALL
-    TO authenticated
-    USING (
-        EXISTS (
-            SELECT 1 FROM public.perfiles p
-            WHERE p.id = auth.uid()
-            AND p.rol_id IN (1, 2, 3)
-        )
-    )
-    WITH CHECK (
-        EXISTS (
-            SELECT 1 FROM public.perfiles p
-            WHERE p.id = auth.uid()
-            AND p.rol_id IN (1, 2, 3)
-        )
-    );
-
-GRANT ALL ON TABLE public.perfiles_unidades TO authenticated;
-GRANT ALL ON TABLE public.perfiles_unidades TO service_role;
 
 
 
@@ -2363,6 +2317,54 @@ ALTER TABLE ONLY "public"."tesoreria_rendiciones"
     ADD CONSTRAINT "tesoreria_rendiciones_unidad_id_fkey" FOREIGN KEY ("unidad_id") REFERENCES "public"."unidades"("id");
 
 
+
+-- ============================================================================
+-- ASIGNACION MULTI-UNIDAD PARA DIRIGENTES Y GUIADORAS
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS public.perfiles_unidades (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    perfil_id UUID NOT NULL REFERENCES public.perfiles(id) ON DELETE CASCADE,
+    unidad_id INTEGER NOT NULL REFERENCES public.unidades(id) ON DELETE CASCADE,
+    es_principal BOOLEAN DEFAULT false,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    CONSTRAINT perfiles_unidades_perfil_unidad_key UNIQUE (perfil_id, unidad_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_perfiles_unidades_perfil_id ON public.perfiles_unidades(perfil_id);
+CREATE INDEX IF NOT EXISTS idx_perfiles_unidades_unidad_id ON public.perfiles_unidades(unidad_id);
+
+ALTER TABLE public.perfiles_unidades ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "perfiles_unidades_select" ON public.perfiles_unidades;
+CREATE POLICY "perfiles_unidades_select"
+    ON public.perfiles_unidades
+    FOR SELECT
+    TO authenticated
+    USING (true);
+
+DROP POLICY IF EXISTS "perfiles_unidades_write" ON public.perfiles_unidades;
+CREATE POLICY "perfiles_unidades_write"
+    ON public.perfiles_unidades
+    FOR ALL
+    TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM public.perfiles p
+            WHERE p.id = auth.uid()
+            AND p.rol_id IN (1, 2, 3)
+        )
+    )
+    WITH CHECK (
+        EXISTS (
+            SELECT 1 FROM public.perfiles p
+            WHERE p.id = auth.uid()
+            AND p.rol_id IN (1, 2, 3)
+        )
+    );
+
+GRANT ALL ON TABLE public.perfiles_unidades TO authenticated;
+GRANT ALL ON TABLE public.perfiles_unidades TO service_role;
 
 CREATE POLICY "Acta adjuntos auth read" ON "public"."acta_adjuntos" FOR SELECT USING (("auth"."uid"() IS NOT NULL));
 
@@ -3993,6 +3995,7 @@ CREATE TABLE IF NOT EXISTS public.menu_items (
     icono TEXT,
     orden INTEGER NOT NULL DEFAULT 0,
     visible BOOLEAN NOT NULL DEFAULT true,
+    roles_permitidos TEXT[] DEFAULT '{}',
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -4018,6 +4021,7 @@ CREATE TABLE IF NOT EXISTS public.paginas_contenido (
     visible BOOLEAN NOT NULL DEFAULT true,
     es_padre BOOLEAN NOT NULL DEFAULT false,
     menu_item_id UUID REFERENCES public.menu_items(id) ON DELETE SET NULL,
+    formato TEXT NOT NULL DEFAULT 'markdown',
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
     UNIQUE(categoria, slug)
@@ -5754,22 +5758,22 @@ ALTER TABLE public.accidentes_seguro ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS accidentes_seguro_read ON public.accidentes_seguro;
 CREATE POLICY accidentes_seguro_read ON public.accidentes_seguro FOR SELECT
   USING (
-    es_admin_sitio() 
-    OR es_staff()
+    public.es_admin_sitio() 
+    OR public.es_staff()
     OR perfil_id = auth.uid() 
     OR apoderado_id = auth.uid()
-    OR es_apoderado_de(auth.uid(), perfil_id)
+    OR public.es_apoderado_de(auth.uid(), perfil_id)
   );
 
 DROP POLICY IF EXISTS accidentes_seguro_write ON public.accidentes_seguro;
 CREATE POLICY accidentes_seguro_write ON public.accidentes_seguro FOR ALL
   USING (
-    es_admin_sitio() 
-    OR es_staff()
+    public.es_admin_sitio() 
+    OR public.es_staff()
   )
   WITH CHECK (
-    es_admin_sitio() 
-    OR es_staff()
+    public.es_admin_sitio() 
+    OR public.es_staff()
   );
 
 

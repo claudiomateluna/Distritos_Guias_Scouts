@@ -114,7 +114,9 @@ Para que todos los subdominios presentes y futuros (`*.distritolagranja.cl`) ten
 ## 🌐 7. Desplegar la Aplicación Next.js PWA en Dokploy
 
 1. En tu proyecto de Dokploy, haz clic en **Create Service** -> **Application**.
-2. **Origen del Código:** Conecta tu repositorio Git (`Distritos_Guias_Scouts`).
+2. **Origen del Código:** 
+   - Selecciona **Git** o **GitHub** y conecta directamente la URL del repositorio público oficial (`https://github.com/nuamana/distritos-guias-scouts`) en la rama `main`.
+   - *Nota de Arquitectura:* Conectar directamente al repositorio oficial (en lugar de forkiar o descargar un ZIP) permite recibir actualizaciones, mejoras y parches de seguridad con 1 solo clic en Dokploy. (Ver sección 10).
 3. **Build Settings:**
    - **Build Type:** `Dockerfile`
    - **Dockerfile Path:** `frontend/Dockerfile`
@@ -184,3 +186,21 @@ VALUES (
 ```
 
 En ese mismo instante, `https://sanjuan.distritolagranja.cl` estará disponible con su propia plataforma activa.
+
+---
+
+## 🔄 10. Actualizaciones y Mantenimiento Continuo
+
+### ¿Cómo actualizar la aplicación cuando haya mejoras oficiales?
+1. **Actualización de la Aplicación en Dokploy:**
+   - Entra a Dokploy -> Selecciona tu aplicación `Distritos_Guias_Scouts`.
+   - Haz clic en **Deploy**.
+   - Dokploy bajará los últimos cambios de la rama `main` oficial, compilará el Dockerfile y reiniciará el contenedor sin tocar tu base de datos ni los datos de los grupos.
+   - *Tip:* Puedes activar el **Webhook de Auto-Deploy** en Dokploy para que tu servidor se actualice automáticamente cada vez que se publique un release oficial.
+2. **¿Por qué NO recomendamos usar Fork ni descargar ZIP en producción?**
+   - **Descargar ZIP:** Rompe el enlace con Git; tendrías que volver a configurar el VPS manualmente.
+   - **Fork de GitHub:** Un fork **NO** se actualiza automáticamente. Queda congelado en el tiempo hasta que sincronices manualmente con *"Sync fork"*, y si realizaste ajustes locales te arriesgas a sufrir conflictos de código (`merge conflicts`).
+   - Usa un **Fork** únicamente si eres programador y quieres contribuir con código nuevo mediante Pull Requests.
+3. **Migraciones de Base de Datos:**
+   - Cuando una nueva versión introduzca nuevas tablas o campos, revisa la carpeta `supabase/migrations/`.
+   - Copia el archivo SQL de la migración y ejecútalo en Supabase Studio -> **SQL Editor**.

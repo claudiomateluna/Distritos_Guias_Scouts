@@ -81,7 +81,10 @@ flowchart TD
 3. Entra a `http://IP_DE_TU_VPS:3000` y crea tu cuenta de administrador de Dokploy.
 4. En **Settings** -> **Traefik**, agrega `CF_DNS_API_TOKEN=tu_token_de_cloudflare` y activa el desafío DNS Let's Encrypt (ver detalle en [`DOKPLOY_DEPLOY.md`](DOKPLOY_DEPLOY.md)).
 5. Despliega **Supabase** en Dokploy y carga el archivo consolidado [`supabase/schema.sql`](supabase/schema.sql).
-6. Despliega la aplicación **Next.js PWA** conectando este repositorio con Dockerfile en `frontend/Dockerfile` y dominios: `distritolagranja.cl, *.distritolagranja.cl`.
+6. Despliega la aplicación **Next.js PWA**:
+   - En Dokploy -> **Application** -> **Source**: Conecta directamente la URL del repositorio oficial (`https://github.com/nuamana/distritos-guias-scouts`) apuntando a la rama `main` (así recibirás actualizaciones con un clic).
+   - **Build Type:** `Dockerfile` con ruta `frontend/Dockerfile`.
+   - **Domains:** `distritolagranja.cl, *.distritolagranja.cl` con SSL Let's Encrypt.
 
 ### Paso 5: Completar el Asistente Distrital (`/setup`)
 1. Abre en tu navegador `https://distritolagranja.cl/setup`.
@@ -142,3 +145,11 @@ Cuando el Director de Distrito redacta un acta en `distrito.cl/panel/actas` (Con
 
 ### ¿Cómo llegan los artículos del distrito a los grupos?
 Cualquier artículo o comunicado que la jefatura distrital publique desde el portal distrital aparece automáticamente en el blog de todos los grupos federados con la insignia oficial `⚜️ Comunicado Distrital`, manteniendo a toda la comunidad informada sin trabajo manual de copia.
+
+### 🔄 ¿Cómo se actualiza la plataforma cuando hay mejoras o nuevas versiones?
+- **Actualización con 1 Clic en Dokploy:** Como conectaste el servicio a la rama `main` del repositorio oficial, cuando publiquemos una mejora o actualización de seguridad, solo debes entrar a Dokploy y presionar **"Deploy"** (o activar el webhook de auto-deploy). Dokploy compilará la nueva versión y reemplazará el contenedor sin pérdida de datos.
+- **¿Por qué NO descargar un ZIP ni usar un Fork para producción?**
+  - **No usar ZIP:** Queda desvinculado del control de versiones y tendrías que reconfigurar todo el servidor a mano.
+  - **No usar Fork para producción:** Un fork en GitHub **NO** se actualiza automáticamente. Queda congelado en el tiempo hasta que hagas "Sync fork" manualmente, y si modificaste algún archivo te arriesgas a sufrir conflictos de código (`merge conflicts`).
+  - **¿Cuándo usar un Fork?** Únicamente si eres desarrollador y deseas programar nuevas funciones para enviar Pull Requests al proyecto.
+- **Migraciones de Base de Datos:** Si una actualización incluye cambios en la base de datos (nuevas tablas o columnas), se detallará en las notas de la versión. Solo deberás copiar el archivo de la migración correspondiente desde `supabase/migrations/` y ejecutarlo en el SQL Editor de Supabase en Dokploy.

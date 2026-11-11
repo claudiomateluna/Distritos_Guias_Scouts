@@ -16,5 +16,6 @@ export interface PaginaContenido {
   visible: boolean;
   es_padre: boolean;
   menu_item_id: string | null;
+  grupo_id?: string | null;
   created_at: string;
 }

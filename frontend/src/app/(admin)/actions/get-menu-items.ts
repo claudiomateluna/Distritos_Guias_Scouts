@@ -20,6 +20,7 @@ import { createClient } from '@supabase/supabase-js';
 import { buildTree } from '@/lib/menu-items';
 import { canSeeItem } from '@/lib/menu-permissions';
 import { enhanceMenuTitles, buildUnitNameMap } from '@/lib/unit-title';
+import { getCurrentTenantGrupoId } from '@/lib/content-service';
 import type { UnitNameRow } from '@/lib/unit-title';
 import type { MenuItem, MenuItemNode } from '@/lib/menu-items.types';
 
@@ -74,10 +75,20 @@ export async function getMenuItems(accessToken: string | null): Promise<GetMenuI
   const supabase = getSupabaseAnon(accessToken ?? undefined);
   const rolId = await resolveRolId(supabase, accessToken);
 
-  const { data, error } = await supabase
+  const targetGrupoId = await getCurrentTenantGrupoId();
+
+  let query = supabase
     .from('menu_items')
     .select('*')
     .order('orden');
+
+  if (targetGrupoId) {
+    query = query.or(`grupo_id.eq.${targetGrupoId},grupo_id.is.null`);
+  } else {
+    query = query.is('grupo_id', null);
+  }
+
+  const { data, error } = await query;
 
   if (error || !data) {
     console.warn('[get-menu-items] Failed to fetch menu items:', error?.message);

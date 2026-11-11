@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { useTenant } from '@/contexts/TenantContext';
 import { Rol } from '@/lib/roles';
 import { DEFAULT_SITE_CONFIG } from '@/lib/site-config';
 import { ADMIN_ZONES } from '@/lib/admin-zones';
@@ -31,6 +32,7 @@ import type { PaginaContenido } from '@/lib/paginas-contenido.types';
 
 export default function AdministracionPage() {
   const router = useRouter();
+  const { isDistrito, grupo } = useTenant();
   const [loading, setLoading] = useState(true);
   const [authorized, setAuthorized] = useState(false);
   const [config, setConfig] = useState<SiteConfigRecord>(DEFAULT_SITE_CONFIG);
@@ -39,18 +41,24 @@ export default function AdministracionPage() {
   const [pages, setPages] = useState<PaginaContenido[]>([]);
 
   const fetchMenuItems = async () => {
-    const { data } = await supabase
-      .from('menu_items')
-      .select('*')
-      .order('orden');
+    let query = supabase.from('menu_items').select('*').order('orden');
+    if (!isDistrito && grupo) {
+      query = query.or(`grupo_id.eq.${grupo.id},grupo_id.is.null`);
+    } else {
+      query = query.is('grupo_id', null);
+    }
+    const { data } = await query;
     if (data) setMenuItems(data as MenuItem[]);
   };
 
   const fetchPages = async () => {
-    const { data } = await supabase
-      .from('paginas_contenido')
-      .select('*')
-      .order('orden');
+    let query = supabase.from('paginas_contenido').select('*').order('orden');
+    if (!isDistrito && grupo) {
+      query = query.eq('grupo_id', grupo.id);
+    } else {
+      query = query.is('grupo_id', null);
+    }
+    const { data } = await query;
     if (data) setPages(data as PaginaContenido[]);
   };
 

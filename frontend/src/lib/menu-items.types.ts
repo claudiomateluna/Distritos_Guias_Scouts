@@ -12,6 +12,7 @@ export interface MenuItem {
   orden: number;
   visible: boolean;
   roles_permitidos: string[];
+  grupo_id?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -36,6 +37,7 @@ export interface MenuItemFlat {
   orden: number;
   visible: boolean;
   roles_permitidos: string[];
+  grupo_id?: string | null;
 }
 
 /**

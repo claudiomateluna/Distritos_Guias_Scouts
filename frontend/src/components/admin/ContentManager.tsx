@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 import 'suneditor/dist/css/suneditor.min.css';
 import { supabase } from '@/lib/supabase';
+import { useTenant } from '@/contexts/TenantContext';
 import type { PaginaContenido } from '@/lib/paginas-contenido.types';
 
 const SunEditor = dynamic(() => import('suneditor-react'), { ssr: false });
@@ -78,6 +79,7 @@ interface ContentManagerProps {
 }
 
 export default function ContentManager({ pages, onUpdate }: ContentManagerProps) {
+  const { isDistrito, grupo } = useTenant();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -127,6 +129,8 @@ export default function ContentManager({ pages, onUpdate }: ContentManagerProps)
     const siblings = pages.filter(p => p.categoria === categoria && !p.es_padre);
     const newOrder = siblings.length > 0 ? Math.max(...siblings.map(s => s.orden)) + 1 : 1;
 
+    const targetGrupoId = (!isDistrito && grupo) ? grupo.id : null;
+
     const { data: menuItem, error: menuErr } = await supabase
       .from('menu_items')
       .insert({
@@ -137,6 +141,7 @@ export default function ContentManager({ pages, onUpdate }: ContentManagerProps)
         orden: newOrder,
         visible: true,
         roles_permitidos: [],
+        grupo_id: targetGrupoId,
       })
       .select('id')
       .single();
@@ -163,6 +168,7 @@ export default function ContentManager({ pages, onUpdate }: ContentManagerProps)
         visible: true,
         es_padre: esPadre,
         menu_item_id: menuItem?.id || null,
+        grupo_id: targetGrupoId,
       });
 
     setSaving(false);

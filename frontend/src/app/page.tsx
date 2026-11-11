@@ -28,12 +28,7 @@ const DEFAULT_VISIBILITY: SectionVisibilityConfig = {
   faq: true,
 };
 
-export default function Home() {
-  const { isDistrito } = useTenant();
-
-  if (isDistrito) {
-    return <DistrictHomePage />;
-  }
+function GroupHomePage() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [user, setUser] = useState<any>(null);
   const router = useRouter();
@@ -162,4 +157,14 @@ export default function Home() {
       </main>
     </div>
   );
+}
+
+export default function Home() {
+  const { isDistrito } = useTenant();
+
+  if (isDistrito) {
+    return <DistrictHomePage />;
+  }
+
+  return <GroupHomePage />;
 }

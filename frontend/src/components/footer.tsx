@@ -47,9 +47,9 @@ const FALLBACK = {
 
 const NuaManaFooter = () => {
   const { isDistrito } = useTenant();
-  if (isDistrito) return null;
-
   const config = useSiteConfigSafe();
+
+  if (isDistrito) return null;
   const logoFooter = config?.branding.logo_footer ?? FALLBACK.logo_footer;
   const nombreGrupo = config?.branding.nombre_grupo ?? FALLBACK.nombre_grupo;
   const slogan = config?.branding.slogan ?? FALLBACK.slogan;

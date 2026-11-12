@@ -4032,9 +4032,9 @@ CREATE TABLE IF NOT EXISTS public.paginas_contenido (
     formato TEXT NOT NULL DEFAULT 'markdown',
     grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    CONSTRAINT paginas_contenido_categoria_slug_grupo_key UNIQUE NULLS NOT DISTINCT (categoria, slug, grupo_id)
 );
-CREATE UNIQUE INDEX IF NOT EXISTS idx_paginas_contenido_cat_slug_grupo ON public.paginas_contenido (categoria, slug, COALESCE(grupo_id, '00000000-0000-0000-0000-000000000000'::uuid));
 
 CREATE INDEX IF NOT EXISTS idx_paginas_contenido_categoria ON public.paginas_contenido(categoria);
 CREATE INDEX IF NOT EXISTS idx_paginas_contenido_slug ON public.paginas_contenido(slug);
@@ -5319,10 +5319,10 @@ INSERT INTO public.menu_items (id, parent_id, titulo, href, icono, orden, visibl
 ('a0000000-0000-0000-0000-000000000005', NULL, 'Nuestras Unidades', NULL, 'IconoUnidades', 5, true, '{}')
 ON CONFLICT (id) DO UPDATE SET titulo = EXCLUDED.titulo, href = EXCLUDED.href, icono = EXCLUDED.icono, orden = EXCLUDED.orden, roles_permitidos = EXCLUDED.roles_permitidos;
 
-INSERT INTO public.paginas_contenido (categoria, slug, titulo, descripcion, imagen, contenido, icono, orden, visible, es_padre, menu_item_id, formato) VALUES
-('acerca-de', 'acerca-de', 'Acerca de', 'Información institucional', '/agsch.svg', NULL, 'IconoAcercaDe', 0, true, true, 'a0000000-0000-0000-0000-000000000002', 'markdown'),
-('lo-que-hacemos', 'lo-que-hacemos', 'Lo que hacemos', 'Actividades y metodología', '/agsch.svg', NULL, 'IconoLoQueHacemos', 0, true, true, 'a0000000-0000-0000-0000-000000000003', 'markdown')
-ON CONFLICT (categoria, slug) DO UPDATE SET titulo = EXCLUDED.titulo, descripcion = EXCLUDED.descripcion, imagen = EXCLUDED.imagen, contenido = EXCLUDED.contenido, icono = EXCLUDED.icono, orden = EXCLUDED.orden, visible = EXCLUDED.visible, es_padre = EXCLUDED.es_padre, menu_item_id = EXCLUDED.menu_item_id, formato = EXCLUDED.formato;
+INSERT INTO public.paginas_contenido (categoria, slug, titulo, descripcion, imagen, contenido, icono, orden, visible, es_padre, menu_item_id, formato, grupo_id) VALUES
+('acerca-de', 'acerca-de', 'Acerca de', 'Información institucional', '/agsch.svg', NULL, 'IconoAcercaDe', 0, true, true, 'a0000000-0000-0000-0000-000000000002', 'markdown', NULL),
+('lo-que-hacemos', 'lo-que-hacemos', 'Lo que hacemos', 'Actividades y metodología', '/agsch.svg', NULL, 'IconoLoQueHacemos', 0, true, true, 'a0000000-0000-0000-0000-000000000003', 'markdown', NULL)
+ON CONFLICT (categoria, slug, grupo_id) DO UPDATE SET titulo = EXCLUDED.titulo, descripcion = EXCLUDED.descripcion, imagen = EXCLUDED.imagen, contenido = EXCLUDED.contenido, icono = EXCLUDED.icono, orden = EXCLUDED.orden, visible = EXCLUDED.visible, es_padre = EXCLUDED.es_padre, menu_item_id = EXCLUDED.menu_item_id, formato = EXCLUDED.formato;
 
 -- ============================================================================
 -- SEGURO SCOUT DE ACCIDENTES PERSONALES

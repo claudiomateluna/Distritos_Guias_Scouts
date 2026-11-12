@@ -29,6 +29,7 @@ export interface BlogListingProps {
   initialHasMore: boolean
   initialFiltersKey: string
   initialLoaded: boolean
+  grupoId?: string | null
 }
 
 export default function BlogListing({
@@ -38,6 +39,7 @@ export default function BlogListing({
   initialHasMore,
   initialFiltersKey,
   initialLoaded,
+  grupoId = null,
 }: BlogListingProps) {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -72,14 +74,14 @@ export default function BlogListing({
 
     // Carga perezosa de categorías activas con conteo (omitiendo las vacías)
     if (allCategorias.length === 0) {
-      const categorias = await fetchListingCategorias(supabase)
+      const categorias = await fetchListingCategorias(supabase, grupoId)
       if (categorias) {
         setAllCategorias(categorias.options)
         byIdRef.current = indexCategoriasById(categorias.allCategorias)
       }
     }
 
-    const { rows, hasMore: more } = await fetchListingPage(supabase, filters, pageNum)
+    const { rows, hasMore: more } = await fetchListingPage(supabase, filters, pageNum, grupoId)
 
     if (rows) {
       const processed = attachArticlePaths(rows, byIdRef.current)

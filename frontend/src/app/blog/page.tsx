@@ -12,6 +12,7 @@ import {
   type BlogArticle,
   type BlogCategoriaOption,
 } from '@/lib/blog-listing'
+import { getCurrentTenantGrupoId } from '@/lib/content-service'
 import type { CategoriaRow } from '@/lib/schema/types'
 import BlogListing from './BlogListing'
 
@@ -44,12 +45,12 @@ interface ServerListing {
  * the page ships empty and `initialLoaded=false` makes the client component
  * retry, which is also why `next build` can never fail on a dead Supabase.
  */
-async function loadFirstPage(filters: ReturnType<typeof parseBlogFilters>): Promise<ServerListing> {
+async function loadFirstPage(filters: ReturnType<typeof parseBlogFilters>, grupoId?: string | null): Promise<ServerListing> {
   const empty: ServerListing = { articulos: [], categorias: [], allCategorias: [], hasMore: false, loaded: false }
   try {
     const [page, categorias] = await Promise.all([
-      fetchListingPage(supabase, filters, 0),
-      fetchListingCategorias(supabase),
+      fetchListingPage(supabase, filters, 0, grupoId),
+      fetchListingCategorias(supabase, grupoId),
     ])
     if (!page.rows || !categorias) return empty
 
@@ -68,7 +69,8 @@ async function loadFirstPage(filters: ReturnType<typeof parseBlogFilters>): Prom
 
 export default async function BlogPage({ searchParams }: PageProps) {
   const filters = parseBlogFilters(await searchParams)
-  const listing = await loadFirstPage(filters)
+  const grupoId = await getCurrentTenantGrupoId()
+  const listing = await loadFirstPage(filters, grupoId)
 
   return (
     <Suspense fallback={<div className="p-20 text-center font-display uppercase italic text-blclr6 dark:text-bldclr6">Cargando bitácora...</div>}>
@@ -79,6 +81,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
         initialHasMore={listing.hasMore}
         initialFiltersKey={blogFiltersKey(filters)}
         initialLoaded={listing.loaded}
+        grupoId={grupoId}
       />
     </Suspense>
   )

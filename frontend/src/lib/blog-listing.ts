@@ -113,7 +113,7 @@ export const BLOG_LISTING_SELECT = `id, slug, titulo, extracto, imagen_destacada
 
 export function buildListingQuery(client: SupabaseClient, filters: BlogFilters, pageNum: number, grupoId?: string | null) {
   const selectStr = filters.category !== 'todas'
-    ? `id, slug, titulo, extracto, imagen_destacada, ${LINKED_CATS_INNER}`
+    ? `id, slug, titulo, extracto, imagen_destacada, grupo_id, ${LINKED_CATS_INNER}`
     : BLOG_LISTING_SELECT;
 
   let query = client
@@ -122,10 +122,6 @@ export function buildListingQuery(client: SupabaseClient, filters: BlogFilters, 
     .eq('estado', 'publicado')
     .order('created_at', { ascending: false })
     .order('id', { ascending: true });
-
-  if (grupoId) {
-    query = query.or(`grupo_id.eq.${grupoId},grupo_id.is.null`);
-  }
 
   if (grupoId) {
     query = query.or(`grupo_id.eq.${grupoId},grupo_id.is.null`);
@@ -168,8 +164,9 @@ export async function fetchListingPage(
   client: SupabaseClient,
   filters: BlogFilters,
   pageNum: number,
+  grupoId?: string | null,
 ): Promise<BlogListingPage> {
-  const { data, error } = await buildListingQuery(client, filters, pageNum);
+  const { data, error } = await buildListingQuery(client, filters, pageNum, grupoId);
   if (error) return { rows: null, hasMore: false };
   const rows = (data ?? []) as unknown as BlogArticleRow[];
   return { rows, hasMore: rows.length === POSTS_PER_PAGE };
@@ -182,12 +179,18 @@ export interface BlogListingCategorias {
   allCategorias: CategoriaRow[];
 }
 
-export async function fetchListingCategorias(client: SupabaseClient): Promise<BlogListingCategorias | null> {
+export async function fetchListingCategorias(client: SupabaseClient, grupoId?: string | null): Promise<BlogListingCategorias | null> {
+  let query = client
+    .from('articulo_categorias')
+    .select('categoria_id, categorias(id, nombre, slug, parent_id), articulos!inner(id, estado, grupo_id)')
+    .eq('articulos.estado', 'publicado');
+
+  if (grupoId) {
+    query = query.or(`grupo_id.eq.${grupoId},grupo_id.is.null`, { referencedTable: 'articulos' });
+  }
+
   const [rawLinksRes, allCatsRes] = await Promise.all([
-    client
-      .from('articulo_categorias')
-      .select('categoria_id, categorias(id, nombre, slug, parent_id), articulos!inner(id, estado)')
-      .eq('articulos.estado', 'publicado'),
+    query,
     client.from('categorias').select('id, nombre, slug, parent_id'),
   ]);
 

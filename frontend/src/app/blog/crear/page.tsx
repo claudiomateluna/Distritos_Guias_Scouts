@@ -287,7 +287,7 @@ export default function CrearArticuloPage() {
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error("Sesión expirada")
-      const { data: perfil } = await supabase.from('perfiles').select('rol_id').eq('id', user.id).single()
+      const { data: perfil } = await supabase.from('perfiles').select('rol_id, grupo_id').eq('id', user.id).single()
       const puedePublicarDirecto = perfil ? isDirectivo(perfil) : false
       const estadoFinal = puedePublicarDirecto ? 'publicado' : 'borrador'
 
@@ -319,7 +319,8 @@ export default function CrearArticuloPage() {
       const { data: art, error } = await supabase.from('articulos').insert([{
         titulo, slug, contenido: contenidoFinal, extracto: extractoAuto, 
         metadata: metadataFinal, etiquetas: tags, imagen_destacada, 
-        estado: estadoFinal, autor_id: user.id
+        estado: estadoFinal, autor_id: user.id,
+        grupo_id: perfil?.grupo_id || null
       }]).select().single()
 
       if (error) throw error

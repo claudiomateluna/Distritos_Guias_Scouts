@@ -56,6 +56,10 @@ Este manual detalla paso a paso el funcionamiento técnico y pedagógico de la p
 La plataforma está desarrollada como una **PWA (Progressive Web Application)** desacoplada sobre Next.js y Supabase. Esto permite que funcione como una aplicación nativa en teléfonos móviles sin necesidad de descargas desde tiendas comerciales, optimizando el consumo de datos y habilitando trabajo sin conexión.
 
 ### 1.1. Instalación PWA (iOS y Android)
+
+![Vista Móvil PWA](./docs/manual/screenshots/01_pwa_vista_movil.png)
+*Figura 1.1: Interfaz adaptada para dispositivos móviles PWA sin barras de navegador.*
+
 - **En Android (Chrome / Brave / Firefox)**:
   1. Abrir la URL del sitio en el navegador.
   2. Tocar el menú contextual del navegador (tres puntos verticales arriba a la derecha).
@@ -77,6 +81,10 @@ La plataforma está desarrollada como una **PWA (Progressive Web Application)** 
   - Asignación de acuerdos y compromisos en actas.
 
 ### 1.3. Modelo de Seguridad y Credenciales
+
+![Acceso al Portal y Login](./docs/manual/screenshots/01_acceso_login.png)
+*Figura 1.2: Acceso protegido al portal mediante R.U.N. y contraseña cifrada.*
+
 - **Política de Recuperación**: Por estrictas normas de protección de datos de menores de edad, **no existe botón de reseteo automático anónimo**. 
 - Si un apoderado o dirigente pierde su contraseña, debe solicitar el restablecimiento a la directiva o administrador del grupo, quien validará su identidad y emitirá un enlace temporal seguro desde `/panel/usuarios`.
 
@@ -85,6 +93,10 @@ La plataforma está desarrollada como una **PWA (Progressive Web Application)** 
 ## 2. Gestión de Miembros, Fichas Médicas y Autorizaciones
 
 ### 2.1. El Asistente de Registro y Ficha Familiar (18 Pasos)
+
+![Asistente de Registro](./docs/manual/screenshots/02_asistente_registro.png)
+*Figura 2.1: Asistente guiado de registro familiar con validación de RUT y datos de contacto.*
+
 El registro inicial de un beneficiario se realiza a través de un asistente guiado de 18 pasos diseñado para garantizar exhaustividad sin fatiga:
 1. **Datos Básicos del Pupilo**: Nombres, apellidos, RUT chileno (con validación automática de dígito verificador), fecha de nacimiento y género.
 2. **Ubicación y Vivienda**: Dirección, comuna y región de residencia.
@@ -92,6 +104,10 @@ El registro inicial de un beneficiario se realiza a través de un asistente guia
 4. **Vínculo Familiar y Apoderados**: Identificación de madre, padre o tutor legal, teléfonos de contacto permanente y correo electrónico.
 
 ### 2.2. Importancia de la Información Médica y Alertas Visuales
+
+![Ficha Médica y Alertas](./docs/manual/screenshots/02_ficha_medica_alertas.png)
+*Figura 2.2: Ficha médica del participante y visor de antecedentes clínicos prioritarios.*
+
 - **Peso y Estatura**: Es un requisito enfático del equipo de salud. **El peso y la estatura son obligatorios para calcular dosis pediátricas exactas** si un beneficiario debe ser atendido de urgencia en campamento.
 - **Alergias e Intolerancias**: Registro específico diferenciando alergias alimentarias (ej. maní, mariscos, huevo), medicamentosas (ej. penicilina, AINEs) e intolerancias (celiaquía, lactosa), con campo de texto libre para detallar protocolos de emergencia.
 - **Enfermedades Crónicas y Medicación Habitual**: Asma (y uso de inhaladores), diabetes, epilepsia, cardiopatías, indicando horarios y dosis.
@@ -119,6 +135,9 @@ El registro inicial de un beneficiario se realiza a través de un asistente guia
 
 ## 3. Nómina de Unidad y Contacto en Terreno
 
+![Nómina de Unidad y Contacto](./docs/manual/screenshots/03_nomina_unidad_contacto.png)
+*Figura 3.1: Nómina de miembros de la unidad con estado activo/inactivo y teléfonos directos.*
+
 ### 3.1. Nómina Activa vs. Miembros Inactivos
 - Cuando un niño, niña o joven deja de asistir al grupo, **nunca se debe eliminar su perfil**.
 - El dirigente marca al participante como **"Inactivo"**. Esto:
@@ -138,6 +157,9 @@ El registro inicial de un beneficiario se realiza a través de un asistente guia
 ---
 
 ## 4. Sistema de Actas y Gobernanza
+
+![Gestión de Actas y Acuerdos](./docs/manual/screenshots/04_actas_gobernanza.png)
+*Figura 4.1: Panel de actas con estados de confidencialidad, puntos de tabla y acuerdos.*
 
 El módulo de actas formaliza la toma de decisiones institucionales, consejos de unidad y comités de grupo, sustituyendo cuadernos de notas dispersos.
 
@@ -171,9 +193,16 @@ El módulo de actas formaliza la toma de decisiones institucionales, consejos de
 
 ## 5. Tesorería y Libro Financiero Digital
 
+![Panel de Tesorería y Balance](./docs/manual/screenshots/05_tesoreria_general.png)
+*Figura 5.1: Vista general de tesorería con balances y estados de cuenta.*
+
 Diseñado para reemplazar planillas de Excel complejas por un sistema transparente, accesible y auditado bajo el manual de cuentas de la Asociación de Guías y Scouts de Chile.
 
 ### 5.1. Libro de Caja y los 6 Ítems Presupuestarios Oficiales
+
+![Libro de Caja Digital](./docs/manual/screenshots/05_libro_caja_digital.png)
+*Figura 5.2: Libro de caja estructurado en los 6 ítems oficiales AGSCh.*
+
 Todos los movimientos se imputan estrictamente a uno de los 6 ítems oficiales:
 1. **Administrativo**: Gastos de oficina, papelería, internet de sede, artículos de aseo.
 2. **Operativo**: Cuotas anuales de registro distrital y nacional (AGSCh).
@@ -208,6 +237,9 @@ Todos los movimientos se imputan estrictamente a uno de los 6 ítems oficiales:
 
 ## 6. Inventario y Custodia de Materiales
 
+![Gestión de Inventario](./docs/manual/screenshots/06_inventario_materiales.png)
+*Figura 6.1: Inventario institucional, estado de conservación y custodia por unidad.*
+
 Permite llevar el inventario físico del grupo sin perder rastro de los equipos de campamento:
 - **Ficha de Artículo**: Nombre, categoría (Cocina, Campamento, Herramientas, Transmisiones, Sanidad), cantidad total, modelo y número de serie.
 - **Estado de Conservación**: Clasificado en *Excelente*, *Bueno*, *En Reparación* o *Dado de Baja*.
@@ -217,6 +249,9 @@ Permite llevar el inventario físico del grupo sin perder rastro de los equipos 
 ---
 
 ## 7. Libro de Mowha / Tally y Bitácoras Juveniles
+
+![Libro de Mowha / Tally](./docs/manual/screenshots/07_libro_mowha_tally.png)
+*Figura 7.1: Bitácora de tradiciones y registros de patrulla con privacidad de rama.*
 
 El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones.
 
@@ -229,9 +264,16 @@ El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman 
 
 ## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
 
+![Banco de Recursos y Blog](./docs/manual/screenshots/08_banco_actividades_blog.png)
+*Figura 8.1: Repositorio público e interoperable de actividades scouts.*
+
 El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos para planificar el programa de sábado a sábado.
 
 ### 8.1. Creación de Contenidos y Taxonomías
+
+![Formulario de Creación de Actividades](./docs/manual/screenshots/08_creador_actividades_formulario.png)
+*Figura 8.2: Editor de actividades con selección multi-categoría y objetivos educativos.*
+
 - **Categorías Estructuradas**:
   - *Actividades*: Dinámicas, Juegos, Juegos Nocturnos, Talleres.
   - *Técnicas*: Cabuyería, Campismo, Primeros Auxilios, Cocina, Pionerismo, Claves y Pistas, Animación.
@@ -273,6 +315,10 @@ flowchart LR
 ```
 
 ### 9.1. Fase 1: Diagnóstico y Énfasis
+
+![Gestor del Ciclo de Programa](./docs/manual/screenshots/09_ciclo_programa_fases.png)
+*Figura 9.1: Vista del ciclo de programa de unidad y navegación entre sus fases pedagógicas.*
+
 - La jefatura de unidad y los jóvenes analizan la realidad de la rama.
 - Se define un **Lema o Énfasis del Ciclo** (ej: *"Guardianes de la Naturaleza"* o *"Forjando la Autonomía"*), una fecha de inicio y una fecha de término.
 - Se cargan los objetivos de desarrollo que se priorizarán durante el período.
@@ -303,6 +349,10 @@ flowchart LR
 - A través de botones simples (*"Me gustó"* / *"No me gustó"* / Comentarios libres), el equipo dirigente recibe retroalimentación real sobre el impacto y diversión de su programa.
 
 ### 10.2. Autoevaluación de Objetivos Educativos (Escala 1 al 8)
+
+![Seguimiento de Progresión](./docs/manual/screenshots/10_progresion_evaluacion.png)
+*Figura 10.1: Panel de progresión personal y desafíos educativos.*
+
 - Periódicamente, cada joven ingresa a su perfil de progresión y evalúa sus desafíos educativos en una **escala cuantitativa del 1 al 8**:
   - `1 - 2`: Desafío no iniciado o en fase de descubrimiento.
   - `3 - 4`: Desafío en práctica inicial.
@@ -322,6 +372,10 @@ Esta comparativa triangular permite una conversación rica y constructiva en el 
 - Se registra la fecha exacta, lugar del campamento, dirigentes presentes, testigos de patrulla y la fotografía oficial de la ceremonia.
 
 ### 10.5. Módulo de Especialidades en 4 Fases Metodológicas
+
+![Módulo de Especialidades](./docs/manual/screenshots/10_especialidades_4fases.png)
+*Figura 10.2: Las 4 fases metodológicas de una especialidad (Sondeo, Exploración, Planificación, Ejecución).*
+
 El sistema acompaña al scout en el desarrollo de sus especialidades vocacionales mediante sus 4 etapas reglamentarias:
 1. **Sondeo**: El participante elige un tema de interés (ej: Astronomía, Primeros Auxilios, Cocina, Fotografía).
 2. **Exploración**: Se asigna un **Monitor de Especialidad** (dirigente del grupo o profesional externo de la comunidad) y se pactan los objetivos a cumplir.
@@ -344,6 +398,9 @@ Ante cualquier lesión ocurrida durante una actividad oficial scout, el sistema 
 ---
 
 ## 12. Panel de Administración del Sitio (`/administracion`)
+
+![Panel de Administración CMS](./docs/manual/screenshots/12_panel_administracion_cms.png)
+*Figura 12.1: Panel de administración para páginas fijas, menús y configuración distrital.*
 
 Acceso exclusivo para el Administrador de la plataforma (`rol_id = 1`) para personalizar la presencia digital del grupo o distrito:
 

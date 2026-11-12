@@ -1,231 +1,358 @@
 # Manual de Uso Oficial de la Plataforma Web ⚜️
-### Sistema de Gestión Integral para Grupos de Guías y Scouts
+### Sistema de Gestión Integral y Pedagógica para Grupos y Distritos de Guías y Scouts
 
-Este manual explica en detalle el funcionamiento de cada una de las secciones, herramientas y pestañas disponibles tanto en la **Intranet (`/panel`)** como en el **Panel de Administración del Sitio (`/administracion`)**.
-
----
-
-## 🧭 Índice del Manual
-
-- [PARTE 1: La Intranet de Gestión (`/panel`)](#parte-1-la-intranet-de-gestión-panel)
-  - [1.1. Inicio (Mi Perfil y Accesos Rápidos)](#11-inicio-mi-perfil-y-accesos-rápidos)
-  - [1.2. Mi Unidad (Nómina, Asistencia y Fichas en Mano)](#12-mi-unidad-nómina-asistencia-y-fichas-en-mano)
-  - [1.3. Ficha Médica y Seguro de Accidentes AGSCh / MAPFRE](#13-ficha-médica-y-seguro-de-accidentes-agsch--mapfre)
-  - [1.4. Sistema de Actas y Acuerdos de Grupo](#14-sistema-de-actas-y-acuerdos-de-grupo)
-  - [1.5. Tesorería, Libro Financiero y Recaudaciones](#15-tesorería-libro-financiero-y-recaudaciones)
-  - [1.6. Progresión Pedagógica, Especialidades y Ceremonias](#16-progresión-pedagógica-especialidades-y-ceremonias)
-  - [1.7. Ciclo de Programa de Unidad](#17-ciclo-de-programa-de-unidad)
-  - [1.8. Campamentos y Menús Culinarios](#18-campamentos-y-menús-culinarios)
-  - [1.9. Publicación de Artículos y Fichas de Actividad](#19-publicación-de-artículos-y-fichas-de-actividad)
-  - [1.10. Inventario de Grupo](#110-inventario-de-grupo)
-  - [1.11. Libro de Mowha / Tally de Unidad](#111-libro-de-mowha--tally-de-unidad)
-  - [1.12. Gestión de Usuarios y Roles](#112-gestión-de-usuarios-y-roles)
-- [PARTE 2: Panel de Administración del Sitio (`/administracion`)](#parte-2-panel-de-administración-del-sitio-administracion)
-  - [2.1. Pestaña Inicio (Portada y Secciones Públicas)](#21-pestaña-inicio-portada-y-secciones-públicas)
-  - [2.2. Pestaña Header (Cabecera y Navegación)](#22-pestaña-header-cabecera-y-navegación)
-  - [2.3. Pestaña Footer (Pie de Página y Contacto)](#23-pestaña-footer-pie-de-página-y-contacto)
-  - [2.4. Pestaña Global (SEO, PWA y Paleta de Colores)](#24-pestaña-global-seo-pwa-y-paleta-de-colores)
-  - [2.5. Pestaña Redes Sociales](#25-pestaña-redes-sociales)
-  - [2.6. Pestaña Menú de Navegación](#26-pestaña-menú-de-navegación)
-  - [2.7. Pestaña Contenido Fijo (Páginas Institucionales)](#27-pestaña-contenido-fijo-páginas-institucionales)
-  - [2.8. Pestaña Gestor de Unidades](#28-pestaña-gestor-de-unidades)
+Este manual detalla paso a paso el funcionamiento técnico y pedagógico de la plataforma, integrando todas las directrices, metodologías y recomendaciones explicadas en la capacitación oficial de la jefatura.
 
 ---
 
-# PARTE 1: La Intranet de Gestión (`/panel`)
+## 🧭 Tabla de Contenidos
 
-La Intranet es el espacio de trabajo privado donde dirigentes, guiadoras, apoderados y miembros juveniles interactúan de acuerdo a sus roles.
-
----
-
-### 1.1. Inicio (Mi Perfil y Accesos Rápidos)
-- **Datos Personales:** Permite revisar y actualizar dirección, teléfono celular, fecha de nacimiento y pertenencia religiosa/espiritual.
-- **Asignación Multi-Unidad:** Si eres Dirigente, Guiadora o Administrador, aquí puedes activar o cambiar qué unidades tienes a tu cargo (por ejemplo, si apoyas tanto en la Manada como en la Tropa). El sistema recordará tu unidad activa de forma persistente.
-- **Notificaciones Push:** Botón para activar notificaciones web en tu celular, avisándote cuando se publiquen salidas, acuerdos de actas o pagos pendientes.
-
----
-
-### 1.2. Mi Unidad (Nómina, Asistencia y Fichas en Mano)
-- **Selector de Unidad:** Si estás a cargo de más de una unidad, un selector superior te permite alternar al instante entre ramas sin recargar la página.
-- **Nómina de Beneficiarios:** Listado completo de niños, niñas y jóvenes de la unidad con su etapa de progresión actual.
-- **Botón de Llamada Rápida:** Al lado de cada beneficiario aparece el teléfono de su apoderado; al tocarlo desde un teléfono celular se abre la llamada directamente (ideal para emergencias en salidas).
-- **Control de Asistencia:** Permite marcar quiénes asistieron a cada reunión de sábado o campamento para alimentar automáticamente la evaluación de progresión personal.
-
----
-
-### 1.3. Ficha Médica y Seguro de Accidentes AGSCh / MAPFRE
-- **Ficha Médica Digital:**
-  - El apoderado completa el grupo sanguíneo, alergias alimentarias/medicamentosas, enfermedades crónicas, sistema de salud (Fonasa/Isapre) y seguro complementario.
-  - Se almacena de forma cifrada y queda disponible sin conexión a internet en el celular de los dirigentes durante campamentos.
-- **Módulo de Reclamo Seguro Scout (MAPFRE / AGSCh):**
-  - **Asistente Digital en 4 Pasos:** Ante un accidente cubierto por la póliza nacional de la AGSCh, el dirigente ingresa fecha, lugar, descripción, testigos y centro asistencial.
-  - **Generación de Formulario MAPFRE Oficial:** Rellena digitalmente el formulario PDF oficial de MAPFRE sin tachaduras, separando el nombre del médico del hospital y mapeando los datos de la póliza.
-  - **Constancia AGSCh con Firma Digital en Pantalla:** Genera la constancia oficial de accidente con firma dibujada en pantalla (con auto-recorte transparente), lista para enviar a la Oficina Nacional dentro del plazo legal de 8 días.
-
----
-
-### 1.4. Sistema de Actas y Acuerdos de Grupo
-- **Tipos de Actas:** Soporta Actas de Consejo de Grupo, Equipo de Unidad, Consejo de Unidad (Corte de Honor / Consejo de Roca) y Reuniones de Apoderados.
-- **Acuerdos y Fechas de Cumplimiento:** Cada acuerdo tiene un responsable asignado y una fecha límite, generando recordatorios automáticos.
-- **Firma Digital de Lectura:** Los miembros del consejo pueden firmar electrónicamente que leyeron y aprobaron el acta desde sus propios teléfonos.
-- **Adjuntos:** Permite subir listas de asistencia escaneadas, cotizaciones o fotografías en formato PDF o imagen.
-
----
-
-### 1.5. Tesorería, Libro Financiero y Recaudaciones
-Diseñado en estricto cumplimiento con los estándares contables de la Asociación de Guías y Scouts de Chile:
-- **Libro de Caja (`/panel/tesoreria/libro`):**
-  - Registro de **Ingresos** y **Egresos** categorizados en los 6 ítems oficiales:
-    1. *Administrativo* (materiales de oficina, aseo).
-    2. *Operativo* (cuota distrital, nacional).
-    3. *Programa* (gastos de campamentos, salidas).
-    4. *Proyecto* (campañas financieras, rifas).
-    5. *Infraestructura* (carpas, mantención de sede).
-    6. *Endeudamiento* (préstamos y amortizaciones).
-  - Emisión de **Vales de Caja** para respaldar anticipos de dinero a dirigentes.
-- **Recaudaciones (`/panel/tesoreria/recaudaciones`):**
-  - Creación de cobros para campamentos o cuotas mensuales.
-  - Vista de estado de pago por beneficiario (Pagado, Pendiente, Descuento hermano).
-  - Los apoderados pueden subir una foto de su comprobante de transferencia bancaria, la cual el tesorero aprueba con un solo clic.
-- **Rendiciones (`/panel/tesoreria/rendiciones`):**
-  - Balances de ingresos versus gastos por evento con cálculo automático de saldos a favor o déficits.
+1. [Arquitectura General y Acceso a la Plataforma](#1-arquitectura-general-y-acceso-a-la-plataforma)
+   - [1.1. Instalación PWA (iOS y Android)](#11-instalación-pwa-ios-y-android)
+   - [1.2. Notificaciones Push](#12-notificaciones-push)
+   - [1.3. Modelo de Seguridad y Credenciales](#13-modelo-de-seguridad-y-credenciales)
+2. [Gestión de Miembros, Fichas Médicas y Autorizaciones](#2-gestión-de-miembros-fichas-médicas-y-autorizaciones)
+   - [2.1. El Asistente de Registro y Ficha Familiar (18 Pasos)](#21-el-asistente-de-registro-y-ficha-familiar-18-pasos)
+   - [2.2. Importancia de la Información Médica y Alertas Visuales](#22-importancia-de-la-información-médica-y-alertas-visuales)
+   - [2.3. Autorizaciones Legales y Firma Digital en Pantalla](#23-autorizaciones-legales-y-firma-digital-en-pantalla)
+   - [2.4. Modo Offline: Herramienta "Preparar Campamento"](#24-modo-offline-herramienta-preparar-campamento)
+3. [Nómina de Unidad y Contacto en Terreno](#3-nómina-de-unidad-y-contacto-en-terreno)
+   - [3.1. Nómina Activa vs. Miembros Inactivos](#31-nómina-activa-vs-miembros-inactivos)
+   - [3.2. Asignación Multi-Unidad para Dirigentes](#32-asignación-multi-unidad-para-dirigentes)
+   - [3.3. Botón de Llamada Rápida de Emergencia](#33-botón-de-llamada-rápida-de-emergencia)
+4. [Sistema de Actas y Gobernanza](#4-sistema-de-actas-y-gobernanza)
+   - [4.1. Tipos de Actas y Roles de Reunión](#41-tipos-de-actas-y-roles-de-reunión)
+   - [4.2. Los 4 Niveles de Confidencialidad](#42-los-4-niveles-de-confidencialidad)
+   - [4.3. Estructura de Temas, Acuerdos y Firmas Electrónicas](#43-estructura-de-temas-acuerdos-y-firmas-electrónicas)
+5. [Tesorería y Libro Financiero Digital](#5-tesorería-y-libro-financiero-digital)
+   - [5.1. Libro de Caja y los 6 Ítems Presupuestarios Oficiales](#51-libro-de-caja-y-los-6-ítems-presupuestarios-oficiales)
+   - [5.2. Gestión de Recaudaciones (Cuotas, Rifas y Campamentos)](#52-gestión-de-recaudaciones-cuotas-rifas-y-campamentos)
+   - [5.3. Rendiciones de Gastos, Captura de Boletas y "Vales Por"](#53-rendiciones-de-gastos-captura-de-boletas-y-vales-por)
+   - [5.4. Fondos Específicos de Unidad y Coherencia Grupal](#54-fondos-específicos-de-unidad-y-coherencia-grupal)
+6. [Inventario y Custodia de Materiales](#6-inventario-y-custodia-de-materiales)
+7. [Libro de Mowha / Tally y Bitácoras Juveniles](#7-libro-de-mowha--tally-y-bitácoras-juveniles)
+8. [Banco de Actividades, Técnicas y Recursos (Blog Educativo)](#8-banco-de-actividades-técnicas-y-recursos-blog-educativo)
+   - [8.1. Creación de Contenidos y Taxonomías](#81-creación-de-contenidos-y-taxonomías)
+   - [8.2. Metadatos Educativos y Fichas en PDF](#82-metadatos-educativos-y-fichas-en-pdf)
+   - [8.3. Interoperabilidad (Compartir entre Grupos y Distritos)](#83-interoperabilidad-compartir-entre-grupos-y-distritos)
+9. [Ciclo de Programa de Unidad (El Núcleo Pedagógico)](#9-ciclo-de-programa-de-unidad-el-núcleo-pedagógico)
+   - [9.1. Fase 1: Diagnóstico y Énfasis](#91-fase-1-diagnóstico-y-énfasis)
+   - [9.2. Fase 2: Lluvia de Ideas y Propuestas Juveniles](#92-fase-2-lluvia-de-ideas-y-propuestas-juveniles)
+   - [9.3. Fase 3: Juego Democrático y Votación](#93-fase-3-juego-democrático-y-votación)
+   - [9.4. Fase 4: Calendarización, Vinculación y Flexibilidad](#94-fase-4-calendarización-vinculación-y-flexibilidad)
+10. [Evaluación, Progresión Personal y Especialidades](#10-evaluación-progresión-personal-y-especialidades)
+    - [10.1. Evaluación Cualitativa Juvenil de Actividades](#101-evaluación-cualitativa-juvenil-de-actividades)
+    - [10.2. Autoevaluación de Objetivos Educativos (Escala 1 al 8)](#102-autoevaluación-de-objetivos-educativos-escala-1-al-8)
+    - [10.3. Cierre de Ciclo y Radar Comparativo (Joven, Dirigente, Apoderado)](#103-cierre-de-ciclo-y-radar-comparativo-joven-dirigente-apoderado)
+    - [10.4. Ceremonias e Hitos de Progresión](#104-ceremonias-e-hitos-de-progresión)
+    - [10.5. Módulo de Especialidades en 4 Fases Metodológicas](#105-módulo-de-especialidades-en-4-fases-metodológicas)
+11. [Seguro Scout de Accidentes (AGSCh / MAPFRE)](#11-seguro-scout-de-accidentes-agsch--mapfre)
+12. [Panel de Administración del Sitio (`/administracion`)](#12-panel-de-administración-del-sitio-administracion)
 
 ---
 
-### 1.6. Progresión Pedagógica, Especialidades y Ceremonias
-- **Radar de Áreas de Desarrollo (`/panel/progresion/progreso`):**
-  - Gráfico interactivo tipo radar que muestra el crecimiento del beneficiario en las 6 áreas: *Corporalidad, Creatividad, Carácter, Afectividad, Sociabilidad y Espiritualidad*.
-  - Evaluación y autoevaluación guiada basada en las matrices de objetivos educativos de la rama.
-- **Especialidades (`/panel/progresion/especialidades`):**
-  - Catálogo de especialidades dividido en áreas de interés (Naturaleza, Deportes, Arte, Ciencia, Servicio).
-  - Registro del monitor asignado, tareas acordadas y aprobación de la insignia.
-- **Ceremonias e Hitos (`/panel/progresion/ceremonias`):**
-  - Registro histórico de Promesas Scouts, entrega de etapas de progresión y cambio de unidad.
-  - Guarda la fecha, lugar, dirigentes presentes y fotografía del momento solemne.
+## 1. Arquitectura General y Acceso a la Plataforma
+
+La plataforma está desarrollada como una **PWA (Progressive Web Application)** desacoplada sobre Next.js y Supabase. Esto permite que funcione como una aplicación nativa en teléfonos móviles sin necesidad de descargas desde tiendas comerciales, optimizando el consumo de datos y habilitando trabajo sin conexión.
+
+### 1.1. Instalación PWA (iOS y Android)
+- **En Android (Chrome / Brave / Firefox)**:
+  1. Abrir la URL del sitio en el navegador.
+  2. Tocar el menú contextual del navegador (tres puntos verticales arriba a la derecha).
+  3. Seleccionar **"Instalar aplicación"** o **"Agregar a la pantalla principal"**.
+  4. La aplicación creará un ícono independiente en el menú de aplicaciones, abriéndose en pantalla completa sin barra de navegación del navegador.
+- **En iOS (Safari)**:
+  1. Abrir la URL en Safari (los navegadores de terceros en iOS no permiten instalar PWAs de forma nativa).
+  2. Tocar el botón central de **"Compartir"** (cuadrado con flecha hacia arriba).
+  3. Deslizar hacia abajo y pulsar **"Agregar a pantalla de inicio"**.
+  4. Confirmar el nombre y presionar **"Agregar"**.
+
+### 1.2. Notificaciones Push
+- Para evitar spam invasivo al ingresar por primera vez, el sistema **no solicita permisos inmediatamente**.
+- Cada usuario debe ir a su perfil dentro de la intranet (`/panel`) y pulsar el botón **"Activar Notificaciones"**.
+- Las notificaciones alertan de forma instantánea sobre:
+  - Nueva salida o campamento programado.
+  - Firma de autorización requerida para un pupilo.
+  - Comprobante de pago aprobado o rechazado por tesorería.
+  - Asignación de acuerdos y compromisos en actas.
+
+### 1.3. Modelo de Seguridad y Credenciales
+- **Política de Recuperación**: Por estrictas normas de protección de datos de menores de edad, **no existe botón de reseteo automático anónimo**. 
+- Si un apoderado o dirigente pierde su contraseña, debe solicitar el restablecimiento a la directiva o administrador del grupo, quien validará su identidad y emitirá un enlace temporal seguro desde `/panel/usuarios`.
 
 ---
 
-### 1.7. Ciclo de Programa de Unidad
-- **Ciclo Activo (`/panel/ciclo/activo`):**
-  - Gestión de las 4 fases del ciclo: *Diagnóstico, Diseño/Elección de actividades, Desarrollo y Evaluación*.
-  - Vinculación de fichas de actividades del blog con los objetivos educativos que trabajan en los niños.
-- **Historial de Ciclos (`/panel/ciclo/historial`):**
-  - Memoria histórica de los lemas de ciclo, proyectos realizados y evaluaciones de años anteriores.
-- **Otras Unidades (`/panel/ciclo/otras-unidades`):**
-  - Permite a la jefatura de una rama revisar el ciclo de las demás unidades para coordinar campamentos conjuntos o transiciones de beneficiarios.
+## 2. Gestión de Miembros, Fichas Médicas y Autorizaciones
+
+### 2.1. El Asistente de Registro y Ficha Familiar (18 Pasos)
+El registro inicial de un beneficiario se realiza a través de un asistente guiado de 18 pasos diseñado para garantizar exhaustividad sin fatiga:
+1. **Datos Básicos del Pupilo**: Nombres, apellidos, RUT chileno (con validación automática de dígito verificador), fecha de nacimiento y género.
+2. **Ubicación y Vivienda**: Dirección, comuna y región de residencia.
+3. **Escolaridad**: Establecimiento educativo y nivel escolar en curso.
+4. **Vínculo Familiar y Apoderados**: Identificación de madre, padre o tutor legal, teléfonos de contacto permanente y correo electrónico.
+
+### 2.2. Importancia de la Información Médica y Alertas Visuales
+- **Peso y Estatura**: Es un requisito enfático del equipo de salud. **El peso y la estatura son obligatorios para calcular dosis pediátricas exactas** si un beneficiario debe ser atendido de urgencia en campamento.
+- **Alergias e Intolerancias**: Registro específico diferenciando alergias alimentarias (ej. maní, mariscos, huevo), medicamentosas (ej. penicilina, AINEs) e intolerancias (celiaquía, lactosa), con campo de texto libre para detallar protocolos de emergencia.
+- **Enfermedades Crónicas y Medicación Habitual**: Asma (y uso de inhaladores), diabetes, epilepsia, cardiopatías, indicando horarios y dosis.
+- **Salud Mental y Necesidades de Apoyo**: Diagnósticos médicos, dificultades sensoriales o necesidades de contención emocional, permitiendo al equipo dirigente anticipar adaptaciones pedagógicas con empatía y confidencialidad.
+- **Alertas Visuales en Nómina**: En la vista de unidad de los dirigentes, los miembros con condiciones críticas muestran un **distintivo médico rojo** que despliega su protocolo de emergencia en un toque.
+
+### 2.3. Autorizaciones Legales y Firma Digital en Pantalla
+- **Vinculación con Actividades**: Cuando un dirigente programa una salida o campamento, se genera automáticamente la solicitud de autorización legal para todos los miembros convocados.
+- **Pre-llenado de Textos Legales**: La plataforma inserta automáticamente el nombre completo del apoderado, su RUT, el nombre del beneficiario, destino de la actividad, fechas y jefatura a cargo.
+- **Firma Táctil**: El apoderado firma directamente con el dedo o lápiz táctil en el recuadro digital. El sistema aplica un algoritmo de auto-recorte transparente para estampar la firma sobre el documento legal.
+- **Semáforo de Cumplimiento**: En el panel del dirigente, las autorizaciones se ordenan en tiempo real:
+  - 🔴 **Rojo**: Autorización pendiente de firma.
+  - 🟢 **Verde**: Autorizada y firmada.
+  - 📄 **Descarga en PDF**: Permite generar un archivo consolidado con todas las autorizaciones listas para presentar ante la Dirección de Distrito o inspecciones en transporte.
+
+### 2.4. Modo Offline: Herramienta "Preparar Campamento"
+> [!IMPORTANT]
+> En la mayoría de los campamentos scouts la señal móvil es precaria o nula. No dependas de la conexión a internet en terreno.
+
+- Antes de salir de la ciudad, el dirigente a cargo ingresa a `/panel/ficha` y pulsa **"Preparar Campamento"**.
+- El sistema descarga de forma segura al almacenamiento local del navegador (`IndexedDB`) las fichas médicas completas, contactos telefónicos de apoderados y autorizaciones vigentes de toda su unidad.
+- Durante el campamento, la PWA funciona **100% offline**: permite consultar alergias, teléfonos y registrar asistencias. Al recuperar cobertura, los datos se sincronizan solos con el servidor central.
 
 ---
 
-### 1.8. Campamentos y Menús Culinarios
-- **Logística y Transporte:** Registro del lugar de campamento, contactos del recinto, contrato de buses y presupuesto global.
-- **Gestor de Menús Culinarios:**
-  - Planificador de desayunos, almuerzos, onces y cenas día por día.
-  - **Calculadora Automática de Ingredientes:** Multiplica las raciones de cada receta por el total de niños y adultos asistentes.
-  - **Lista de Compras Inteligente:** Agrupa los ingredientes por pasillos de supermercado (Verdulería, Carnicería, Abarrotes, Panadería) para hacer las compras de intendencia en minutos.
+## 3. Nómina de Unidad y Contacto en Terreno
+
+### 3.1. Nómina Activa vs. Miembros Inactivos
+- Cuando un niño, niña o joven deja de asistir al grupo, **nunca se debe eliminar su perfil**.
+- El dirigente marca al participante como **"Inactivo"**. Esto:
+  1. Oculta al beneficiario de las listas de asistencia diaria y recaudaciones activas.
+  2. Preserva intacto todo su historial de progresión, etapas alcanzadas, especialidades y actas pasadas.
+  3. Permite reactivarlo inmediatamente si regresa en futuros años.
+
+### 3.2. Asignación Multi-Unidad para Dirigentes
+- Si un adulto voluntario apoya en más de una rama (por ejemplo, es dirigente de Manada pero apoya técnicamente en la Tropa):
+  - Desde su perfil o en el selector superior de `/panel/unidad`, puede alternar entre sus unidades asignadas.
+  - La interfaz adapta instantáneamente nóminas, asistencia, etapas de progresión y objetivos educativos a la rama activa.
+
+### 3.3. Botón de Llamada Rápida de Emergencia
+- En la lista de participantes de la unidad, cada fila incluye un ícono de teléfono directo al lado del nombre del apoderado.
+- Al tocar el botón desde un smartphone, se abre el marcador del teléfono listo para llamar sin tener que copiar ni memorizar números en situaciones de estrés.
 
 ---
 
-### 1.9. Publicación de Artículos y Fichas de Actividad
-- **Editor Pedagógico:** Permite publicar juegos, técnicas de campismo, historias scouts o noticias institucionales.
-- **Ficha Técnica de Actividad:** Permite indicar duración, rango de edad, materiales, dinámica de juego, variaciones y objetivos educativos asociados.
+## 4. Sistema de Actas y Gobernanza
+
+El módulo de actas formaliza la toma de decisiones institucionales, consejos de unidad y comités de grupo, sustituyendo cuadernos de notas dispersos.
+
+### 4.1. Tipos de Actas y Roles de Reunión
+- **Ámbitos**:
+  - *Consejo de Grupo*: Jefatura de grupo, responsables de unidad y directiva de apoderados.
+  - *Equipo de Unidad*: Guiadoras y dirigentes de la rama respectiva.
+  - *Consejo de Unidad*: Instancias juveniles de toma de decisiones (Corte de Honor en Tropa/Compañía, Consejo de Roca en Manada, Parlamento en Clan).
+  - *Comité de Padres y Apoderados*: Asambleas y directivas familiares.
+- **Roles en el Acta**:
+  - **Propietario**: Creador y custodio del documento.
+  - **Tomador de Notas**: Encargado de redactar acuerdos en tiempo real.
+  - **Asistentes**: Miembros con derecho a voz y voto que deben firmar el acta.
+  - **Invitados**: Personas presentes sin compromiso de firma obligatoria.
+
+### 4.2. Los 4 Niveles de Confidencialidad
+
+| Nivel | Quién puede verla | Cuándo utilizarla |
+| :--- | :--- | :--- |
+| **Pública** | Toda la comunidad del grupo y apoderados | Informativos generales, asambleas abiertas |
+| **Pública Interna** *(Por defecto)* | Todos los dirigentes del grupo | Consejos de grupo de los sábados, coordinación de campamentos |
+| **Restringida** | Únicamente los asistentes convocados en el acta | Consejos de unidad específicos, evaluaciones de equipo |
+| **Confidencial** | Solo el creador y la Directiva del Grupo | Asuntos disciplinarios delicados, becas sociales, situaciones médicas privadas |
+
+### 4.3. Estructura de Temas, Acuerdos y Firmas Electrónicas
+- **Desglose de Temas**: Cada reunión se organiza por puntos de tabla. El sistema permite registrar el tiempo estimado versus tiempo real de discusión, resumen del debate y la conclusión aprobada.
+- **Gestión de Acuerdos**: Cada tarea aprobada contiene un responsable individual, fecha límite y nivel de prioridad. Al guardarse, se notifica automáticamente al responsable en su panel.
+- **Firma de Lectura y Aprobación**: Los asistentes reciben un aviso para firmar electrónicamente que leyeron el acta. El sistema estampa el registro con marca de tiempo inmutable.
 
 ---
 
-### 1.10. Inventario de Grupo
-- Control de carpas, toldos, cocinillas, hachas, balones y material de programa.
-- Registro de estado de conservación (Excelente, Bueno, En Reparación, Baja) y dirigente responsable de su custodia.
+## 5. Tesorería y Libro Financiero Digital
+
+Diseñado para reemplazar planillas de Excel complejas por un sistema transparente, accesible y auditado bajo el manual de cuentas de la Asociación de Guías y Scouts de Chile.
+
+### 5.1. Libro de Caja y los 6 Ítems Presupuestarios Oficiales
+Todos los movimientos se imputan estrictamente a uno de los 6 ítems oficiales:
+1. **Administrativo**: Gastos de oficina, papelería, internet de sede, artículos de aseo.
+2. **Operativo**: Cuotas anuales de registro distrital y nacional (AGSCh).
+3. **Programa**: Insumos para actividades de sábado, pasajes de excursiones, arriendo de predios de campamento.
+4. **Proyecto**: Fondos concursables, campañas económicas, venta de calendarios, bingos y rifas.
+5. **Infraestructura**: Adquisición y mantención de carpas, toldos, herramientas de pionerismo y reparaciones de sede.
+6. **Endeudamiento**: Amortización de deudas contraídas y préstamos internos transitorios.
+
+### 5.2. Gestión de Recaudaciones (Cuotas, Rifas y Campamentos)
+- **Creación de Cobros**: El tesorero crea un evento recaudatorio indicando título, monto sugerido o fijo, fecha de inicio y fecha tope de pago.
+- **Asignación**: Se define si aplica a todo el grupo o a unidades específicas. Solo aparecen los beneficiarios activos.
+- **Descuentos Justificados**: Es posible aplicar descuentos (por ejemplo, beneficio de hermanos o becas socioeconómicas). **El sistema exige registrar el motivo del descuento** para asegurar la transparencia contable en asambleas.
+- **Flujo de Pago por Apoderados**:
+  1. El apoderado ingresa a `/panel/tesoreria/recaudaciones` desde su celular.
+  2. Sube la fotografía o comprobante PDF de su transferencia bancaria.
+  3. El tesorero revisa el comprobante en su bandeja de entrada:
+     - Si es correcto, presiona **"Aprobar"** y el saldo del beneficiario se actualiza en verde.
+     - Si hay inconsistencias, presiona **"Rechazar"** y **escribe obligatoriamente el motivo** (ej: *"El monto transferido ($15.000) no coincide con la cuota fijada ($20.000)"*).
+  4. El apoderado recibe una notificación inmediata para corregir y reenviar su comprobante.
+
+### 5.3. Rendiciones de Gastos, Captura de Boletas y "Vales Por"
+- **Estructura Oficial AGSCh**: Las rendiciones consolidan el total gastado contra los fondos entregados, calculando automáticamente el saldo a reintegrar o reembolsar.
+- **Fotografía de Boletas**: Desde la PWA, los dirigentes pueden usar la cámara de su celular para capturar el comprobante al momento de la compra en el supermercado o ferretería.
+- **Figura "Vale Por"**: Para gastos de movilización local en transporte público o compras en ferias donde no se emite boleta formal, se utiliza la opción de *Vale Por*, especificando el concepto, monto y responsable que rinde.
+- **Impresión de Planilla de Rendición**: Genera un documento con la misma disposición exigida por los auditores de distrito y la oficina nacional.
+
+### 5.4. Fondos Específicos de Unidad y Coherencia Grupal
+- Aunque las unidades recauden fondos propios para sus proyectos (ej. venta de completos de la Tropa para su campamento de verano), **todos los dineros se registran contablemente en el libro general del grupo**.
+- El sistema permite filtrar por unidad para conocer su saldo disponible real, manteniendo la cuenta bancaria comunitaria en regla y previniendo desórdenes financieros.
 
 ---
 
-### 1.11. Libro de Mowha / Tally de Unidad
-- Diario mural digital donde la patrulla, seisena o equipo de unidad relata sus anécdotas, fotos y vivencias de cada campamento.
-- **Modo Confidencial:** Los jóvenes pueden marcar una entrada como privada para su rama, ocultándola de dirigentes regulares (solo visible por el Administrador Maestro).
+## 6. Inventario y Custodia de Materiales
+
+Permite llevar el inventario físico del grupo sin perder rastro de los equipos de campamento:
+- **Ficha de Artículo**: Nombre, categoría (Cocina, Campamento, Herramientas, Transmisiones, Sanidad), cantidad total, modelo y número de serie.
+- **Estado de Conservación**: Clasificado en *Excelente*, *Bueno*, *En Reparación* o *Dado de Baja*.
+- **Garantías y Procedencia**: Registro de factura de compra, fecha de vencimiento de garantía o nombre del donante.
+- **Responsable de Custodia**: Dirigente o miembro del equipo asignado como guardalmacén del ítem.
 
 ---
 
-### 1.12. Gestión de Usuarios y Roles
-- **Validación de Cuentas:** Cuando un dirigente se registra, su cuenta queda en espera. Aquí el Administrador la aprueba y le asigna el rol correcto (*Dirigente, Guiadora o Apoderado*).
-- **Asignación de Pupilos:** Vincula a los apoderados con sus hijos para que puedan firmar sus autorizaciones y ver sus fichas médicas.
-- **Reseteo de Contraseñas:** Permite generar enlaces de recuperación si un miembro extravía su clave.
+## 7. Libro de Mowha / Tally y Bitácoras Juveniles
+
+El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones.
+
+- **Creación por Beneficiarios**: Los jóvenes pueden redactar crónicas desde sus dispositivos, agregando imágenes tomadas durante las actividades.
+- **Privacidad y Mística Juvenil**:
+  - Una entrada puede marcarse como **Privada de Unidad**: en este caso, queda visible solo para los integrantes de la rama y oculta para los dirigentes regulares, fomentando la intimidad de patrulla.
+  - **Supervisión de Protección**: Para salvaguardar la seguridad de los menores, los administradores maestros siempre tienen capacidad de auditoría sobre el contenido global.
 
 ---
 
-# PARTE 2: Panel de Administración del Sitio (`/administracion`)
+## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
 
-Acceso exclusivo para el Administrador Maestro (`rol_id = 1`). Permite personalizar cada aspecto visual y de contenido del sitio público sin tocar código.
+El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos para planificar el programa de sábado a sábado.
 
----
+### 8.1. Creación de Contenidos y Taxonomías
+- **Categorías Estructuradas**:
+  - *Actividades*: Dinámicas, Juegos, Juegos Nocturnos, Talleres.
+  - *Técnicas*: Cabuyería, Campismo, Primeros Auxilios, Cocina, Pionerismo, Claves y Pistas, Animación.
+  - *Historia y Marco Simbólico*: Historia Scout, Historias Scouts, Biografías.
+- **Metadatos Técnicos Obligatorios**:
+  - Unidad objetivo (Manada, Compañía, Tropa, Avanzada, Clan).
+  - Áreas de desarrollo prioritarias.
+  - Duración estimada (ej: 20 minutos) y cantidad recomendada de participantes.
+  - Lugares aptos (Interior/Exterior, Campo Abierto, Salón, etc.).
+  - Lista de materiales requeridos.
+  - Variaciones y recomendaciones metodológicas de seguridad.
 
-### 2.1. Pestaña Inicio (Portada y Secciones Públicas)
-- **Hero (Portada Principal):** Título principal, subtítulo de impacto, textos de los botones de llamado a la acción y foto de fondo.
-- **Pilares / Características (Features):** Tarjetas con los valores del grupo (Naturaleza, Amistad, Servicio, Liderazgo).
-- **Testimonios:** Comentarios y vivencias de apoderados y jóvenes scouts.
-- **Visítanos y Mapa:** Dirección física de la sede, día y horario de reuniones (ej: Sábados de 15:30 a 18:30 hrs) y mapa interactivo.
-- **Preguntas Frecuentes (FAQ):** Respuestas a dudas comunes de apoderados nuevos (cuotas, uniformes, edades de ingreso).
-- **Paletas de Colores de Portada:** Personalización de colores de fondo, textos y acentos para cada bloque de la página de inicio.
+### 8.2. Metadatos Educativos y Fichas en PDF
+- **Objetivos Educativos Oficiales**: Toda actividad debe vincularse con los objetivos del catálogo oficial de la progresión y detallar el campo: **"¿Cómo se cumple en esta actividad?"**.
+- **Generación de Ficha Técnica PDF**:
+  - Genera un documento PDF oficial con el logo institucional del grupo estampado en el encabezado.
+  - Cuenta con un selector interactivo por Rama y Área de desarrollo, garantizando que el PDF descargado solo incluya los objetivos pertinentes al momento formativo.
 
----
-
-### 2.2. Pestaña Header (Cabecera y Navegación)
-- **Marca Institucional:** Subida del logotipo del grupo en formato SVG o PNG y ajuste del nombre principal.
-- **Colores de Barra de Navegación:** Colores del menú en modo claro y modo oscuro.
-- **Barra Secundaria:** Personalización de los botones de *Iniciar Sesión* y *Registro*.
-
----
-
-### 2.3. Pestaña Footer (Pie de Página y Contacto)
-- **Datos de Contacto Oficial:** Teléfono de jefatura, correo electrónico institucional (`contacto@migrupoguiascout.cl`) y dirección de la sede.
-- **Mensaje Institucional:** Lema del grupo, derechos reservados y enlaces legales.
-- **Colores del Pie de Página:** Personalización de colores de fondo y enlaces.
-
----
-
-### 2.4. Pestaña Global (SEO, PWA y Paleta de Colores)
-- **SEO y Posicionamiento:** Título para Google, descripción corta del grupo, palabras clave e imagen para compartir en WhatsApp y Facebook (Open Graph).
-- **PWA (Instalación Móvil):** Nombre de la app al instalarse en el celular, ícono de inicio y color de la barra del navegador.
-- **Colores Institucionales Base:** Definición de los colores del grupo (rojo, azul, verde, etc.) que se aplican automáticamente a botones, tarjetas y títulos de todo el sitio.
+### 8.3. Interoperabilidad (Compartir entre Grupos y Distritos)
+- Cada actividad publicada cuenta con un botón **"Compartir Ficha"**.
+- Permite transferir la actividad completa (título, descripción, HTML, objetivos, materiales y tiempos) a otro grupo o distrito mediante:
+  1. Enlace directo de importación remota.
+  2. Paquete de datos en formato JSON estructurado.
+- El sistema normaliza automáticamente objetivos, categorías y etiquetas al importarse en la plataforma receptora.
 
 ---
 
-### 2.5. Pestaña Redes Sociales
-- Enlaces directos a las redes oficiales del grupo:
-  - Instagram
-  - Facebook
-  - TikTok
-  - Canal de YouTube
-  - WhatsApp de contacto
-- Los íconos se activan o desactivan automáticamente en la cabecera y en el pie de página.
+## 9. Ciclo de Programa de Unidad (El Núcleo Pedagógico)
+
+El ciclo de programa es la herramienta que materializa el Método Scout en las unidades, estructurando períodos de 2 a 3 meses a través de 4 fases progresivas.
+
+```mermaid
+flowchart LR
+    F1["1. Diagnóstico y Énfasis"] --> F2["2. Propuestas y Lluvia de Ideas"]
+    F2 --> F3["3. Juego Democrático (Votación)"]
+    F3 --> F4["4. Calendarización y Vinculación"]
+    F4 --> F5["5. Evaluación y Radar de Progresión"]
+    F5 -.->|Nuevo Ciclo| F1
+```
+
+### 9.1. Fase 1: Diagnóstico y Énfasis
+- La jefatura de unidad y los jóvenes analizan la realidad de la rama.
+- Se define un **Lema o Énfasis del Ciclo** (ej: *"Guardianes de la Naturaleza"* o *"Forjando la Autonomía"*), una fecha de inicio y una fecha de término.
+- Se cargan los objetivos de desarrollo que se priorizarán durante el período.
+
+### 9.2. Fase 2: Lluvia de Ideas y Propuestas Juveniles
+- Los jóvenes proponen actividades, juegos, proyectos y excursiones que sueñan realizar.
+- Cada propuesta puede redactarse libremente o seleccionarse desde el banco de actividades de la plataforma.
+
+### 9.3. Fase 3: Juego Democrático y Votación
+- El dirigente configura las reglas de votación según la rama (por ejemplo, cada patrulla tiene 5 votos ponderados, o votación individual en Manada).
+- Los beneficiarios votan democráticamente sus actividades favoritas directamente en la aplicación.
+- Las actividades más votadas pasan automáticamente a la nómina de preselección.
+
+### 9.4. Fase 4: Calendarización, Vinculación y Flexibilidad
+- **El Calendario Visual**: Las actividades seleccionadas se distribuyen en los sábados del ciclo, asignando horarios y responsables.
+- **Códigos de Color**: El calendario distingue con claridad actividades propias de unidad y **actividades grupales o distritales** programadas mediante actas (ej: Aniversario del Grupo o San Jorge).
+- **Regla de Avance Sin Retorno**:
+  > [!CAUTION]
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
+- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
 
 ---
 
-### 2.6. Pestaña Menú de Navegación
-- **Gestor Visual de Enlaces:** Permite agregar nuevos botones al menú superior (ej: *Galería de Fotos*, *Campamentos*, *Documentos*).
-- **Jerarquía y Submenús:** Puedes arrastrar enlaces para crear menús desplegables.
-- **Permisos por Rol:** Define qué botones son públicos para todo el mundo y cuáles solo aparecen al iniciar sesión.
+## 10. Evaluación, Progresión Personal y Especialidades
+
+### 10.1. Evaluación Cualitativa Juvenil de Actividades
+- Al finalizar una reunión de sábado, **los beneficiarios evalúan la actividad jugada** (no los adultos).
+- A través de botones simples (*"Me gustó"* / *"No me gustó"* / Comentarios libres), el equipo dirigente recibe retroalimentación real sobre el impacto y diversión de su programa.
+
+### 10.2. Autoevaluación de Objetivos Educativos (Escala 1 al 8)
+- Periódicamente, cada joven ingresa a su perfil de progresión y evalúa sus desafíos educativos en una **escala cuantitativa del 1 al 8**:
+  - `1 - 2`: Desafío no iniciado o en fase de descubrimiento.
+  - `3 - 4`: Desafío en práctica inicial.
+  - `5 - 6`: Conducta consolidada y demostrada habitualmente en la patrulla.
+  - `7 - 8`: Maestría y capacidad de enseñar o inspirar a otros compañeros.
+
+### 10.3. Cierre de Ciclo y Radar Comparativo (Joven, Dirigente, Apoderado)
+Al finalizar el ciclo, la plataforma genera un gráfico tipo radar sobre las 6 áreas de desarrollo (*Corporalidad, Creatividad, Carácter, Afectividad, Sociabilidad y Espiritualidad*) comparando 3 miradas:
+1. **La autopercepción del joven**: Su propia autoevaluación.
+2. **La mirada pedagógica del dirigente**: Calificación asignada por el equipo de unidad.
+3. **La percepción familiar**: Evaluación completada por el apoderado desde el hogar.
+
+Esta comparativa triangular permite una conversación rica y constructiva en el consejo de unidad al momento de planificar el siguiente ciclo. Al cerrar oficialmente el ciclo, los datos se archivan en el historial histórico y la unidad queda lista para un nuevo diagnóstico.
+
+### 10.4. Ceremonias e Hitos de Progresión
+- Registro formal de investiduras de etapas (ej. *Cernícalo, Halcón, Cóndor* en Tropa o *Pista, Senda, Rumbo* en Manada) y entrega de Promesas Scouts.
+- Se registra la fecha exacta, lugar del campamento, dirigentes presentes, testigos de patrulla y la fotografía oficial de la ceremonia.
+
+### 10.5. Módulo de Especialidades en 4 Fases Metodológicas
+El sistema acompaña al scout en el desarrollo de sus especialidades vocacionales mediante sus 4 etapas reglamentarias:
+1. **Sondeo**: El participante elige un tema de interés (ej: Astronomía, Primeros Auxilios, Cocina, Fotografía).
+2. **Exploración**: Se asigna un **Monitor de Especialidad** (dirigente del grupo o profesional externo de la comunidad) y se pactan los objetivos a cumplir.
+3. **Planificación**: Se diseñan tareas concretas con plazos definidos y vinculación con las actividades de campamento.
+4. **Ejecución**: El beneficiario demuestra prácticamente sus conocimientos ante su unidad o comunidad y el monitor aprueba la entrega de la insignia.
 
 ---
 
-### 2.7. Pestaña Contenido Fijo (Páginas Institucionales)
-- Editor de páginas fijas del sitio:
-  - *¿Quiénes Somos?* (Historia del grupo y fundadores).
-  - *Ley y Promesa Guía y Scout*.
-  - *El Método Scout*.
-  - *Vida al Aire Libre*.
-- Permite redactar en formato enriquecido con fotos, subtítulos y enlaces.
+## 11. Seguro Scout de Accidentes (AGSCh / MAPFRE)
+
+Ante cualquier lesión ocurrida durante una actividad oficial scout, el sistema guía al dirigente en un flujo automatizado para no perder la cobertura de la póliza nacional:
+- **Plazo Fatal**: La notificación a la Asociación Nacional debe realizarse dentro de un **plazo máximo de 8 días hábiles** desde ocurrido el siniestro.
+- **Asistente en 4 Pasos**:
+  1. Identificación del accidentado, fecha, hora y lugar geográfico del hecho.
+  2. Relato circunstanciado del accidente y registro de testigos presenciales.
+  3. Constatación de atención médica, centro asistencial, diagnóstico y médico tratante.
+  4. Firma digital del dirigente responsable en pantalla.
+- **Documentos Generados**: El sistema emite automáticamente el Formulario Oficial de Declaración de Accidentes de MAPFRE y la constancia de notificación institucional listos para ser enviados al correo oficial de seguros de la AGSCh.
 
 ---
 
-### 2.8. Pestaña Gestor de Unidades
-- **Creación y Edición de Ramas:**
-  - Activar o desactivar unidades (Bandada, Manada, Compañía, Tropa, Avanzada, Clan).
-  - Si tu grupo tiene dos Tropas o dos Manadas, aquí puedes crear una segunda unidad independiente.
-- **Identidad de Cada Unidad:**
-  - Asignar nombre propio (ej: *Tropa San Jorge*).
-  - Subir la imagen de su bandera de unidad.
-  - Subir el diseño del pañolín de unidad.
-  - Escribir el lema y marco simbólico de la rama.
-  - Colores distintivos de la unidad.
+## 12. Panel de Administración del Sitio (`/administracion`)
+
+Acceso exclusivo para el Administrador de la plataforma (`rol_id = 1`) para personalizar la presencia digital del grupo o distrito:
+
+- **Header y Marca**: Subida del logotipo institucional en SVG o PNG, personalización de colores de la barra de navegación y botones de acceso.
+- **Páginas de Contenido Fijo**: Editor enriquecido para actualizar *¿Quiénes Somos?*, *Misión y Visión*, *Ley y Promesa*, *Método Scout* e información de la institución patrocinante.
+- **Menú de Navegación**: Administrador de enlaces para agregar botones, organizar submenús desplegables y restringir accesos según roles.
+- **Identidad de Unidades**: Personalización de banderas, pañolines, lemas, colores institucionales y configuración de ramas independientes (ej: segunda Tropa o Manada).
+- **SEO y Redes Sociales**: Configuración de meta-etiquetas para Google y enlaces directos a Instagram, Facebook, TikTok y canal de YouTube del grupo.
 
 ---
 
-*¡Buena Caza y Siempre Listos para Servir!* ⚜️
+*¡Buena Caza, Buena Ruta y Siempre Listos para Servir!* ⚜️

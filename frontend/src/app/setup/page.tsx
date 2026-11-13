@@ -21,7 +21,8 @@ export default function SetupDistrictWizardPage() {
     slugDistrito: '',
     region: '',
     zona: '',
-    lemaDistrital: '',
+    sloganDistrital: '',
+    misionDistrital: '',
     dominioRaiz: '',
     emailContacto: '',
     adminNombres: '',
@@ -231,15 +232,34 @@ export default function SetupDistrictWizardPage() {
 
                 <div>
                   <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                    Lema o Misión Distrital
+                    Slogan del Encabezado (Lema Corto)
                   </label>
                   <input
                     type="text"
-                    value={formData.lemaDistrital}
-                    onChange={(e) => setFormData({ ...formData, lemaDistrital: e.target.value })}
-                    placeholder="Ej: Coordinando la acción educativa y el servicio scout."
+                    value={formData.sloganDistrital}
+                    onChange={(e) => setFormData({ ...formData, sloganDistrital: e.target.value })}
+                    placeholder="Ej: Siempre Guia - Siempre Scout"
                     className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                   />
+                  <p className="text-[0.75em] text-clr2 opacity-70 mt-1">
+                    Frase breve que acompaña al logotipo en la barra de navegación superior.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                    Misión o Propósito Distrital
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={formData.misionDistrital}
+                    onChange={(e) => setFormData({ ...formData, misionDistrital: e.target.value })}
+                    placeholder="Ej: Coordinando la acción educativa y el servicio scout de nuestros grupos federados."
+                    className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4 resize-none"
+                  />
+                  <p className="text-[0.75em] text-clr2 opacity-70 mt-1">
+                    Declaración que se muestra en el pie de página (footer) y como descripción en motores de búsqueda.
+                  </p>
                 </div>
               </div>
             )}

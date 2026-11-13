@@ -24,7 +24,9 @@ export interface SetupDistrictFormData {
   slugDistrito: string;
   region: string;
   zona: string;
-  lemaDistrital: string;
+  sloganDistrital: string;
+  misionDistrital: string;
+  lemaDistrital?: string;
   dominioRaiz: string;
   emailContacto: string;
   adminNombres: string;
@@ -108,7 +110,7 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
         nombre: data.nombreDistrito.trim(),
         slug: cleanSlug,
         region: data.region?.trim() || 'Región Metropolitana',
-        lema: data.lemaDistrital?.trim() || 'Coordinando la acción educativa y el servicio scout.',
+        lema: (data.misionDistrital || data.lemaDistrital || 'Coordinando la acción educativa y el servicio scout de nuestros grupos.').trim(),
         logo_url: '/agsch.svg',
         configuracion: {
           dominio: data.dominioRaiz?.trim() || 'distrito.cl',
@@ -175,14 +177,19 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
     }
 
     // 4. Guardar configuración distrital en public.configuracion_sitio (grupo_id = NULL)
+    const sloganVal = (data.sloganDistrital || 'Siempre Guia - Siempre Scout').trim();
+    const misionVal = (data.misionDistrital || data.lemaDistrital || 'Coordinando la acción educativa y el servicio scout de nuestros grupos.').trim();
+
     const brandingEntries = [
       { categoria: 'branding', clave: 'nombre_grupo', valor: data.nombreDistrito.trim(), descripcion: 'Nombre del Distrito' },
       { categoria: 'branding', clave: 'nombre_corto', valor: data.nombreDistrito.trim(), descripcion: 'Nombre corto distrital' },
-      { categoria: 'branding', clave: 'lema', valor: (data.lemaDistrital || 'Siempre Listos para Servir').trim(), descripcion: 'Lema distrital' },
+      { categoria: 'branding', clave: 'slogan', valor: sloganVal, descripcion: 'Slogan del encabezado' },
+      { categoria: 'branding', clave: 'mision', valor: misionVal, descripcion: 'Misión distrital' },
+      { categoria: 'branding', clave: 'lema', valor: sloganVal, descripcion: 'Lema distrital (compatibilidad)' },
       { categoria: 'branding', clave: 'zona', valor: (data.zona || 'Zona').trim(), descripcion: 'Zona oficial' },
       { categoria: 'branding', clave: 'distrito', valor: data.nombreDistrito.trim(), descripcion: 'Distrito oficial' },
       { categoria: 'seo', clave: 'title', valor: `${data.nombreDistrito.trim()} - Asociación de Guías y Scouts de Chile`, descripcion: 'Título SEO Distrital' },
-      { categoria: 'seo', clave: 'description', valor: `Portal oficial del ${data.nombreDistrito.trim()}. Coordinación de grupos scouts, actividades y formación juvenil.`, descripcion: 'Descripción SEO' },
+      { categoria: 'seo', clave: 'description', valor: `Portal oficial del ${data.nombreDistrito.trim()}. ${misionVal}`, descripcion: 'Descripción SEO' },
     ];
 
     for (const entry of brandingEntries) {

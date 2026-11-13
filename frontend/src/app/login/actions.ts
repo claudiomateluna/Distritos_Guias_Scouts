@@ -72,13 +72,13 @@ export async function resolveAuthEmailAction(identifier: string): Promise<{
     const dominioConfig = distrito?.configuracion?.dominio;
     const authEnvDomain = process.env.NEXT_PUBLIC_AUTH_DOMAIN;
 
-    const domainList = [
+    const domainList: string[] = [
       dominioConfig,
       authEnvDomain,
       'distritolafarm.cl',
       'distrito.internal',
       'distrito.cl',
-    ].filter((d): d is string => Boolean(d) && !d.includes(':'));
+    ].filter((d): d is string => Boolean(d) && !d?.includes(':'));
 
     const candidateEmails: string[] = [];
     const rutVariants = Array.from(new Set([canonical.toLowerCase(), padded.toLowerCase(), rawWithHyphen.toLowerCase()]));

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import SecondaryHeader from '@/components/SecondaryHeader';
 import { checkIsFirstRun, completeDistrictSetupAction, type SetupDistrictFormData } from './actions';
-import { validarRut } from '@/lib/validation-utils';
+import { validarRut, validarEmail, aplicarMascaraTelefono, validarTelefonoChileno } from '@/lib/validation-utils';
 
 export default function SetupDistrictWizardPage() {
   const router = useRouter();
@@ -35,6 +35,9 @@ export default function SetupDistrictWizardPage() {
   });
 
   const isRutValid = validarRut(formData.adminRut);
+  const isAdminEmailValid = validarEmail(formData.adminEmail);
+  const isEmailContactoValid = validarEmail(formData.emailContacto);
+  const isAdminPhoneValid = validarTelefonoChileno(formData.adminTelefono);
   const passwordsMatch = formData.adminPassword.length >= 6 && formData.adminPassword === confirmPassword;
 
   useEffect(() => {
@@ -60,8 +63,8 @@ export default function SetupDistrictWizardPage() {
       }
     }
     if (step === 2) {
-      if (!formData.dominioRaiz.trim() || !formData.emailContacto.includes('@')) {
-        setGeneralError('Ingresa un dominio y correo de contacto válidos.');
+      if (!formData.dominioRaiz.trim() || !validarEmail(formData.emailContacto)) {
+        setGeneralError('Ingresa un dominio y un correo de contacto válidos (ej: contacto@distrito.cl).');
         return;
       }
     }
@@ -81,8 +84,12 @@ export default function SetupDistrictWizardPage() {
       setGeneralError('El R.U.T. de la jefatura distrital no es válido. Revisa el número y el dígito verificador.');
       return;
     }
-    if (!formData.adminEmail.includes('@')) {
-      setGeneralError('Ingresa un correo electrónico válido para la jefatura.');
+    if (!validarEmail(formData.adminEmail)) {
+      setGeneralError('Ingresa un correo electrónico válido para la jefatura (ej: nombre@correo.cl).');
+      return;
+    }
+    if (formData.adminTelefono && formData.adminTelefono.trim() !== '+56 9 ' && !validarTelefonoChileno(formData.adminTelefono)) {
+      setGeneralError('El teléfono de contacto debe tener 9 dígitos válidos (+56 9 XXXX XXXX).');
       return;
     }
     if (formData.adminPassword.length < 6) {
@@ -295,10 +302,21 @@ export default function SetupDistrictWizardPage() {
                     type="email"
                     required
                     value={formData.emailContacto}
-                    onChange={(e) => setFormData({ ...formData, emailContacto: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, emailContacto: e.target.value.trim() })}
                     placeholder="contacto@distritolagranja.cl"
-                    className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                    className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                      formData.emailContacto.length >= 3
+                        ? isEmailContactoValid
+                          ? 'border-green-500 focus:border-green-600'
+                          : 'border-red-500 focus:border-red-600'
+                        : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                    }`}
                   />
+                  {formData.emailContacto.length >= 3 && (
+                    <p className={`text-[0.75em] mt-1 font-bold ${isEmailContactoValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                      {isEmailContactoValid ? '✓ Correo válido' : '✕ Ingresa un correo electrónico válido (ej: contacto@distrito.cl)'}
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -391,22 +409,47 @@ export default function SetupDistrictWizardPage() {
                       type="email"
                       required
                       value={formData.adminEmail}
-                      onChange={(e) => setFormData({ ...formData, adminEmail: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, adminEmail: e.target.value.trim() })}
                       placeholder="jefatura@correo.cl"
-                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                        formData.adminEmail.length >= 3
+                          ? isAdminEmailValid
+                            ? 'border-green-500 focus:border-green-600'
+                            : 'border-red-500 focus:border-red-600'
+                          : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                      }`}
                     />
+                    {formData.adminEmail.length >= 3 && (
+                      <p className={`text-[0.75em] mt-1 font-bold ${isAdminEmailValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                        {isAdminEmailValid ? '✓ Correo válido' : '✕ Ingresa un correo electrónico válido (ej: nombre@correo.cl)'}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
                       Teléfono de Contacto <span className="text-red-500">*</span>
                     </label>
                     <input
-                      type="text"
+                      type="tel"
                       value={formData.adminTelefono}
-                      onChange={(e) => setFormData({ ...formData, adminTelefono: e.target.value })}
+                      onChange={(e) => {
+                        const masked = aplicarMascaraTelefono(e.target.value);
+                        setFormData({ ...formData, adminTelefono: masked });
+                      }}
                       placeholder="+56 9 1234 5678"
-                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
+                        formData.adminTelefono.trim() && formData.adminTelefono !== '+56 9 '
+                          ? isAdminPhoneValid
+                            ? 'border-green-500 focus:border-green-600'
+                            : 'border-red-500 focus:border-red-600'
+                          : 'border-clr7 dark:border-dclr7 focus:border-clr4'
+                      }`}
                     />
+                    {formData.adminTelefono.trim() && formData.adminTelefono !== '+56 9 ' && (
+                      <p className={`text-[0.75em] mt-1 font-bold ${isAdminPhoneValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
+                        {isAdminPhoneValid ? '✓ Teléfono válido (+56 9 XXXX XXXX)' : '✕ Formato requerido: +56 9 XXXX XXXX (9 dígitos)'}
+                      </p>
+                    )}
                   </div>
                 </div>
 

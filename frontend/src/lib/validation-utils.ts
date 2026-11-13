@@ -48,3 +48,37 @@ export const validarRut = (rut: string): boolean => {
   const expectedDv = res === 11 ? '0' : res === 10 ? 'k' : res.toString();
   return expectedDv === dv.toLowerCase();
 };
+
+/**
+ * Valida un correo electrónico según formato estándar (nombre@dominio.tld).
+ */
+export const validarEmail = (email?: string | null): boolean => {
+  if (!email) return false;
+  const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  return regex.test(email.trim());
+};
+
+/**
+ * Aplica máscara dinámica para teléfonos móviles chilenos: +56 9 XXXX XXXX
+ */
+export const aplicarMascaraTelefono = (val?: string | null): string => {
+  if (!val) return '+56 9 ';
+  let d = val.replace(/\D/g, '');
+  if (d.startsWith('56')) d = d.slice(2);
+  d = d.slice(0, 9);
+  if (d.length === 0) return '+56 9 ';
+  let f = '+56 ' + d.substring(0, 1);
+  if (d.length > 1) f += ' ' + d.substring(1, 5);
+  if (d.length > 5) f += ' ' + d.substring(5, 9);
+  return f;
+};
+
+/**
+ * Valida si un teléfono cumple con el estándar móvil chileno (+56 9 XXXX XXXX con 9 dígitos útiles).
+ */
+export const validarTelefonoChileno = (tel?: string | null): boolean => {
+  if (!tel) return false;
+  let d = tel.replace(/\D/g, '');
+  if (d.startsWith('56')) d = d.slice(2);
+  return d.length === 9 && d.startsWith('9');
+};

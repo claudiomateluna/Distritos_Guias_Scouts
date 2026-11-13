@@ -7,6 +7,7 @@ Este manual detalla paso a paso el funcionamiento técnico y pedagógico de la p
 
 ## 🧭 Tabla de Contenidos
 
+0. [Configuración Inicial](#0-configuración-inicial)
 1. [Arquitectura General y Acceso a la Plataforma](#1-arquitectura-general-y-acceso-a-la-plataforma)
    - [1.1. Instalación PWA (iOS y Android)](#11-instalación-pwa-ios-y-android)
    - [1.2. Notificaciones Push](#12-notificaciones-push)
@@ -50,6 +51,50 @@ Este manual detalla paso a paso el funcionamiento técnico y pedagógico de la p
 12. [Panel de Administración del Sitio (`/administracion`)](#12-panel-de-administración-del-sitio-administracion)
 
 ---
+
+## 0. Configuración Inicial
+
+Una vez completada la instalación del servidor debemos hacer la configuración inicial de la aplicación, para ello colocaremos en la url despúes del dominio del distrito la extensión (`/setup`) y presionamos enter para ingresar.
+
+### 0.1. Configurar el Distrito
+
+El sitio del distrito es el que contendra los sitios de los grupos dentro del distrito, esto es netamente para reducir costos de la aplicación de su grupo y si bien el distrito les facilita el espacio, nada de lo que tiene su grupo puede ser revisado por el equipo distrital. Es importante también indicar que esta configuración debe ser realizada en cuanto este lista la instalación y por temas de seguridad **NO** puede esperar.
+
+Una vez dentro de la extensión (`/setup`) veremos la siguiente pantalla de configuración.
+
+![Configurar Distrito Paso 1](./docs/manual/screenshots/00_configurar_distrito.png)
+*Figura 0.1.1: Pantalla de configuración del distrito.*
+
+Aquí configuraremos los detalles iniciales del distrito dentro de un wizard que facilita la misma, en el primer paso indicaremos el *Nombre del Distrito*, que se explica sólo, pero se utilizara luego en la parte superior del encabezado de la pagina y será el nombre de la pagina y la aplicación, luego la *Zona*, que es la zona a la que pertenece ese distrito, y la *Región* que es la región dentro de Chile donde esta ubicado ese *Distrito*, además de eso colocaremos el *Lema* o la frase fuerza del *Distrito* que será lo que se muestra justo debajo del titulo en el encabezado de la página.
+
+Completados los datos, presionamos el botón **SIGUIENTE**.
+
+![Configurar Distrito Paso 2](./docs/manual/screenshots/00_configurar_distrito_2.png)
+*Figura 0.1.2: Paso 2 de la configuración del distrito.*
+
+En el paso 2, colocaremos la información técnica del distrito, como el *Dominio* y el *Correo* principal de contacto de la aplicación.
+
+Completados los datos, presionamos el botón **SIGUIENTE**.
+
+![Configurar Distrito Paso 3](./docs/manual/screenshots/00_configurar_distrito_3.png)
+*Figura 0.1.3: Paso 3 de la configuración del distrito.*
+
+En el paso 3, colocaremos la información del usuario administrador de la aplicación, el mismo con el que posteriormente ingresaremos a la aplicación para configurar colores, menu, dar acceso a los grupos, etc, por lo que es de vital importancia no perder la información que colocaremos aquí, el *R.U.T.* debe ser real ya que la aplicación valida que sea un R.U.T. o R.U.N. real.
+
+Los campos en este paso se explican por si mismos, ahora ¿qué sucede cuando cambiar el director de distrito? simplemente se le asigna otro rol dentro de la aplicación para que no tenga más privilegios que la directora de distrito en funciones, por supuesto que la administración de la aplicación también puede llevarla otra persona del equipo que no sea el director o directora.
+
+Para completar el wizard de configuración presionamos el botón **Finalizar y Crear Distrito ⚜️**
+
+**Es de suma importancia** señalar que una vez completada la configuración no se puede volver a ingresar al wizard de configuración a menos que se desinstale toda la aplicación, comenzando desde Cero la instalación de la aplicación.
+
+### 0.2. Primer Ingreso en la aplicación
+
+Una vez completados los pasos de configuración de la aplicación ya podremos iniciar sesión ingresando en la URL con la extensión `/login` o directamente haciendo clic en el botón **`ACCEDER`**
+
+![Iniciar Sesión por Primera Vez](./docs/manual/screenshots/00_login.png)
+*Figura 0.2.1: Iniciar Sesión por Primera Vez.*
+
+Ingresaremos con el **R.U.T.** y la **CONTRASEÑA** que configuramos en el *paso 3* de la configuración de la aplicación.
 
 ## 1. Arquitectura General y Acceso a la Plataforma
 

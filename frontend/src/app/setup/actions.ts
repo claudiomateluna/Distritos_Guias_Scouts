@@ -2,7 +2,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { revalidateTag, revalidatePath } from 'next/cache';
-import { validarRut } from '@/lib/validation-utils';
+import { validarRut, normalizeRut } from '@/lib/validation-utils';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'http://127.0.0.1:54521';
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -98,7 +98,7 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
     }
 
     const supabase = getAdminClient();
-    const cleanRut = data.adminRut.trim().toUpperCase().replace(/\./g, '');
+    const cleanRut = normalizeRut(data.adminRut) || data.adminRut.trim().toUpperCase().replace(/\./g, '');
     const cleanSlug = data.slugDistrito?.trim() || data.nombreDistrito.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, '-');
 
     // 1. Crear Distrito en public.distritos

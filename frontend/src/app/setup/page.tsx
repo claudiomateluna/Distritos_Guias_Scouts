@@ -17,20 +17,20 @@ export default function SetupDistrictWizardPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const [formData, setFormData] = useState<SetupDistrictFormData>({
-    nombreDistrito: 'Distrito La Granja',
-    slugDistrito: 'la-granja',
-    region: 'Región Metropolitana',
-    zona: 'Zona Maipo Sur',
-    lemaDistrital: 'Coordinando la acción educativa y el servicio scout de nuestros grupos.',
-    dominioRaiz: 'distritolagranja.cl',
-    emailContacto: 'contacto@distritolagranja.cl',
+    nombreDistrito: '',
+    slugDistrito: '',
+    region: '',
+    zona: '',
+    lemaDistrital: '',
+    dominioRaiz: '',
+    emailContacto: '',
     adminNombres: '',
     adminApellidos: '',
     adminRut: '',
     adminEmail: '',
     adminPassword: '',
     adminTelefono: '+56 9 ',
-    cargoDistrital: 'Director de Distrito',
+    cargoDistrital: '',
   });
 
   const isRutValid = validarRut(formData.adminRut);
@@ -152,14 +152,14 @@ export default function SetupDistrictWizardPage() {
         <div className="p-8 md:p-12 rounded-[2.5rem] bg-clr1 dark:bg-dclr1 border border-clr7 dark:border-dclr7 shadow-2xl">
           {/* Encabezado */}
           <div className="text-center mb-8">
-            <span className="inline-block p-4 rounded-full bg-clr4/10 text-clr4 dark:text-dclr4 text-3xl mb-3">
-              ⚜️
+            <span className="inline-block p-1 rounded-full bg-clr4/10 text-clr4 dark:text-dclr4 text-3xl mb-3">
+              <img src="/agsch.svg" alt="Logo de la Plataforma Distrital" className="w-20 h-20 mx-auto" />
             </span>
             <h1 className="text-2xl md:text-3xl font-black font-display text-clr4 dark:text-dclr4 uppercase leading-tight">
               Asistente de Inicialización Distrital
             </h1>
             <p className="text-[0.85em] text-clr2 dark:text-dclr2 opacity-75 mt-2 font-medium">
-              Paso {step} de 3 — Configura tu Distrito Scout para albergar a todos tus grupos federados
+              Paso {step} de 3 — Configura tu Distrito para albergar a todos tus grupos federados
             </p>
 
             {/* Barra de Progreso */}
@@ -190,7 +190,7 @@ export default function SetupDistrictWizardPage() {
                 </h3>
                 <div>
                   <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                    Nombre del Distrito Scout *
+                    Nombre del Distrito <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -205,13 +205,13 @@ export default function SetupDistrictWizardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Zona Scout
+                      Zona
                     </label>
                     <input
                       type="text"
                       value={formData.zona}
                       onChange={(e) => setFormData({ ...formData, zona: e.target.value })}
-                      placeholder="Ej: Zona Maipo Sur"
+                      placeholder="Ej: Zona Santiago Sur"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>
@@ -252,7 +252,7 @@ export default function SetupDistrictWizardPage() {
                 </h3>
                 <div>
                   <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                    Dominio Raíz Distrital *
+                    Dominio <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -269,7 +269,7 @@ export default function SetupDistrictWizardPage() {
 
                 <div>
                   <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                    Correo Oficial de Contacto Distrital *
+                    Correo Oficial de Contacto Distrital <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -292,7 +292,7 @@ export default function SetupDistrictWizardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Nombres *
+                      Nombres <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -305,7 +305,7 @@ export default function SetupDistrictWizardPage() {
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Apellidos *
+                      Apellidos <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -321,7 +321,7 @@ export default function SetupDistrictWizardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      R.U.T. (Usuario para Iniciar Sesión) *
+                      R.U.T. (Usuario para Iniciar Sesión) <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -349,10 +349,11 @@ export default function SetupDistrictWizardPage() {
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Cargo Distrital
+                      Cargo Distrital <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
+                      required 
                       value={formData.cargoDistrital}
                       onChange={(e) => setFormData({ ...formData, cargoDistrital: e.target.value })}
                       placeholder="Director de Distrito"
@@ -364,7 +365,7 @@ export default function SetupDistrictWizardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Correo Electrónico Real *
+                      Correo Electrónico Real <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="email"
@@ -377,7 +378,7 @@ export default function SetupDistrictWizardPage() {
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Teléfono de Contacto
+                      Teléfono de Contacto <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -392,7 +393,7 @@ export default function SetupDistrictWizardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Contraseña Maestra (mínimo 6 caracteres) *
+                      Contraseña Maestra (mínimo 6 caracteres) <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="password"
@@ -410,7 +411,7 @@ export default function SetupDistrictWizardPage() {
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Confirmar Contraseña *
+                      Confirmar Contraseña <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="password"

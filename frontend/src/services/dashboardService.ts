@@ -140,7 +140,7 @@ export async function fetchDashboardData(userId: string): Promise<DashboardData>
       miembrosUnidad = (u || []) as Perfil[]
     }
     let gQuery = supabase.from('perfiles').select('*, roles(name), unidades(nombre, colores, logo_unidad_url, logo_rama_url), contactos_emergencia(*), apoderado:apoderado_id(id, nombres, apellidos, telefono, email)').order('nombres')
-    if (!isAdmin(profile)) gQuery = gQuery.eq('pertenece_grupo_nua_mana', true)
+    if (profile.grupo_id) gQuery = gQuery.eq('grupo_id', profile.grupo_id)
     const { data: g } = await gQuery
     miembrosGrupo = (g || []) as Perfil[]
   }

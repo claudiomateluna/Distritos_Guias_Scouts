@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useTenant } from '@/contexts/TenantContext'
 import { isAdmin, isDirectivo } from '@/lib/roles'
 import { toggleUsuarioEstado } from '@/lib/user-utils'
 import { calcularEdad } from '@/utils/date-utils'
@@ -17,7 +18,10 @@ interface DashUsuariosProps {
 }
 
 export default function DashUsuarios({ userPerfil, usuarios = [], onEdit, onVer, onDelete, onSuccess }: DashUsuariosProps) {
+  const { grupo, distrito, isDistrito } = useTenant()
   const [search, setSearch] = useState('')
+
+  const tenantNombre = grupo?.nombre || distrito?.nombre || 'Grupo'
 
   const filtered = useMemo(() => usuarios.filter(u => 
     `${u.nombres} ${u.apellidos}`.toLowerCase().includes(search.toLowerCase()) ||
@@ -31,23 +35,26 @@ export default function DashUsuarios({ userPerfil, usuarios = [], onEdit, onVer,
   }), [filtered])
 
   const handleExportarExcel = () => {
-    exportarNominaExcel(usuarios, 'Nomina_Grupo_NuaMana', 'Nómina Grupo')
+    const safeName = tenantNombre.replace(/[^a-zA-Z0-9_-]/g, '_')
+    exportarNominaExcel(usuarios, `Nomina_${safeName}`, `Nómina ${tenantNombre}`)
   }
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-[1.8em] font-black text-pclr4 dark:text-pdclr4 uppercase tracking-tighter">Gestión de Grupo</h2>
+          <h2 className="text-[1.8em] font-black text-pclr4 dark:text-pdclr4 uppercase tracking-tighter">
+            {isDistrito && !grupo ? 'Gestión Distrital de Miembros' : `Gestión de Grupo - ${tenantNombre}`}
+          </h2>
           {isDirectivo(userPerfil) && (
             <button
               type="button"
               onClick={handleExportarExcel}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pclr10 dark:bg-pdclr10 text-pclr12 dark:text-pdclr12 rounded-xl text-[0.8em] font-black uppercase tracking-wider shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
-              title="Descargar archivo Excel con los miembros activos de todo el grupo"
+              title="Descargar archivo Excel con los miembros activos"
             >
               <span>📥</span>
-              <span>Descargar Excel Grupo</span>
+              <span>Descargar Excel {isDistrito && !grupo ? 'Distrito' : 'Grupo'}</span>
             </button>
           )}
         </div>

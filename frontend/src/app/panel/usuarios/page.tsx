@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { useDashboardContext } from '@/contexts/DashboardContext'
+import { useTenant } from '@/contexts/TenantContext'
 import { supabase } from '@/lib/supabase'
 import type { Perfil } from '@/types'
 
@@ -12,6 +13,7 @@ const DashModPerfil = dynamic(() => import('@/components/dashboard/inicio/mod_in
 
 export default function UsuariosPage() {
   const { perfil, roles, unidades, fetchProfile, loading: ctxLoading } = useDashboardContext()
+  const { grupo, isDistrito } = useTenant()
   
   const [usuarios, setUsuarios] = useState<Perfil[]>([])
   const [loading, setLoading] = useState(true)
@@ -27,14 +29,27 @@ export default function UsuariosPage() {
 
   const fetchUsuarios = useCallback(async () => {
     try {
-      const { data } = await supabase.from('perfiles').select('*, roles(name), unidades(nombre, colores, logo_unidad_url, logo_rama_url), contactos_emergencia(*), apoderado:apoderado_id(id, nombres, apellidos, telefono, email)').order('nombres')
+      let query = supabase
+        .from('perfiles')
+        .select('*, roles(name), unidades(nombre, colores, logo_unidad_url, logo_rama_url), contactos_emergencia(*), apoderado:apoderado_id(id, nombres, apellidos, telefono, email)')
+
+      const targetGrupoId = grupo?.id || perfil?.grupo_id
+
+      if (!isDistrito && targetGrupoId) {
+        query = query.eq('grupo_id', targetGrupoId)
+      } else if (isDistrito && perfil?.grupo_id) {
+        query = query.eq('grupo_id', perfil.grupo_id)
+      }
+
+      const { data, error } = await query.order('nombres')
+      if (error) throw error
       setUsuarios((data || []) as Perfil[])
     } catch (err) {
       console.error('Error fetching usuarios:', err)
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [grupo?.id, isDistrito, perfil?.grupo_id])
 
   useEffect(() => {
     fetchUsuarios()

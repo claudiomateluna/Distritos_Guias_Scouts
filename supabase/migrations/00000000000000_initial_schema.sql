@@ -457,7 +457,8 @@ CREATE TABLE IF NOT EXISTS "public"."actividades_programadas" (
     "unidad_id" integer,
     "creado_por" "uuid",
     "created_at" timestamp with time zone DEFAULT "now"(),
-    "activa" boolean NOT NULL DEFAULT true
+    "activa" boolean NOT NULL DEFAULT true,
+    "estado" character varying(50) DEFAULT 'borrador'::character varying
 );
 
 
@@ -5407,6 +5408,7 @@ CREATE INDEX IF NOT EXISTS idx_articulos_grupo_id ON public.articulos(grupo_id);
 CREATE INDEX IF NOT EXISTS idx_perfiles_grupo_id ON public.perfiles(grupo_id);
 CREATE INDEX IF NOT EXISTS idx_perfiles_cargo_grupo ON public.perfiles(cargo_grupo);
 CREATE INDEX IF NOT EXISTS idx_perfiles_es_equipo_distrital ON public.perfiles(es_equipo_distrital);
+CREATE INDEX IF NOT EXISTS idx_actividades_programadas_estado ON public.actividades_programadas(estado);
 
 CREATE OR REPLACE FUNCTION public.current_user_grupo_id()
 RETURNS UUID AS $$

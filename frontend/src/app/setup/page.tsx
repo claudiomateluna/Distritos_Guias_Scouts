@@ -6,6 +6,8 @@ import Link from 'next/link';
 import SecondaryHeader from '@/components/SecondaryHeader';
 import { checkIsFirstRun, completeDistrictSetupAction, type SetupDistrictFormData } from './actions';
 import { validarRut, validarEmail, aplicarMascaraTelefono, validarTelefonoChileno } from '@/lib/validation-utils';
+import { supabase } from '@/lib/supabase';
+import { ZONAS_AGSCH, normalizarZonaAGSCh } from '@/lib/territorio-agsch';
 
 export default function SetupDistrictWizardPage() {
   const router = useRouter();
@@ -45,6 +47,41 @@ export default function SetupDistrictWizardPage() {
       try {
         const res = await checkIsFirstRun();
         setIsFirstRun(res.isFirstRun);
+
+        // Pre-cargar valores existentes si están disponibles en configuracion_sitio
+        const { data: configRows } = await supabase
+          .from('configuracion_sitio')
+          .select('categoria, clave, valor')
+          .in('categoria', ['branding', 'contact']);
+
+        if (configRows && configRows.length > 0) {
+          let bZona = '';
+          let bNombre = '';
+          let bRegion = '';
+          let bSlogan = '';
+          let bMision = '';
+
+          for (const row of configRows) {
+            let val = row.valor;
+            if (typeof val === 'string') {
+              try { val = JSON.parse(val); } catch { /* valor simple */ }
+            }
+            if (row.categoria === 'branding' && row.clave === 'zona' && typeof val === 'string') bZona = val;
+            if (row.categoria === 'branding' && row.clave === 'nombre_corto' && typeof val === 'string') bNombre = val;
+            if (row.categoria === 'branding' && row.clave === 'slogan' && typeof val === 'string') bSlogan = val;
+            if (row.categoria === 'branding' && row.clave === 'mision' && typeof val === 'string') bMision = val;
+            if (row.categoria === 'contact' && row.clave === 'region' && typeof val === 'string') bRegion = val;
+          }
+
+          setFormData((prev) => ({
+            ...prev,
+            nombreDistrito: bNombre || prev.nombreDistrito,
+            sloganDistrital: bSlogan || prev.sloganDistrital,
+            misionDistrital: bMision || prev.misionDistrital,
+            zona: normalizarZonaAGSCh(bZona) || prev.zona || 'Santiago Sur',
+            region: bRegion || prev.region || 'Región Metropolitana',
+          }));
+        }
       } catch {
         setIsFirstRun(false);
       } finally {
@@ -215,13 +252,16 @@ export default function SetupDistrictWizardPage() {
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
                       Zona
                     </label>
-                    <input
-                      type="text"
+                    <select
                       value={formData.zona}
                       onChange={(e) => setFormData({ ...formData, zona: e.target.value })}
-                      placeholder="Ej: Zona Santiago Sur"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
-                    />
+                    >
+                      <option value="">Selecciona Zona Scout...</option>
+                      {ZONAS_AGSCH.map((z) => (
+                        <option key={z} value={z}>{z}</option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import SecondaryHeader from '@/components/SecondaryHeader';
 import { validateGroupCodeAction, completeGroupSetupAction, type SetupGroupFormData } from './actions';
 import { validarRut } from '@/lib/validation-utils';
+import { COMUNAS_CHILE } from '@/lib/territorio-agsch';
 import type { Grupo } from '@/types';
 
 function SetupGrupoContent() {
@@ -29,6 +30,7 @@ function SetupGrupoContent() {
     colorPrimario: '#001558',
     colorSecundario: '#feb135',
     direccionLocal: '',
+    comuna: 'La Granja',
     horariosFuncionamiento: 'Sábados de 15:30 a 18:30 hrs',
     historiaResumen: '',
     unidadesActivas: [
@@ -148,12 +150,12 @@ function SetupGrupoContent() {
               ⚜️
             </span>
             <h1 className="text-2xl md:text-3xl font-black font-display text-clr4 dark:text-dclr4 uppercase leading-tight">
-              Activación de Grupo Scout
+              Activación de Grupo
             </h1>
             <p className="text-[0.85em] text-clr2 dark:text-dclr2 opacity-75 mt-2 font-medium">
               {grupoValidado
                 ? `Paso ${step} de 4 — Configura la plataforma de tu grupo (${grupoValidado.nombre})`
-                : 'Ingresa el código de activación otorgado por tu Distrito Scout'}
+                : 'Ingresa el código de activación otorgado por tu Distrito'}
             </p>
 
             {grupoValidado && (
@@ -202,7 +204,7 @@ function SetupGrupoContent() {
               </button>
 
               <div className="text-center text-[0.8em] opacity-60">
-                ¿No tienes un código? Solicítalo al Equipo de tu Distrito Scout.
+                ¿No tienes un código? Solicítalo al Equipo de tu Distrito.
               </div>
             </div>
           ) : (
@@ -318,18 +320,34 @@ function SetupGrupoContent() {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                      Días y Horarios de Funcionamiento *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.horariosFuncionamiento}
-                      onChange={(e) => setFormData({ ...formData, horariosFuncionamiento: e.target.value })}
-                      placeholder="Ej: Sábados de 15:30 a 18:30 hrs"
-                      className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                        Días y Horarios de Funcionamiento *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.horariosFuncionamiento}
+                        onChange={(e) => setFormData({ ...formData, horariosFuncionamiento: e.target.value })}
+                        placeholder="Ej: Sábados de 15:30 a 18:30 hrs"
+                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                        Comuna de la Sede / Local *
+                      </label>
+                      <select
+                        value={formData.comuna || 'La Granja'}
+                        onChange={(e) => setFormData({ ...formData, comuna: e.target.value })}
+                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      >
+                        {COMUNAS_CHILE.map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div>

@@ -22,6 +22,7 @@ export interface SetupGroupFormData {
   colorPrimario: string;
   colorSecundario: string;
   direccionLocal: string;
+  comuna?: string;
   horariosFuncionamiento: string;
   historiaResumen: string;
   unidadesActivas: Array<{ id: number; nombre: string; activa: boolean }>;
@@ -135,7 +136,7 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
       sexo: 'No especifica',
       fecha_nacimiento: '1990-01-01',
       direccion: data.direccionLocal || 'Local del Grupo',
-      comuna: 'Comuna',
+      comuna: data.comuna || 'La Granja',
       rol_id: 1, // Administrador de Grupo
       grupo_id: grupo.id,
       cargo_grupo: 'responsable_grupo',

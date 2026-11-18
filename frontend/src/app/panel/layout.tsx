@@ -11,6 +11,7 @@ import { useTenant } from '@/contexts/TenantContext'
 const tabs = [
   { key: 'ficha', label: 'Ficha', icon: 'icono_ficha.svg', href: '/panel/ficha', alwaysShow: true },
   { key: 'grupos', label: 'Grupos', icon: 'icono_grupo.svg', href: '/panel/grupos', isDistritoOnly: true, requiresDistritoAdmin: true },
+  { key: 'staff', label: 'Staff', icon: 'icono_panel.svg', href: '/panel/staff', isDistritoOnly: true, requiresDistritoAdmin: true },
   { key: 'unidad', label: 'Unidad', icon: 'icono_unidad.svg', href: '/panel/unidad', requiresUnit: true, isGroupOnly: true },
   { key: 'usuarios', label: 'Miembros', icon: 'icono_grupo.svg', href: '/panel/usuarios', requiresDirectivo: true, isGroupOnly: true },
   { key: 'actas', label: 'Actas', icon: 'icono_actas.svg', href: '/panel/actas', requiresCanSeeAll: true },

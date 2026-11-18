@@ -14,7 +14,7 @@ const DashModActaVer = dynamic(() => import('@/components/dashboard/actas/mod_ac
 export default function ActasPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { perfil, fetchProfile, loading: ctxLoading } = useDashboardContext()
+  const { perfil, canCreateActas, fetchProfile, loading: ctxLoading } = useDashboardContext()
   
   const modal = searchParams.get('modal')
   const modalId = searchParams.get('id')
@@ -88,6 +88,7 @@ export default function ActasPage() {
       <DashActas
         actas={actas}
         perfil={perfil}
+        canCreate={canCreateActas}
         onNuevaActa={() => router.push('/panel/actas?modal=nueva')}
         onEditActa={(a) => { setEditingActa(a); setIsModCrearOpen(true) }}
         onSign={async (actaId) => { /* TODO */ }}

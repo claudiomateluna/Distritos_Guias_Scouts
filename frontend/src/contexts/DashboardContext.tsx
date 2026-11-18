@@ -3,7 +3,20 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo } 
 import { supabase } from '@/lib/supabase'
 import { fetchDashboardData } from '@/services/dashboardService'
 import { db } from '@/lib/db'
-import { isDirectivo, isNNJ, isAdmin, canSeeTreasury, canActionTreasury } from '@/lib/roles'
+import {
+  isDirectivo,
+  isNNJ,
+  isAdmin,
+  canSeeTreasury,
+  canActionTreasury,
+  isDistritoAdmin,
+  isGrupoAdmin,
+  isStaffDistrital,
+  canActionTreasuryInTenant,
+  canCreateActaInTenant,
+  canManageInventoryInTenant,
+} from '@/lib/roles'
+import { useTenant } from '@/contexts/TenantContext'
 import type { Perfil, Unidad } from '@/types'
 
 interface DashboardContextType {
@@ -20,12 +33,17 @@ interface DashboardContextType {
   unidadActiva: Unidad | null
   setUnidadActiva: (u: Unidad | null) => void
 
-  // Permissions
+  // Permissions & Tenant Scoping
   directivo: boolean
   nnj: boolean
   canSeeUnits: boolean
   canSeeTeso: boolean
   canActionTeso: boolean
+  isDistritoAdmin: boolean
+  isGrupoAdmin: boolean
+  isStaffDistrital: boolean
+  canCreateActas: boolean
+  canManageInventory: boolean
   
   // Actions
   fetchProfile: () => Promise<void>
@@ -35,6 +53,7 @@ interface DashboardContextType {
 const DashboardContext = createContext<DashboardContextType | null>(null)
 
 export function DashboardProvider({ children }: { children: React.ReactNode }) {
+  const { isDistrito, grupo } = useTenant()
   const [perfil, setPerfil] = useState<Perfil | null>(null)
   const [loading, setLoading] = useState(true)
   const [unidades, setUnidades] = useState<Unidad[]>([])
@@ -48,7 +67,15 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const nnj = perfil ? isNNJ(perfil) : false
   const canSeeUnits = directivo
   const canSeeTeso = perfil ? canSeeTreasury(perfil) : false
-  const canActionTeso = perfil ? canActionTreasury(perfil) : false
+
+  const distritoAdmin = perfil ? isDistritoAdmin(perfil) : false
+  const grupoAdmin = perfil ? isGrupoAdmin(perfil, grupo?.id) : false
+  const staffDistrital = perfil ? isStaffDistrital(perfil) : false
+
+  // Permisos según el ámbito (Distrito vs Grupo)
+  const canActionTeso = perfil ? canActionTreasuryInTenant(perfil, isDistrito, grupo?.id) : false
+  const canCreateActas = perfil ? canCreateActaInTenant(perfil, isDistrito, grupo?.id) : false
+  const canManageInventory = perfil ? canManageInventoryInTenant(perfil, isDistrito, grupo?.id) : false
 
   // Calcular unidadesAsignadas según el rol del usuario
   const unidadesAsignadas = useMemo(() => {
@@ -178,6 +205,11 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
       canSeeUnits,
       canSeeTeso,
       canActionTeso,
+      isDistritoAdmin: distritoAdmin,
+      isGrupoAdmin: grupoAdmin,
+      isStaffDistrital: staffDistrital,
+      canCreateActas,
+      canManageInventory,
       fetchProfile,
       lastSyncTime,
     }}>

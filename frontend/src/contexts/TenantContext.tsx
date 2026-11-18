@@ -107,6 +107,22 @@ export function TenantProvider({
 
   const isDistrito = !subdomain || !grupo
 
+  // Sincronización dinámica de <title> en el cliente para multi-tenant (subdominios y ?grupo=)
+  useEffect(() => {
+    if (typeof document === 'undefined' || loading) return
+
+    if (!isDistrito && grupo) {
+      const grpConfig = (grupo.configuracion || {});
+      const groupTitle = grpConfig.seo?.title || `${grupo.nombre} - ${grpConfig.slogan || (grupo as any).lema || 'Guías y Scouts'}`;
+      document.title = groupTitle;
+    } else if (isDistrito && distrito) {
+      const distConfig = (distrito.configuracion || {});
+      if (distConfig.seo?.title) {
+        document.title = distConfig.seo.title;
+      }
+    }
+  }, [isDistrito, grupo, distrito, loading]);
+
   return (
     <TenantContext.Provider
       value={{

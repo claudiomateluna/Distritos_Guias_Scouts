@@ -6,6 +6,7 @@ import type { Acta, Perfil } from '@/types'
 interface DashActasProps {
   actas: Acta[]
   perfil: Perfil
+  canCreate?: boolean
   onNuevaActa: () => void
   onEditActa: (acta: Acta) => void
   onSign: (id: string) => void
@@ -13,16 +14,29 @@ interface DashActasProps {
   onDelete: (id: string) => void
 }
 
-export default function DashActas({ actas, perfil, onNuevaActa, onEditActa, onSign, onVerActa, onDelete }: DashActasProps) {
-  const canCreate = checkAdmin(perfil) || checkDirigente(perfil) || checkNNJ(perfil) || checkDirectivaPadres(perfil)
+export default function DashActas({
+  actas,
+  perfil,
+  canCreate: propsCanCreate,
+  onNuevaActa,
+  onEditActa,
+  onSign,
+  onVerActa,
+  onDelete
+}: DashActasProps) {
+  const canCreate = propsCanCreate !== undefined
+    ? propsCanCreate
+    : (checkAdmin(perfil) || checkDirigente(perfil) || checkNNJ(perfil) || checkDirectivaPadres(perfil))
 
   const canDelete = (acta: Acta) => {
+    if (propsCanCreate === false) return false
     if (checkAdmin(perfil)) return true
     if (checkDirigente(perfil) && acta.tipo === 'Consejo de Unidad' && acta.unidad_id === perfil.unidad_id) return true
     return false
   }
 
   const canEdit = (acta: Acta) => {
+    if (propsCanCreate === false) return false
     if (checkAdmin(perfil)) return true
     if (acta.estado === 'Cerrada') return false
     if (acta.ingresado_por === perfil.id) return true

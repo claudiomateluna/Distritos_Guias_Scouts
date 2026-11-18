@@ -204,6 +204,118 @@ export function canCreateActa(perfil: { rol_id: number | null }): boolean {
   return isDirectivo(perfil)
 }
 
+// ── Multi-Tenant y Matriz Distrito vs Grupo ────────────────────────────────
+
+/**
+ * Administrador de Distrito: rol Admin (1) sin grupo específico (grupo_id null).
+ * Solo administra el sitio superior del distrito y no tiene acceso privado a cada grupo.
+ */
+export function isDistritoAdmin(perfil: { rol_id: number | null; grupo_id?: string | null }): boolean {
+  return perfil.rol_id === Rol.Admin && !perfil.grupo_id
+}
+
+/**
+ * Administrador de Grupo: rol Admin (1) asignado a un grupo específico.
+ * Solo administra el sitio de su grupo, no otros grupos ni el distrito.
+ */
+export function isGrupoAdmin(perfil: { rol_id: number | null; grupo_id?: string | null }, grupoId?: string | null): boolean {
+  if (perfil.rol_id !== Rol.Admin || !perfil.grupo_id) return false
+  return !grupoId || perfil.grupo_id === grupoId
+}
+
+/**
+ * Staff Distrital: Dirigentes y guiadoras (o directores) con asignación en el equipo distrital.
+ * En el distrito pueden ingresar información (actas, tesorería, artículos, inventario distrital).
+ */
+export function isStaffDistrital(perfil: {
+  rol_id: number | null
+  es_equipo_distrital?: boolean | null
+  cargo_distrital?: string | null
+  grupo_id?: string | null
+}): boolean {
+  return Boolean(perfil.es_equipo_distrital || perfil.cargo_distrital || isDistritoAdmin(perfil))
+}
+
+/**
+ * Valida si el usuario puede administrar el CMS (/administracion) según el ámbito actual:
+ * - En Distrito: Solo el Administrador de Distrito.
+ * - En Grupo: Solo el Administrador de ese Grupo.
+ */
+export function canManageCMS(
+  perfil: { rol_id: number | null; grupo_id?: string | null },
+  isDistrito: boolean,
+  currentGrupoId?: string | null
+): boolean {
+  if (isDistrito) {
+    return isDistritoAdmin(perfil)
+  }
+  return isGrupoAdmin(perfil, currentGrupoId)
+}
+
+/**
+ * Valida si el usuario puede crear/accionar en Tesorería según el ámbito:
+ * - En Distrito: Solo Staff Distrital.
+ * - En Grupo: Directivos del grupo.
+ */
+export function canActionTreasuryInTenant(
+  perfil: { rol_id: number | null; grupo_id?: string | null; es_equipo_distrital?: boolean | null; cargo_distrital?: string | null },
+  isDistrito: boolean,
+  currentGrupoId?: string | null
+): boolean {
+  if (isDistrito) {
+    return isStaffDistrital(perfil)
+  }
+  return canActionTreasury(perfil) && (!currentGrupoId || perfil.grupo_id === currentGrupoId)
+}
+
+/**
+ * Valida si el usuario puede crear Actas según el ámbito:
+ * - En Distrito: Solo Staff Distrital.
+ * - En Grupo: Directivos del grupo.
+ */
+export function canCreateActaInTenant(
+  perfil: { rol_id: number | null; grupo_id?: string | null; es_equipo_distrital?: boolean | null; cargo_distrital?: string | null },
+  isDistrito: boolean,
+  currentGrupoId?: string | null
+): boolean {
+  if (isDistrito) {
+    return isStaffDistrital(perfil)
+  }
+  return isDirectivo(perfil) && (!currentGrupoId || perfil.grupo_id === currentGrupoId)
+}
+
+/**
+ * Valida si el usuario puede gestionar Inventario según el ámbito:
+ * - En Distrito: Solo Staff Distrital.
+ * - En Grupo: Directivos del grupo.
+ */
+export function canManageInventoryInTenant(
+  perfil: { rol_id: number | null; grupo_id?: string | null; es_equipo_distrital?: boolean | null; cargo_distrital?: string | null },
+  isDistrito: boolean,
+  currentGrupoId?: string | null
+): boolean {
+  if (isDistrito) {
+    return isStaffDistrital(perfil)
+  }
+  return isDirectivo(perfil) && (!currentGrupoId || perfil.grupo_id === currentGrupoId)
+}
+
+/**
+ * Valida si un artículo puede publicarse directamente:
+ * - En Distrito: Solo Staff Distrital. Dirigentes y guiadoras no staff quedan como 'borrador'.
+ * - En Grupo: Directivos del grupo.
+ */
+export function canPublishDirectArticle(
+  perfil: { rol_id: number | null; grupo_id?: string | null; es_equipo_distrital?: boolean | null; cargo_distrital?: string | null },
+  isDistrito: boolean,
+  currentGrupoId?: string | null
+): boolean {
+  if (isDistrito) {
+    return isStaffDistrital(perfil)
+  }
+  return isDirectivo(perfil) && (!currentGrupoId || perfil.grupo_id === currentGrupoId)
+}
+
 /**
  * Obtiene el array de IDs de rol para un grupo de permisos.
  * Util para queries Supabase: `.in('rol_id', getRoleIds('directivos'))`

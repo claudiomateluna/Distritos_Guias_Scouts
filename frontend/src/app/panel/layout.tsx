@@ -10,7 +10,7 @@ import { useTenant } from '@/contexts/TenantContext'
 
 const tabs = [
   { key: 'ficha', label: 'Ficha', icon: 'icono_ficha.svg', href: '/panel/ficha', alwaysShow: true },
-  { key: 'grupos', label: 'Grupos', icon: 'icono_grupo.svg', href: '/panel/grupos', isDistritoOnly: true },
+  { key: 'grupos', label: 'Grupos', icon: 'icono_grupo.svg', href: '/panel/grupos', isDistritoOnly: true, requiresDistritoAdmin: true },
   { key: 'unidad', label: 'Unidad', icon: 'icono_unidad.svg', href: '/panel/unidad', requiresUnit: true, isGroupOnly: true },
   { key: 'usuarios', label: 'Miembros', icon: 'icono_grupo.svg', href: '/panel/usuarios', requiresDirectivo: true, isGroupOnly: true },
   { key: 'actas', label: 'Actas', icon: 'icono_actas.svg', href: '/panel/actas', requiresCanSeeAll: true },
@@ -25,7 +25,18 @@ const tabs = [
 
 function PanelLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const { perfil, directivo, nnj, canSeeTeso, canSeeUnits, loading } = useDashboardContext()
+  const {
+    perfil,
+    directivo,
+    nnj,
+    canSeeTeso,
+    canSeeUnits,
+    isDistritoAdmin,
+    isStaffDistrital,
+    loading
+  } = useDashboardContext()
+
+  const { isDistrito, grupo, distrito } = useTenant()
 
   if (loading) {
     return (
@@ -42,12 +53,38 @@ function PanelLayoutContent({ children }: { children: React.ReactNode }) {
 
   if (!perfil) return null
 
-  const activeTab = tabs.find(t => pathname.startsWith(t.href))?.key || 'ficha'
+  // Restricción de grupo: Si estamos en el portal de un grupo privado,
+  // el usuario debe pertenecer a ese grupo (Admin de Distrito u otros grupos no pueden ver su intimidad)
+  if (!isDistrito && grupo && perfil.grupo_id !== grupo.id) {
+    return (
+      <div className="min-h-screen bg-pclr1 dark:bg-pdclr1 font-body transition-colors">
+        <SecondaryHeader />
+        <main className="max-w-[1080px] mx-auto px-4 py-32">
+          <div className="bg-gradient-to-br from-pclr1 to-pclr2 dark:from-pdclr1 dark:to-pdclr2 rounded-[1rem] p-8 shadow-2xl border border-pclr13 dark:border-pdclr13 text-center max-w-lg mx-auto">
+            <span className="text-5xl mb-4 block">🔒</span>
+            <h2 className="text-2xl font-black font-display uppercase tracking-tight text-pclr4 dark:text-pdclr4 mb-2">
+              Acceso Restringido
+            </h2>
+            <p className="text-sm font-bold text-pclr7 dark:text-pdclr7 mb-6">
+              Tu cuenta no pertenece al grupo <span className="text-pclr8 dark:text-pdclr8">{grupo.nombre}</span>. Por privacidad, solo los miembros registrados de esta comunidad scout pueden ingresar a su panel.
+            </p>
+            <a
+              href="/"
+              className="inline-block px-6 py-3 bg-pclr8 dark:bg-pdclr8 text-pclr12 dark:text-pdclr12 font-bold uppercase rounded-xl shadow-lg text-[0.8em] tracking-wider hover:brightness-110 transition-all"
+            >
+              Volver al Portal Distrital
+            </a>
+          </div>
+        </main>
+      </div>
+    )
+  }
 
-  const { isDistrito } = useTenant()
+  const activeTab = tabs.find(t => pathname.startsWith(t.href))?.key || 'ficha'
 
   const visibleTabs = tabs.filter(tab => {
     if ((tab as any).isDistritoOnly && !isDistrito) return false
+    if ((tab as any).requiresDistritoAdmin && !isDistritoAdmin) return false
     if ((tab as any).isGroupOnly && isDistrito) return false
     if (tab.alwaysShow) return true
     if (tab.requiresDirectivo && !directivo) return false
@@ -57,6 +94,15 @@ function PanelLayoutContent({ children }: { children: React.ReactNode }) {
     if (tab.requiresCanSeeAll && (!canSeeAllTabs(perfil) || isInactive(perfil))) return false
     return true
   })
+
+  // Generar subtítulo del perfil según contexto
+  const perfilSubtitle = isDistrito
+    ? (isDistritoAdmin
+        ? `Administrador Distrital • ${distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito Guías y Scouts'}`
+        : (isStaffDistrital
+            ? `${perfil.cargo_distrital || 'Staff Distrital'} • ${distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito Guías y Scouts'}`
+            : `${perfil.roles?.name || 'Dirigente'} • ${distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito Guías y Scouts'}`))
+    : `${perfil.roles?.name || 'Miembro'} • ${perfil.unidades?.nombre || grupo?.nombre || 'Grupo Guías y Scouts'}`
 
   return (
     <div className="min-h-screen bg-pclr1 dark:bg-pdclr1 font-body transition-colors">
@@ -68,7 +114,7 @@ function PanelLayoutContent({ children }: { children: React.ReactNode }) {
           <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4 border-b border-pclr13 dark:border-pdclr13 pb-4">
             <div className="text-center md:text-left">
               <h1 className="text-3xl md:text-4xl font-black font-display text-pclr4 dark:text-pdclr4 uppercase tracking-tighter leading-none font-bold">{perfil.nombres} {perfil.apellidos}</h1>
-              <p className="text-sm md:text-xl text-pclr5 dark:text-pdclr5 font-bold uppercase tracking-[0.2em] mt-2">{perfil.roles?.name} • {perfil.unidades?.nombre || 'Grupo Guías y Scouts'}</p>
+              <p className="text-sm md:text-xl text-pclr5 dark:text-pdclr5 font-bold uppercase tracking-[0.2em] mt-2">{perfilSubtitle}</p>
             </div>
             <div className="shrink-0 w-24 h-24 bg-pclr3 dark:bg-pdclr3 rounded-full flex items-center justify-center shadow-xl overflow-hidden"><img src="/images/logos/LogoColor.svg" alt="Logo" className="w-28 h-28" /></div>
           </header>

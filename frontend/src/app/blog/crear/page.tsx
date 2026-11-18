@@ -7,7 +7,8 @@ import dynamic from 'next/dynamic'
 import 'suneditor/dist/css/suneditor.min.css'
 import SecondaryHeader from '@/components/SecondaryHeader'
 import { uploadToStorage } from '@/lib/storage-utils'
-import { isDirectivo } from '@/lib/roles'
+import { isDirectivo, canPublishDirectArticle } from '@/lib/roles'
+import { useTenant } from '@/contexts/TenantContext'
 import { processArticleImage } from '@/lib/image-utils'
 import type { Categoria } from '@/types'
 import { toast } from 'sonner';
@@ -79,6 +80,7 @@ interface ArticuloForm {
 }
 
 export default function CrearArticuloPage() {
+  const { isDistrito, grupo } = useTenant()
   const [categorias, setCategorias] = useState<Categoria[]>([])
   const [sugerencias, setSugerencias] = useState({ objetivos: [] as string[], materiales: [] as string[], lugares: [] as string[], paises: [] as string[], etiquetas: [] as string[] })
   const [loading, setLoading] = useState(true)
@@ -287,8 +289,13 @@ export default function CrearArticuloPage() {
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error("Sesión expirada")
-      const { data: perfil } = await supabase.from('perfiles').select('rol_id, grupo_id').eq('id', user.id).single()
-      const puedePublicarDirecto = perfil ? isDirectivo(perfil) : false
+      const { data: perfil } = await supabase
+        .from('perfiles')
+        .select('rol_id, grupo_id, es_equipo_distrital, cargo_distrital')
+        .eq('id', user.id)
+        .single()
+
+      const puedePublicarDirecto = perfil ? canPublishDirectArticle(perfil, isDistrito, grupo?.id) : false
       const estadoFinal = puedePublicarDirecto ? 'publicado' : 'borrador'
 
       const { titulo, contenido, extracto, categorias_ids, etiquetas_input, objetivos_input, materiales, imagen_destacada, ...metas } = data
@@ -320,7 +327,7 @@ export default function CrearArticuloPage() {
         titulo, slug, contenido: contenidoFinal, extracto: extractoAuto, 
         metadata: metadataFinal, etiquetas: tags, imagen_destacada, 
         estado: estadoFinal, autor_id: user.id,
-        grupo_id: perfil?.grupo_id || null
+        grupo_id: isDistrito ? null : (grupo?.id || perfil?.grupo_id || null)
       }]).select().single()
 
       if (error) throw error
@@ -343,8 +350,13 @@ export default function CrearArticuloPage() {
         }
       }
 
-      if (puedePublicarDirecto) toast.success('¡Artículo publicado con éxito!');
-      else toast.success('¡Recibido! Tu artículo ha sido enviado a revisión por la directiva.');
+      if (puedePublicarDirecto) {
+        toast.success('¡Artículo publicado con éxito!')
+      } else {
+        toast.success(isDistrito
+          ? '¡Recibido! Tu artículo distrital ha sido enviado a revisión por el Staff Distrital.'
+          : '¡Recibido! Tu artículo ha sido enviado a revisión por la directiva de tu grupo.')
+      }
       window.location.href = '/blog'
     } catch (e: unknown) { toast.error('Error: ' + (e instanceof Error ? e.message : String(e))) } finally { setLoading(false) }
   }

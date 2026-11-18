@@ -7,7 +7,8 @@ import dynamic from 'next/dynamic'
 import 'suneditor/dist/css/suneditor.min.css'
 import SecondaryHeader from '@/components/SecondaryHeader'
 import { uploadToStorage } from '@/lib/storage-utils'
-import { isDirectivo } from '@/lib/roles'
+import { isDirectivo, canPublishDirectArticle } from '@/lib/roles'
+import { useTenant } from '@/contexts/TenantContext'
 import { processArticleImage } from '@/lib/image-utils'
 import type { Categoria, ArticuloCategoriaJoin, ArticuloMetadata } from '@/types'
 import { toast } from 'sonner';
@@ -81,6 +82,7 @@ interface ArticuloForm {
 
 export default function EditarArticuloPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
+  const { isDistrito, grupo } = useTenant()
   const [categorias, setCategorias] = useState<Categoria[]>([])
   const [sugerencias, setSugerencias] = useState({ objetivos: [] as string[], materiales: [] as string[], lugares: [] as string[], paises: [] as string[], etiquetas: [] as string[] })
   const [loading, setLoading] = useState(true)
@@ -339,8 +341,13 @@ export default function EditarArticuloPage({ params }: { params: Promise<{ id: s
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error("Sesión expirada")
-      const { data: perfil } = await supabase.from('perfiles').select('rol_id').eq('id', user.id).single()
-      const puedePublicarDirecto = perfil ? isDirectivo(perfil) : false
+      const { data: perfil } = await supabase
+        .from('perfiles')
+        .select('rol_id, grupo_id, es_equipo_distrital, cargo_distrital')
+        .eq('id', user.id)
+        .single()
+
+      const puedePublicarDirecto = perfil ? canPublishDirectArticle(perfil, isDistrito, grupo?.id) : false
       const estadoFinal = puedePublicarDirecto ? 'publicado' : 'borrador'
 
       const { titulo, contenido, extracto, categorias_ids, etiquetas_input, objetivos_input, materiales, imagen_destacada, ...metas } = data
@@ -395,8 +402,13 @@ export default function EditarArticuloPage({ params }: { params: Promise<{ id: s
         }
       }
 
-      if (puedePublicarDirecto) toast.success('¡Artículo actualizado!');
-      else toast.success('¡Cambios guardados! Tu edición será revisada por la directiva.');
+      if (puedePublicarDirecto) {
+        toast.success('¡Artículo actualizado!');
+      } else {
+        toast.success(isDistrito
+          ? '¡Cambios guardados! Tu edición será revisada por el Staff Distrital.'
+          : '¡Cambios guardados! Tu edición será revisada por la directiva de tu grupo.');
+      }
       window.location.reload(); 
     } catch (e: unknown) { toast.error('Error: ' + (e instanceof Error ? e.message : String(e))) } finally { setSaving(false) }
   }

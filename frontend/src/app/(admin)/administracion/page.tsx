@@ -86,34 +86,39 @@ export default function AdministracionPage() {
 
       if (perfil.rol_id !== Rol.Admin) { router.push('/panel'); return; }
 
-      // Determinar ámbito inicial
+      // Validación estricta según tenant:
+      // - Si estamos en el portal del Distrito (isDistrito): Solo el Admin de Distrito (grupo_id null) puede acceder.
+      // - Si estamos en el portal de un Grupo (!isDistrito): Solo el Admin de ESE Grupo (grupo_id === grupo.id) puede acceder.
+      if (isDistrito) {
+        if (perfil.grupo_id !== null) {
+          // El admin de grupo en el sitio de distrito es un dirigente normal, no admin del distrito
+          router.push('/panel');
+          return;
+        }
+      } else {
+        if (!grupo || perfil.grupo_id !== grupo.id) {
+          // El admin de distrito o de otro grupo no puede administrar este grupo privado
+          router.push('/panel');
+          return;
+        }
+      }
+
       const userIsDistritoAdmin = perfil.grupo_id === null;
       setIsDistritoAdmin(userIsDistritoAdmin);
 
-      let initialGrupoId: string | null = null;
-      let initialGrupoNombre = '';
+      const targetGrupoId = userIsDistritoAdmin ? null : perfil.grupo_id;
+      const targetGrupoNombre = userIsDistritoAdmin ? '' : (grupo?.nombre || 'Mi Grupo');
 
-      if (perfil.grupo_id) {
-        // Administrador de grupo: asignado a su propio grupo
-        initialGrupoId = perfil.grupo_id;
-        const { data: grpData } = await supabase.from('grupos').select('nombre').eq('id', perfil.grupo_id).maybeSingle();
-        initialGrupoNombre = grpData?.nombre || grupo?.nombre || 'Mi Grupo';
-      } else if (!isDistrito && grupo) {
-        // Distrito admin navegando en un subdominio de grupo
-        initialGrupoId = grupo.id;
-        initialGrupoNombre = grupo.nombre;
-      }
-
-      setActiveGrupoId(initialGrupoId);
-      setActiveGrupoName(initialGrupoNombre);
+      setActiveGrupoId(targetGrupoId);
+      setActiveGrupoName(targetGrupoNombre);
 
       try {
-        const loaded = await getSiteConfig(initialGrupoId);
+        const loaded = await getSiteConfig(targetGrupoId);
         setConfig(loaded);
       } catch { setConfig(DEFAULT_SITE_CONFIG); }
 
-      await fetchMenuItems(initialGrupoId);
-      await fetchPages(initialGrupoId);
+      await fetchMenuItems(targetGrupoId);
+      await fetchPages(targetGrupoId);
       setAuthorized(true);
       setLoading(false);
     }
@@ -153,39 +158,6 @@ export default function AdministracionPage() {
               : 'Configuración general de la plataforma distrital'
             }
           </p>
-
-          {/* Selector de Ámbito solo para Administradores Distritales */}
-          {isDistritoAdmin && grupos.length > 0 && (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-4 bg-clr7/40 dark:bg-dclr7/40 p-4 rounded-2xl border border-clr7 dark:border-dclr7">
-              <span className="text-xs font-black uppercase text-clr4 dark:text-dclr4 tracking-wider">Ámbito a Administrar:</span>
-              <select
-                value={activeGrupoId ?? ''}
-                onChange={async (e) => {
-                  const val = e.target.value ? e.target.value : null;
-                  setActiveGrupoId(val);
-                  const matchedGrp = grupos.find(g => g.id === val);
-                  setActiveGrupoName(matchedGrp?.nombre || '');
-                  setLoading(true);
-                  try {
-                    const loaded = await getSiteConfig(val);
-                    setConfig(loaded);
-                    await fetchMenuItems(val);
-                    await fetchPages(val);
-                  } catch {
-                    setConfig(DEFAULT_SITE_CONFIG);
-                  } finally {
-                    setLoading(false);
-                  }
-                }}
-                className="bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-sm px-4 py-2.5 rounded-xl border border-clr7 dark:border-dclr7 outline-none shadow-sm cursor-pointer"
-              >
-                <option value="">🏛️ Portal Distrital ({distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito'})</option>
-                {grupos.map(g => (
-                  <option key={g.id} value={g.id}>🏕️ Grupo: {g.nombre}</option>
-                ))}
-              </select>
-            </div>
-          )}
         </div>
 
         {/* Top-level tabs: Inicio / Header / Footer / Global / Menú de Navegación */}

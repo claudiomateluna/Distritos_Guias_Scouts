@@ -14,7 +14,7 @@ const DashModInventarioItem = dynamic(() => import('@/components/dashboard/inven
 export default function InventarioPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { perfil, directivo, unidades, fetchProfile, loading: ctxLoading } = useDashboardContext()
+  const { perfil, canManageInventory, unidades, fetchProfile, loading: ctxLoading } = useDashboardContext()
   
   const modal = searchParams.get('modal')
   const modalId = searchParams.get('id')
@@ -82,7 +82,7 @@ export default function InventarioPage() {
     <div className="animate-in fade-in duration-500">
       <DashInventario
         items={inventario}
-        isAdmin={directivo}
+        isAdmin={canManageInventory}
         onEdit={(item) => { setEditingItem(item); setIsModOpen(true) }}
         onDelete={handleDeleteInventory}
         onNuevo={() => router.push('/panel/inventario?modal=nuevo')}

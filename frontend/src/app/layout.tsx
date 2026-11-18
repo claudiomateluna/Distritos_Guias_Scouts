@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { createClient } from "@supabase/supabase-js";
 import { Inika, Quicksand, Roboto_Slab } from "next/font/google";
 import { Toaster } from 'sonner';
 import "./globals.css";
@@ -30,14 +32,61 @@ const robotoSlab = Roboto_Slab({
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await loadSiteConfig();
-  const siteDomain = process.env.NEXT_PUBLIC_SITE_DOMAIN || 'migrupoguiascout.cl';
-  const siteUrl = `https://${siteDomain}`;
+  let host = '';
+  try {
+    const headerList = await headers();
+    host = headerList.get('host') || '';
+  } catch {
+    host = '';
+  }
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000';
+  const rootHost = rootDomain.split(':')[0];
 
-  // El título se obtiene desde Global -> SEO -> Title en Administración, con fallback al nombre institucional
-  const title = config.seo?.title || (config.branding?.nombre_grupo ? `${config.branding.nombre_grupo} - ${config.branding.slogan}` : 'Guías y Scouts');
-  const description = config.seo?.description || config.branding?.mision || 'Portal oficial del Grupo Guía y Scout. Educación para la vida, empoderamiento juvenil y aventuras al aire libre.';
-  const siteName = config.branding?.nombre_corto || config.branding?.nombre_grupo || 'Guías y Scouts';
-  const logo = config.branding?.logo_header || '/agsch.svg';
+  let detectedSubdomain: string | null = null;
+  const hostname = host.split(':')[0];
+
+  if (hostname.endsWith('.localhost')) {
+    detectedSubdomain = hostname.replace('.localhost', '');
+  } else if (hostname.endsWith(`.${rootHost}`)) {
+    detectedSubdomain = hostname.replace(`.${rootHost}`, '');
+  }
+
+  if (detectedSubdomain === 'www' || detectedSubdomain === '') {
+    detectedSubdomain = null;
+  }
+
+  let title = config.seo?.title || (config.branding?.nombre_grupo ? `${config.branding.nombre_grupo} - ${config.branding.slogan}` : 'Distrito Guías y Scouts');
+  let description = config.seo?.description || config.branding?.mision || 'Portal oficial del Distrito Guías y Scouts.';
+  let siteName = config.branding?.nombre_corto || config.branding?.nombre_grupo || 'Distrito Guías y Scouts';
+  let siteUrl = `https://${host || process.env.NEXT_PUBLIC_SITE_DOMAIN || 'migrupoguiascout.cl'}`;
+  let logo = config.branding?.logo_header || '/agsch.svg';
+
+  if (detectedSubdomain) {
+    try {
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL || 'http://127.0.0.1:54521',
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
+      );
+      const { data: grupo } = await supabase
+        .from('grupos')
+        .select('*')
+        .or(`subdominio.ilike.${detectedSubdomain},slug.ilike.${detectedSubdomain}`)
+        .maybeSingle();
+
+      if (grupo) {
+        const grpConfig = (grupo.configuracion || {});
+        title = grpConfig.seo?.title || `${grupo.nombre} - ${grpConfig.slogan || (grupo as any).lema || 'Guías y Scouts'}`;
+        description = grpConfig.seo?.description || grupo.historia_resumen || `Portal oficial de ${grupo.nombre}`;
+        siteName = grpConfig.nombre_corto || grupo.nombre;
+        if (grpConfig.branding?.logo_header) {
+          logo = grpConfig.branding.logo_header;
+        }
+      }
+    } catch (err) {
+      console.warn('Error resolviendo tenant en generateMetadata:', err);
+    }
+  }
+
   const icon192 = config.pwa?.icon_192 || '/icon-192x192.png';
   const icon512 = config.pwa?.icon_512 || '/icon-512x512.png';
 

@@ -78,9 +78,9 @@ export default function PanelGruposDistritoPage() {
         </div>
         <button
           onClick={() => setModalOpen(true)}
-          className="py-3 px-6 rounded-xl bg-pclr4 dark:bg-pdclr4 text-pclr1 dark:text-pdclr1 font-black uppercase text-[0.8em] tracking-wider hover:opacity-90 transition-all shadow-md flex items-center gap-2"
+          className="py-3 px-6 rounded-xl bg-clr4 dark:bg-dclr4 text-white font-black uppercase text-[0.8em] tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-md flex items-center gap-2 cursor-pointer"
         >
-          <span>➕</span> Nuevo Grupo Scout
+          <span>➕</span> Nuevo Grupo Guias y Scouts
         </button>
       </div>
 
@@ -240,7 +240,7 @@ export default function PanelGruposDistritoPage() {
           <div className="w-full max-w-md bg-pclr1 dark:bg-pdclr1 p-8 rounded-3xl border border-pclr13 dark:border-pdclr13 shadow-2xl space-y-6">
             <div className="flex justify-between items-center">
               <h3 className="text-lg font-black uppercase text-pclr4 dark:text-pdclr4 flex items-center gap-2">
-                <span>➕</span> Crear Nuevo Grupo Scout
+                <span>➕</span> Crear Grupo Guias y Scouts
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
@@ -270,7 +270,7 @@ export default function PanelGruposDistritoPage() {
                       setSubdominio(auto);
                     }
                   }}
-                  placeholder="Ej: Grupo Guía Scout San Francisco"
+                  placeholder="Ej: Guías y Scouts La Maravilla"
                   className="w-full p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-white dark:bg-[#151515] text-pclr4 dark:text-pdclr4 placeholder:text-pclr7/70 dark:placeholder:text-pdclr7/70 font-bold text-[0.9em] outline-none focus:border-pclr4 dark:focus:border-pdclr4 focus:ring-1 focus:ring-pclr4 dark:focus:ring-pdclr4 transition-all"
                 />
               </div>
@@ -287,7 +287,7 @@ export default function PanelGruposDistritoPage() {
                     onChange={(e) =>
                       setSubdominio(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ''))
                     }
-                    placeholder="sanfrancisco"
+                    placeholder="lamaravilla"
                     className="flex-1 p-3.5 rounded-xl border border-pclr13 dark:border-pdclr13 bg-white dark:bg-[#151515] text-pclr4 dark:text-pdclr4 placeholder:text-pclr7/70 dark:placeholder:text-pdclr7/70 font-bold text-[0.9em] outline-none focus:border-pclr4 dark:focus:border-pdclr4 focus:ring-1 focus:ring-pclr4 dark:focus:ring-pdclr4 transition-all font-mono"
                   />
                   <span className="text-[0.8em] font-mono text-pclr4 dark:text-pdclr4 opacity-75 font-semibold">.{process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'distrito.cl'}</span>
@@ -305,7 +305,7 @@ export default function PanelGruposDistritoPage() {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="py-2.5 px-6 rounded-xl bg-pclr4 dark:bg-pdclr4 text-pclr1 dark:text-pdclr1 text-[0.8em] font-black uppercase hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer shadow-md"
+                  className="py-2.5 px-6 rounded-xl bg-clr4 dark:bg-dclr4 text-white text-[0.8em] font-black uppercase hover:brightness-110 disabled:opacity-50 transition-all cursor-pointer shadow-md"
                 >
                   {creating ? 'Creando...' : 'Crear y Generar Código ➔'}
                 </button>

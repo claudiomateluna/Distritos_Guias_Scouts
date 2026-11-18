@@ -32,7 +32,7 @@ import type { PaginaContenido } from '@/lib/paginas-contenido.types';
 
 export default function AdministracionPage() {
   const router = useRouter();
-  const { isDistrito, grupo } = useTenant();
+  const { isDistrito, grupo, grupos, distrito } = useTenant();
   const [loading, setLoading] = useState(true);
   const [authorized, setAuthorized] = useState(false);
   const [config, setConfig] = useState<SiteConfigRecord>(DEFAULT_SITE_CONFIG);
@@ -40,10 +40,15 @@ export default function AdministracionPage() {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [pages, setPages] = useState<PaginaContenido[]>([]);
 
-  const fetchMenuItems = async () => {
+  // Separación de Ámbitos: Distrito vs Grupo
+  const [isDistritoAdmin, setIsDistritoAdmin] = useState(false);
+  const [activeGrupoId, setActiveGrupoId] = useState<string | null>(null);
+  const [activeGrupoName, setActiveGrupoName] = useState<string>('');
+
+  const fetchMenuItems = async (targetGrupoId: string | null) => {
     let query = supabase.from('menu_items').select('*').order('orden');
-    if (!isDistrito && grupo) {
-      query = query.or(`grupo_id.eq.${grupo.id},grupo_id.is.null`);
+    if (targetGrupoId) {
+      query = query.or(`grupo_id.eq.${targetGrupoId},grupo_id.is.null`);
     } else {
       query = query.is('grupo_id', null);
     }
@@ -51,10 +56,10 @@ export default function AdministracionPage() {
     if (data) setMenuItems(data as MenuItem[]);
   };
 
-  const fetchPages = async () => {
+  const fetchPages = async (targetGrupoId: string | null) => {
     let query = supabase.from('paginas_contenido').select('*').order('orden');
-    if (!isDistrito && grupo) {
-      query = query.eq('grupo_id', grupo.id);
+    if (targetGrupoId) {
+      query = query.eq('grupo_id', targetGrupoId);
     } else {
       query = query.is('grupo_id', null);
     }
@@ -69,7 +74,7 @@ export default function AdministracionPage() {
 
       const { data: perfil } = await supabase
         .from('perfiles')
-        .select('rol_id')
+        .select('id, rol_id, grupo_id, nombres, apellidos')
         .eq('id', session.user.id)
         .single();
 
@@ -81,19 +86,40 @@ export default function AdministracionPage() {
 
       if (perfil.rol_id !== Rol.Admin) { router.push('/panel'); return; }
 
+      // Determinar ámbito inicial
+      const userIsDistritoAdmin = perfil.grupo_id === null;
+      setIsDistritoAdmin(userIsDistritoAdmin);
+
+      let initialGrupoId: string | null = null;
+      let initialGrupoNombre = '';
+
+      if (perfil.grupo_id) {
+        // Administrador de grupo: asignado a su propio grupo
+        initialGrupoId = perfil.grupo_id;
+        const { data: grpData } = await supabase.from('grupos').select('nombre').eq('id', perfil.grupo_id).maybeSingle();
+        initialGrupoNombre = grpData?.nombre || grupo?.nombre || 'Mi Grupo';
+      } else if (!isDistrito && grupo) {
+        // Distrito admin navegando en un subdominio de grupo
+        initialGrupoId = grupo.id;
+        initialGrupoNombre = grupo.nombre;
+      }
+
+      setActiveGrupoId(initialGrupoId);
+      setActiveGrupoName(initialGrupoNombre);
+
       try {
-        const loaded = await getSiteConfig();
+        const loaded = await getSiteConfig(initialGrupoId);
         setConfig(loaded);
       } catch { setConfig(DEFAULT_SITE_CONFIG); }
 
-      await fetchMenuItems();
-      await fetchPages();
+      await fetchMenuItems(initialGrupoId);
+      await fetchPages(initialGrupoId);
       setAuthorized(true);
       setLoading(false);
     }
 
     checkAuth();
-  }, [router]);
+  }, [router, isDistrito, grupo]);
 
   const activeZone = ADMIN_ZONES.find((z) => z.id === activeZoneId) ?? ADMIN_ZONES[0];
 
@@ -116,11 +142,50 @@ export default function AdministracionPage() {
       <main className="max-w-[1080px] mx-auto px-4 pt-32 pb-16 animate-in fade-in slide-in-from-bottom-8 duration-700">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-black font-display text-clr4 dark:text-dclr4 uppercase tracking-tighter">
-            Administración del Sitio
+            {activeGrupoId 
+              ? `Administración del Grupo: ${activeGrupoName}`
+              : `Administración del Distrito: ${distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito Guías y Scouts'}`
+            }
           </h1>
           <p className="text-sm text-clr3 font-bold uppercase tracking-widest mt-2">
-            Configuración general de la plataforma
+            {activeGrupoId
+              ? 'Configuración de identidad, colores y contenidos para tu grupo scout'
+              : 'Configuración general de la plataforma distrital'
+            }
           </p>
+
+          {/* Selector de Ámbito solo para Administradores Distritales */}
+          {isDistritoAdmin && grupos.length > 0 && (
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mt-4 bg-clr7/40 dark:bg-dclr7/40 p-4 rounded-2xl border border-clr7 dark:border-dclr7">
+              <span className="text-xs font-black uppercase text-clr4 dark:text-dclr4 tracking-wider">Ámbito a Administrar:</span>
+              <select
+                value={activeGrupoId ?? ''}
+                onChange={async (e) => {
+                  const val = e.target.value ? e.target.value : null;
+                  setActiveGrupoId(val);
+                  const matchedGrp = grupos.find(g => g.id === val);
+                  setActiveGrupoName(matchedGrp?.nombre || '');
+                  setLoading(true);
+                  try {
+                    const loaded = await getSiteConfig(val);
+                    setConfig(loaded);
+                    await fetchMenuItems(val);
+                    await fetchPages(val);
+                  } catch {
+                    setConfig(DEFAULT_SITE_CONFIG);
+                  } finally {
+                    setLoading(false);
+                  }
+                }}
+                className="bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-sm px-4 py-2.5 rounded-xl border border-clr7 dark:border-dclr7 outline-none shadow-sm cursor-pointer"
+              >
+                <option value="">🏛️ Portal Distrital ({distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito'})</option>
+                {grupos.map(g => (
+                  <option key={g.id} value={g.id}>🏕️ Grupo: {g.nombre}</option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
 
         {/* Top-level tabs: Inicio / Header / Footer / Global / Menú de Navegación */}
@@ -159,7 +224,7 @@ export default function AdministracionPage() {
             <p className="text-xs text-tclr6 dark:text-tdclr6 mb-6">
               Administra los ítems del menú lateral. Los cambios se reflejan inmediatamente en el sitio.
             </p>
-            <MenuManager items={menuItems} onUpdate={fetchMenuItems} />
+            <MenuManager items={menuItems} onUpdate={() => fetchMenuItems(activeGrupoId)} />
           </div>
         ) : activeZone.id === 'contenido' ? (
           <div className="bg-gradient-to-br from-tclr1 to-tclr2 dark:from-tdclr1 dark:to-tdclr2 rounded-[1rem] p-4 md:p-6 shadow-2xl border border-clr7 dark:border-dclr7">
@@ -169,7 +234,7 @@ export default function AdministracionPage() {
             <p className="text-xs text-tclr6 dark:text-tdclr6 mb-6">
               Administra el contenido de las páginas estáticas (Acerca De / Lo Que Hacemos). Los cambios se reflejan al recargar.
             </p>
-            <ContentManager pages={pages} onUpdate={fetchPages} />
+            <ContentManager pages={pages} onUpdate={() => fetchPages(activeGrupoId)} />
           </div>
         ) : activeZone.id === 'unidades' ? (
           <div className="bg-gradient-to-br from-tclr1 to-tclr2 dark:from-tdclr1 dark:to-tdclr2 rounded-[1rem] p-4 md:p-6 shadow-2xl border border-clr7 dark:border-dclr7">
@@ -182,7 +247,12 @@ export default function AdministracionPage() {
             <UnitManager />
           </div>
         ) : (
-          <ZoneConfigForm key={activeZone.id} zone={activeZone} config={config} />
+          <ZoneConfigForm 
+            key={`${activeZone.id}-${activeGrupoId ?? 'distrito'}`} 
+            zone={activeZone} 
+            config={config} 
+            grupoId={activeGrupoId}
+          />
         )}
       </main>
     </div>

@@ -551,7 +551,7 @@ export const ADMIN_ZONES: AdminZone[] = [
         schemaId: 'branding.footer',
         fields: [
           { key: 'logo_footer', label: 'Logo Footer (path)', type: 'text', tooltip: 'Ruta de la imagen del logo en el footer' },
-          { key: 'nombre_grupo', label: 'Nombre del Grupo', type: 'text', tooltip: 'Nombre completo que aparece en footer y metadata. Ej: "Guías y Scouts Nua Mana"' },
+          { key: 'nombre_grupo', label: 'Nombre Institucional', type: 'text', tooltip: 'Nombre completo oficial que aparece en footer y metadata institucional.' },
           { key: 'mision', label: 'Misión', type: 'textarea', tooltip: 'Texto largo en el footer que describe la misión del grupo' },
           { key: 'motto', label: 'Lema', type: 'text', tooltip: 'Frase del pie de página junto al copyright. Ej: "Educación para la vida"' },
           { key: 'copyright', label: 'Copyright', type: 'text', tooltip: 'Texto de copyright en el pie. Ej: "Guías y Scouts Nua Mana"' },

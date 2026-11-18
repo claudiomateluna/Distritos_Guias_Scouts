@@ -47,16 +47,24 @@ const Header = () => {
   const { theme, toggleTheme } = useTheme();
 
   const config = useSiteConfigSafe();
-  const logoHeader = config?.branding.logo_header ?? FALLBACK.logo_header;
-  const pretitulo = config?.branding.pretitulo ?? FALLBACK.pretitulo;
   const { isDistrito, distrito, grupo } = useTenant();
-  const defaultNombreCorto = isDistrito
-    ? (distrito?.nombre ? `Distrito ${distrito.nombre}` : FALLBACK.nombre_corto)
-    : (grupo?.nombre || 'Mi Grupo');
-  const nombreCorto = (config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Grupo')
-    ? config.branding.nombre_corto
-    : defaultNombreCorto;
-  const slogan = config?.branding.slogan ?? FALLBACK.slogan;
+
+  const nombreDistrito = distrito?.nombre
+    ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
+    : (config?.branding.nombre_grupo || FALLBACK.nombre_corto);
+  const sloganDistrito = distrito?.lema || config?.branding.slogan || FALLBACK.slogan;
+
+  const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
+  const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';
+
+  const pretitulo = isDistrito
+    ? 'Distrito Guías y Scouts'
+    : (config?.branding.pretitulo ?? 'Guías y Scouts');
+  const nombreCorto = isDistrito ? nombreDistrito : nombreGrupo;
+  const slogan = isDistrito ? sloganDistrito : sloganGrupo;
+  const logoHeader = isDistrito
+    ? (distrito?.logo_url || (config?.branding.logo_header ?? FALLBACK.logo_header))
+    : (((grupo?.configuracion as any)?.logo_header) || (config?.branding.logo_header ?? FALLBACK.logo_header));
   const labelPanel = config?.navigation.label_panel ?? FALLBACK.label_panel;
   const labelLogin = config?.navigation.label_login ?? FALLBACK.label_login;
 

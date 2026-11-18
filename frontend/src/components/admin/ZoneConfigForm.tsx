@@ -29,6 +29,7 @@ import { ZONAS_DISTRITOS_AGSCH, normalizarZonaAGSCh } from '@/lib/territorio-ags
 interface ZoneConfigFormProps {
   config: SiteConfigRecord;
   zone: AdminZone;
+  grupoId?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -126,9 +127,10 @@ function pickDirty(data: Record<string, unknown>, dirty: Record<string, boolean>
 interface SectionCardProps {
   section: ZoneSection;
   config: SiteConfigRecord;
+  grupoId?: string | null;
 }
 
-function SectionCard({ section, config }: SectionCardProps) {
+function SectionCard({ section, config, grupoId }: SectionCardProps) {
   const categoryConfig = (config[section.category] as unknown as Record<string, unknown>) ?? {};
   // Split schema ids (branding.header/.footer, social.header/.footer,
   // contact.visit) save only the edited fields; everything else (plain
@@ -160,7 +162,7 @@ function SectionCard({ section, config }: SectionCardProps) {
         setVisibilityValue(!value);
         return;
       }
-      const result = await saveSiteConfig('section_visibility', { [key]: value }, token);
+      const result = await saveSiteConfig('section_visibility', { [key]: value }, token, grupoId);
       if (result.success) {
         toast.success(value ? `Sección "${section.title}" visible` : `Sección "${section.title}" oculta`);
       } else {
@@ -202,7 +204,7 @@ function SectionCard({ section, config }: SectionCardProps) {
       }
 
       const payload = isSplitCard ? pickDirty(data, dirtyFields as Record<string, boolean>) : data;
-      const result = await saveSiteConfig(section.schemaId, payload, token);
+      const result = await saveSiteConfig(section.schemaId, payload, token, grupoId);
 
       if (result.success) {
         toast.success(`Configuración de ${section.title} guardada correctamente`);
@@ -519,11 +521,11 @@ function SectionCard({ section, config }: SectionCardProps) {
 // ZoneConfigForm — one card per section of the zone
 // ---------------------------------------------------------------------------
 
-export default function ZoneConfigForm({ config, zone }: ZoneConfigFormProps) {
+export default function ZoneConfigForm({ config, zone, grupoId }: ZoneConfigFormProps) {
   return (
     <div className="space-y-6">
       {zone.sections.map((section) => (
-        <SectionCard key={section.id} section={section} config={config} />
+        <SectionCard key={section.id} section={section} config={config} grupoId={grupoId} />
       ))}
     </div>
   );

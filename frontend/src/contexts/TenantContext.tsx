@@ -52,6 +52,14 @@ export function TenantProvider({
       if (detectedSubdomain === 'www' || detectedSubdomain === '') {
         detectedSubdomain = null
       }
+
+      if (!detectedSubdomain) {
+        const params = new URLSearchParams(window.location.search)
+        const qg = params.get('grupo')
+        if (qg) {
+          detectedSubdomain = qg
+        }
+      }
     }
 
     setSubdomain(detectedSubdomain)
@@ -80,7 +88,8 @@ export function TenantProvider({
 
         if (detectedSubdomain && gruposData) {
           const matchedGrupo = gruposData.find(
-            (g) => g.subdominio.toLowerCase() === detectedSubdomain?.toLowerCase()
+            (g) => g.subdominio.toLowerCase() === detectedSubdomain?.toLowerCase() ||
+                   g.slug.toLowerCase() === detectedSubdomain?.toLowerCase()
           ) || null
           setGrupo(matchedGrupo)
         } else {

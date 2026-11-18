@@ -18,16 +18,24 @@ const SecondaryHeader = () => {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const config = useSiteConfigSafe();
-  const logoHeader = config?.branding.logo_header ?? '/images/logos/agsch.webp';
-  const pretitulo = config?.branding.pretitulo ?? 'Guías y Scouts';
   const { isDistrito, distrito, grupo } = useTenant();
-  const defaultNombreCorto = isDistrito
-    ? (distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Mi Distrito')
-    : (grupo?.nombre || 'Mi Grupo');
-  const nombreCorto = (config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Grupo')
-    ? config.branding.nombre_corto
-    : defaultNombreCorto;
-  const slogan = config?.branding.slogan ?? 'Siempre Guia - Siempre Scout';
+
+  const nombreDistrito = distrito?.nombre
+    ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
+    : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts');
+  const sloganDistrito = distrito?.lema || config?.branding.slogan || 'Siempre Guia - Siempre Scout';
+
+  const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
+  const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';
+
+  const pretitulo = isDistrito
+    ? 'Distrito Guías y Scouts'
+    : (config?.branding.pretitulo ?? 'Guías y Scouts');
+  const nombreCorto = isDistrito ? nombreDistrito : nombreGrupo;
+  const slogan = isDistrito ? sloganDistrito : sloganGrupo;
+  const logoHeader = isDistrito
+    ? (distrito?.logo_url || (config?.branding.logo_header ?? '/images/logos/agsch.webp'))
+    : (((grupo?.configuracion as any)?.logo_header) || (config?.branding.logo_header ?? '/images/logos/agsch.webp'));
   const [title, setTitle] = useState('');
 
   // Notificaciones

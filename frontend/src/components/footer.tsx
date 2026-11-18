@@ -46,19 +46,20 @@ const FALLBACK = {
 };
 
 const NuaManaFooter = () => {
-  const { isDistrito } = useTenant();
+  const { isDistrito, grupo } = useTenant();
   const config = useSiteConfigSafe();
 
   if (isDistrito) return null;
-  const logoFooter = config?.branding.logo_footer ?? FALLBACK.logo_footer;
-  const nombreGrupo = config?.branding.nombre_grupo ?? FALLBACK.nombre_grupo;
-  const slogan = config?.branding.slogan ?? FALLBACK.slogan;
-  const mision = config?.branding.mision ?? FALLBACK.mision;
-  const copyright = config?.branding.copyright ?? FALLBACK.copyright;
-  const motto = config?.branding.motto ?? FALLBACK.motto;
-  const sedeNombre = config?.contact.sede_nombre ?? FALLBACK.sede_nombre;
-  const direccion = config?.contact.direccion ?? FALLBACK.direccion;
-  const mapsEmbed = config?.contact.maps_embed ?? FALLBACK.maps_embed;
+  const grpConfig = (grupo?.configuracion as any) || {};
+  const logoFooter = grpConfig.logo_footer || (config?.branding.logo_footer ?? FALLBACK.logo_footer);
+  const nombreGrupo = grpConfig.nombre_corto || grupo?.nombre || (config?.branding.nombre_grupo ?? FALLBACK.nombre_grupo);
+  const slogan = grpConfig.slogan || (config?.branding.slogan ?? FALLBACK.slogan);
+  const mision = grpConfig.mision || grupo?.historia_resumen || (config?.branding.mision ?? FALLBACK.mision);
+  const copyright = grpConfig.nombre_corto || grupo?.nombre || (config?.branding.copyright ?? FALLBACK.copyright);
+  const motto = grpConfig.motto || (config?.branding.motto ?? FALLBACK.motto);
+  const sedeNombre = grpConfig.sede_nombre || (config?.contact.sede_nombre ?? FALLBACK.sede_nombre);
+  const direccion = grupo?.direccion_local || (config?.contact.direccion ?? FALLBACK.direccion);
+  const mapsEmbed = grpConfig.maps_embed || (config?.contact.maps_embed ?? FALLBACK.maps_embed);
 
   const socialLinks = (config?.social_list?.items ?? [])
     .filter(item => item.enabled && (item.placement || '').split(',').includes('footer'))

@@ -237,19 +237,23 @@ export function isStaffDistrital(perfil: {
 }
 
 /**
- * Valida si el usuario puede administrar el CMS (/administracion) según el ámbito actual:
- * - En Distrito: Solo el Administrador de Distrito.
- * - En Grupo: Solo el Administrador de ese Grupo.
+ * Valida si el usuario puede administrar el CMS (/administracion) según su rol y ámbito:
+ * - Admin Distrital (grupo_id null): solo administra el distrito (no grupos privados ajenos).
+ * - Admin de Grupo (grupo_id != null): administra su propio grupo (tanto por URL directa como en su subdominio, pero nunca grupos ajenos).
  */
 export function canManageCMS(
   perfil: { rol_id: number | null; grupo_id?: string | null },
   isDistrito: boolean,
   currentGrupoId?: string | null
 ): boolean {
-  if (isDistrito) {
-    return isDistritoAdmin(perfil)
+  if (perfil.rol_id !== Rol.Admin) return false
+  if (perfil.grupo_id) {
+    if (!isDistrito && currentGrupoId && currentGrupoId !== perfil.grupo_id) {
+      return false
+    }
+    return true
   }
-  return isGrupoAdmin(perfil, currentGrupoId)
+  return isDistrito
 }
 
 /**

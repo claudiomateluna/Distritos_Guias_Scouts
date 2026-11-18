@@ -77,14 +77,17 @@ describe('Matriz de Permisos Multi-Tenant (Distrito vs Grupo)', () => {
   });
 
   it('canManageCMS: Juan administra solo el Distrito; José administra solo su Grupo', () => {
-    // En el portal del Distrito:
-    expect(canManageCMS(juanPerez, true)).toBe(true);
-    expect(canManageCMS(joseSoto, true)).toBe(false);
-    expect(canManageCMS(pedroGonzalez, true)).toBe(false);
+    // Juan Pérez (Admin Distrito):
+    expect(canManageCMS(juanPerez, true)).toBe(true); // Administra el distrito
+    expect(canManageCMS(juanPerez, false, 'grp-maravilla')).toBe(false); // No puede entrar al grupo privado
 
-    // En el portal del Grupo La Maravilla:
-    expect(canManageCMS(joseSoto, false, 'grp-maravilla')).toBe(true);
-    expect(canManageCMS(juanPerez, false, 'grp-maravilla')).toBe(false);
+    // José Soto (Admin Grupo La Maravilla):
+    expect(canManageCMS(joseSoto, false, 'grp-maravilla')).toBe(true); // Administra su grupo en su subdominio
+    expect(canManageCMS(joseSoto, false, 'grp-otro')).toBe(false); // No puede entrar a un grupo ajeno
+    expect(canManageCMS(joseSoto, true)).toBe(true); // Puede entrar a /administracion para gestionar su grupo
+
+    // Pedro González (Dirigente, no admin):
+    expect(canManageCMS(pedroGonzalez, true)).toBe(false);
     expect(canManageCMS(pedroGonzalez, false, 'grp-maravilla')).toBe(false);
   });
 

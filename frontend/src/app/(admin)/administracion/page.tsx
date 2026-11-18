@@ -86,28 +86,39 @@ export default function AdministracionPage() {
 
       if (perfil.rol_id !== Rol.Admin) { router.push('/panel'); return; }
 
-      // Validación estricta según tenant:
-      // - Si estamos en el portal del Distrito (isDistrito): Solo el Admin de Distrito (grupo_id null) puede acceder.
-      // - Si estamos en el portal de un Grupo (!isDistrito): Solo el Admin de ESE Grupo (grupo_id === grupo.id) puede acceder.
-      if (isDistrito) {
-        if (perfil.grupo_id !== null) {
-          // El admin de grupo en el sitio de distrito es un dirigente normal, no admin del distrito
+      const userIsDistritoAdmin = perfil.grupo_id === null;
+      setIsDistritoAdmin(userIsDistritoAdmin);
+
+      // Validación de ámbito:
+      // 1. Si es Administrador Distrital (perfil.grupo_id === null):
+      //    No puede administrar un grupo scout privado; si navega en un subdominio de grupo, lo redirigimos.
+      if (userIsDistritoAdmin) {
+        if (!isDistrito && grupo) {
           router.push('/panel');
           return;
         }
       } else {
-        if (!grupo || perfil.grupo_id !== grupo.id) {
-          // El admin de distrito o de otro grupo no puede administrar este grupo privado
+        // 2. Si es Administrador de Grupo (perfil.grupo_id !== null, ej: José Soto):
+        //    No puede administrar un grupo scout ajeno; si navega en el subdominio de otro grupo, lo redirigimos.
+        if (!isDistrito && grupo && perfil.grupo_id !== grupo.id) {
           router.push('/panel');
           return;
         }
       }
 
-      const userIsDistritoAdmin = perfil.grupo_id === null;
-      setIsDistritoAdmin(userIsDistritoAdmin);
-
+      // Si es Admin de Distrito administra el distrito (null).
+      // Si es Admin de Grupo administra siempre su propio grupo asignado.
       const targetGrupoId = userIsDistritoAdmin ? null : perfil.grupo_id;
-      const targetGrupoNombre = userIsDistritoAdmin ? '' : (grupo?.nombre || 'Mi Grupo');
+      let targetGrupoNombre = '';
+
+      if (targetGrupoId) {
+        const { data: grpData } = await supabase
+          .from('grupos')
+          .select('nombre')
+          .eq('id', targetGrupoId)
+          .maybeSingle();
+        targetGrupoNombre = grpData?.nombre || grupo?.nombre || 'Mi Grupo';
+      }
 
       setActiveGrupoId(targetGrupoId);
       setActiveGrupoName(targetGrupoNombre);

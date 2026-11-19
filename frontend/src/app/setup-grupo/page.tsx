@@ -6,7 +6,7 @@ import Link from 'next/link';
 import SecondaryHeader from '@/components/SecondaryHeader';
 import { validateGroupCodeAction, completeGroupSetupAction, type SetupGroupFormData } from './actions';
 import { validarRut } from '@/lib/validation-utils';
-import { COMUNAS_CHILE } from '@/lib/territorio-agsch';
+import { COMUNAS_CHILE, ZONAS_AGSCH, DISTRITOS_AGSCH } from '@/lib/territorio-agsch';
 import type { Grupo } from '@/types';
 
 function SetupGrupoContent() {
@@ -31,6 +31,8 @@ function SetupGrupoContent() {
     colorSecundario: '#feb135',
     direccionLocal: '',
     comuna: 'La Granja',
+    zona: '',
+    distrito: '',
     horariosFuncionamiento: 'Sábados de 15:30 a 18:30 hrs',
     historiaResumen: '',
     unidadesActivas: [
@@ -67,11 +69,17 @@ function SetupGrupoContent() {
       const res = await validateGroupCodeAction(codeToTest);
       if (res.valid && res.grupo) {
         setGrupoValidado(res.grupo);
+        const grpConfig = (res.grupo.configuracion || {}) as Record<string, any>;
+        const inheritedZona = grpConfig.branding?.zona || grpConfig.zona || '';
+        const inheritedDistrito = grpConfig.branding?.distrito || grpConfig.distrito || '';
+
         setFormData((prev) => ({
           ...prev,
           codigoActivacion: codeToTest.trim().toUpperCase(),
           nombreOficial: res.grupo?.nombre || prev.nombreOficial,
           nombreCorto: res.grupo?.nombre || prev.nombreCorto,
+          zona: prev.zona || inheritedZona,
+          distrito: prev.distrito || inheritedDistrito,
         }));
       } else {
         setErrorMsg(res.error || 'Código inválido o ya utilizado.');
@@ -318,6 +326,39 @@ function SetupGrupoContent() {
                       placeholder="Ej: Parroquia San José, Av. San José de la Estrella 1004"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                        Zona Scout
+                      </label>
+                      <select
+                        value={formData.zona || ''}
+                        onChange={(e) => setFormData({ ...formData, zona: e.target.value })}
+                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      >
+                        <option value="">Selecciona Zona...</option>
+                        {ZONAS_AGSCH.map((z) => (
+                          <option key={z} value={z}>{z}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
+                        Distrito Scout
+                      </label>
+                      <select
+                        value={formData.distrito || ''}
+                        onChange={(e) => setFormData({ ...formData, distrito: e.target.value })}
+                        className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
+                      >
+                        <option value="">Selecciona Distrito...</option>
+                        {DISTRITOS_AGSCH.map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

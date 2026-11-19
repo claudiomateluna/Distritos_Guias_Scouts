@@ -64,16 +64,24 @@ export async function createGrupoDistritoAction(formData: {
 
     const supabase = getAdminClient();
 
-    // Obtener el distrito principal
+    // Obtener el distrito principal y la configuración distrital
     const { data: distrito, error: distErr } = await supabase
       .from('distritos')
-      .select('id, slug, configuracion')
+      .select('id, nombre, slug, configuracion')
       .limit(1)
       .maybeSingle();
 
     if (distErr || !distrito) {
       return { success: false, error: 'No se encontró el distrito registrado.' };
     }
+
+    const { data: configRows } = await supabase
+      .from('configuracion_sitio')
+      .select('clave, valor')
+      .in('clave', ['zona', 'distrito']);
+
+    const distZona = configRows?.find(r => r.clave === 'zona')?.valor || (distrito.configuracion as any)?.zona || 'Santiago Sur';
+    const distDistrito = configRows?.find(r => r.clave === 'distrito')?.valor || distrito.nombre?.replace(/^Distrito\s+/i, '') || 'Santa Rosa';
 
     const codigoActivacion = generarCodigoActivacion(subdominio);
     const slug = subdominio;
@@ -90,6 +98,15 @@ export async function createGrupoDistritoAction(formData: {
         configuracion: {
           nombre_corto: nombre,
           slogan: 'Siempre Listos',
+          zona: distZona,
+          distrito: distDistrito,
+          branding: {
+            nombre_grupo: nombre,
+            nombre_corto: nombre,
+            slogan: 'Siempre Listos',
+            zona: distZona,
+            distrito: distDistrito,
+          },
         },
       })
       .select('*')

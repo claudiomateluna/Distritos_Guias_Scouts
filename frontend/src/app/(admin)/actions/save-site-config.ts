@@ -127,6 +127,14 @@ export async function saveSiteConfig(
       if (typeof validatedData.slogan === 'string') {
         updatedConfig.slogan = validatedData.slogan.trim();
       }
+      if (typeof validatedData.zona === 'string' && validatedData.zona.trim()) {
+        updatedConfig.zona = validatedData.zona.trim();
+        updatedCategoryConfig.zona = validatedData.zona.trim();
+      }
+      if (typeof validatedData.distrito === 'string' && validatedData.distrito.trim()) {
+        updatedConfig.distrito = validatedData.distrito.trim();
+        updatedCategoryConfig.distrito = validatedData.distrito.trim();
+      }
     }
     if (category === 'contact') {
       if (typeof validatedData.direccion === 'string') {

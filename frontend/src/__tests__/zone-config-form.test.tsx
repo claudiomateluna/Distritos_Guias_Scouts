@@ -296,6 +296,7 @@ describe('ZoneConfigForm submit', () => {
       'branding.header',
       { pretitulo: 'Nuevo pretitulo' },
       'token-123',
+      undefined,
     );
     // logo_header / slogan must NOT be part of a partial save payload
     const payload = saveSiteConfigMock.mock.calls[0][1] as Record<string, unknown>;

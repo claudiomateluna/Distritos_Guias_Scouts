@@ -23,6 +23,8 @@ export interface SetupGroupFormData {
   colorSecundario: string;
   direccionLocal: string;
   comuna?: string;
+  zona?: string;
+  distrito?: string;
   horariosFuncionamiento: string;
   historiaResumen: string;
   unidadesActivas: Array<{ id: number; nombre: string; activa: boolean }>;
@@ -124,6 +126,11 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
 
     const userId = authData.user.id;
 
+    const distZona = (grupo.configuracion as any)?.branding?.zona || (grupo.configuracion as any)?.zona || 'Santiago Sur';
+    const distDistrito = (grupo.configuracion as any)?.branding?.distrito || (grupo.configuracion as any)?.distrito || 'Santa Rosa';
+    const zonaFinal = data.zona || distZona;
+    const distritoFinal = data.distrito || distDistrito;
+
     // 2. Crear perfil en public.perfiles con grupo_id y cargo_grupo = 'responsable_grupo'
     const { error: perfilErr } = await supabase.from('perfiles').upsert({
       id: userId,
@@ -137,6 +144,9 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
       fecha_nacimiento: '1990-01-01',
       direccion: data.direccionLocal || 'Local del Grupo',
       comuna: data.comuna || 'La Granja',
+      nombre_grupo: data.nombreOficial.trim(),
+      zona: zonaFinal,
+      distrito: distritoFinal,
       rol_id: 1, // Administrador de Grupo
       grupo_id: grupo.id,
       cargo_grupo: 'responsable_grupo',
@@ -150,10 +160,21 @@ export async function completeGroupSetupAction(data: SetupGroupFormData): Promis
     }
 
     // 3. Actualizar información del grupo en public.grupos
+    const currentBranding = ((grupo.configuracion as any)?.branding || {}) as Record<string, any>;
     const grupoConfig = {
       ...(grupo.configuracion || {}),
       nombre_corto: data.nombreCorto || data.nombreOficial,
       slogan: data.slogan || 'Siempre Listos',
+      zona: zonaFinal,
+      distrito: distritoFinal,
+      branding: {
+        ...currentBranding,
+        nombre_grupo: data.nombreOficial.trim(),
+        nombre_corto: data.nombreCorto || data.nombreOficial,
+        slogan: data.slogan || 'Siempre Listos',
+        zona: zonaFinal,
+        distrito: distritoFinal,
+      },
       colores: {
         primario: data.colorPrimario || '#001558',
         secundario: data.colorSecundario || '#feb135',

@@ -5,28 +5,21 @@ import DOMPurify from 'dompurify'
 import type { StepProps } from '@/types/autorizacion'
 import { useSiteConfigSafe } from '@/contexts/site-config-context'
 import { useTenant } from '@/contexts/TenantContext'
-import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, normalizarZonaAGSCh } from '@/lib/territorio-agsch'
+import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, resolveGrupoTerritorio } from '@/lib/territorio-agsch'
 
 export default function Step2_DatosGrupo({ formData, setFormData, perfil }: StepProps) {
   const siteConfig = useSiteConfigSafe()
   const tenant = useTenant()
-  const nombreGrupoConfig = tenant?.grupo?.nombre || siteConfig?.branding?.nombre_grupo || tenant?.distrito?.nombre || 'Guías y Scouts'
 
-  // Jerarquía de resolución para Zona y Distrito:
+  // Buscar el grupo objetivo: por tenant.grupo o por pertenencia del miembro (perfil.grupo_id)
+  const targetGrupo = tenant?.grupo || tenant?.grupos?.find(g => g.id === perfil?.grupo_id) || null
+  const nombreGrupoConfig = targetGrupo?.nombre || siteConfig?.branding?.nombre_grupo || tenant?.distrito?.nombre || 'Guías y Scouts'
+
+  // Jerarquía estricta:
   // 1° Interacción del usuario en wizard (formData)
-  // 2° Configuración del grupo en Administración > Header > Marca (branding.zona / branding.distrito)
-  // 3° Ficha personal del miembro (perfil.zona / perfil.distrito)
-  // 4° Fallback del Distrito (distrito.configuracion / siteConfig)
-  const grupoConfig = (tenant?.grupo?.configuracion || {}) as Record<string, any>
-  const distritoConfig = (tenant?.distrito?.configuracion || {}) as Record<string, any>
-
-  const zonaConfigGrupo = grupoConfig?.branding?.zona || grupoConfig?.zona || null
-  const zonaDistritoFallback = distritoConfig?.zona || siteConfig?.branding?.zona || 'Santiago Sur'
-  const defaultZona = normalizarZonaAGSCh(zonaConfigGrupo || perfil.zona || zonaDistritoFallback)
-
-  const distritoConfigGrupo = grupoConfig?.branding?.distrito || grupoConfig?.distrito || null
-  const distritoDistritoFallback = tenant?.distrito?.nombre?.replace(/^Distrito\s+/i, '') || distritoConfig?.distrito || siteConfig?.branding?.distrito || 'Santa Rosa'
-  const defaultDistrito = distritoConfigGrupo || perfil.distrito || distritoDistritoFallback
+  // 2° Configuración del grupo en Administración > Header > Marca
+  // 3° Fallback del Distrito / Sistema
+  const { zona: defaultZona, distrito: defaultDistrito } = resolveGrupoTerritorio(targetGrupo, tenant?.distrito, siteConfig)
 
   const unidadesMap: Record<number, string> = { 1: 'Manada', 2: 'Compañía', 3: 'Tropa', 4: 'Avanzada', 5: 'Clan', 6: 'Bandada' }
 
@@ -42,7 +35,8 @@ export default function Step2_DatosGrupo({ formData, setFormData, perfil }: Step
   const unidades = ['No Aplica', 'Bandada', 'Manada', 'Compañía', 'Tropa', 'Avanzada', 'Clan', 'Sin Unidad']
   const zonasDistritos = ZONAS_DISTRITOS_AGSCH
 
-  const currentZona = formData.zona || perfil.zona || defaultZona
+  const currentZona = formData.zona || defaultZona
+  const currentDistrito = formData.distrito || defaultDistrito
 
   useEffect(() => {
     const updates: Partial<typeof formData> = {}
@@ -158,7 +152,7 @@ export default function Step2_DatosGrupo({ formData, setFormData, perfil }: Step
 
         <Field fullWidth label="¿En que Distrito se encuentra tu grupo Guía y Scout?" info={`Indica el Distrito administrativo de la Asociación de Guías y Scouts de Chile a la que pertenece el grupo Guía y Scout que seleccionaste antes, normalmente es '${defaultDistrito}'. *Este Dato es Obligatorio`}>
           <select 
-            value={formData.distrito || defaultDistrito} 
+            value={currentDistrito} 
             onChange={(e) => setFormData({ ...formData, distrito: e.target.value })} 
             className={inputStyle}
           >

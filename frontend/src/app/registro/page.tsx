@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { useSiteConfigSafe } from '@/contexts/site-config-context';
 import { useTenant } from '@/contexts/TenantContext';
 import { validarClaveRegistroAction } from './actions';
-import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, normalizarZonaAGSCh, COMUNAS_CHILE } from '@/lib/territorio-agsch';
+import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, normalizarZonaAGSCh, COMUNAS_CHILE, resolveGrupoTerritorio } from '@/lib/territorio-agsch';
 
 // --- FUNCIONES DE AYUDA ---
 const aplicarMascaraTelefono = (val: string) => {
@@ -93,12 +93,11 @@ function RegistroContent() {
   const apoderadoIdParam = searchParams.get('apoderado_id')
 
   const siteConfig = useSiteConfigSafe()
-  const defaultZona = normalizarZonaAGSCh(siteConfig?.branding?.zona)
-  const defaultDistrito = siteConfig?.branding?.distrito || 'Mapurayen'
+  const { grupo, grupos, distrito } = useTenant()
+  const initialTerritorio = resolveGrupoTerritorio(grupo, distrito, siteConfig)
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [registroError, setRegistroError] = useState<string | null>(null)
-  const { grupo, grupos, distrito } = useTenant()
 
   const nombreInstitucion = grupo?.nombre || siteConfig?.branding?.nombre_grupo || distrito?.nombre || 'Grupo Guía y Scout'
   const dominioActual = grupo?.slug 
@@ -115,12 +114,16 @@ function RegistroContent() {
       enfermedadesCronicas: [],
       nacionalidad: 'Chilena',
       comuna: '',
-      zona: defaultZona,
-      distrito: defaultDistrito,
+      zona: initialTerritorio.zona,
+      distrito: initialTerritorio.distrito,
       unidad: '',
       apoderado_id_vinculado: apoderadoIdParam || ''
     }
   })
+
+  const perteneceNuaManaWatched = watch('perteneceNuaMana')
+  const grupoSeleccionado = grupo || grupos?.find(g => g.nombre === perteneceNuaManaWatched) || null
+  const { zona: defaultZona, distrito: defaultDistrito } = resolveGrupoTerritorio(grupoSeleccionado, distrito, siteConfig)
 
   // Si viene apoderadoIdParam, podemos saltar el paso de selección de rol o pre-configurarlo
   useEffect(() => {
@@ -137,51 +140,15 @@ function RegistroContent() {
     }
   }, [grupo, setValue])
 
-  // Sincronizar zona y distrito desde siteConfig o directamente desde configuracion_sitio
+  // Sincronizar zona y distrito desde la configuración oficial del grupo / distrito
   useEffect(() => {
-    if (siteConfig?.branding?.zona) {
-      const zNorm = normalizarZonaAGSCh(siteConfig.branding.zona)
-      setValue('zona', zNorm)
-      if (siteConfig.branding.distrito) {
-        setValue('distrito', siteConfig.branding.distrito)
-      }
+    if (defaultZona) {
+      setValue('zona', defaultZona)
     }
-
-    const fetchConfig = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('configuracion_sitio')
-          .select('clave, valor')
-          .eq('categoria', 'branding')
-          .in('clave', ['zona', 'distrito'])
-
-        if (!error && data && data.length > 0) {
-          let bZona = ''
-          let bDistrito = ''
-          for (const row of data) {
-            let val = row.valor
-            if (typeof val === 'string') {
-              try { val = JSON.parse(val) } catch {}
-            }
-            if (row.clave === 'zona' && typeof val === 'string') bZona = val
-            if (row.clave === 'distrito' && typeof val === 'string') bDistrito = val
-          }
-          if (bZona) {
-            const zNorm = normalizarZonaAGSCh(bZona)
-            setValue('zona', zNorm)
-            if (bDistrito && (zonasDistritos[zNorm]?.includes(bDistrito) || zonasDistritos[bZona]?.includes(bDistrito))) {
-              setValue('distrito', bDistrito)
-            } else if (zonasDistritos[zNorm]?.[0]) {
-              setValue('distrito', zonasDistritos[zNorm][0])
-            }
-          }
-        }
-      } catch (err) {
-        console.error('Error fetching branding for registro:', err)
-      }
+    if (defaultDistrito) {
+      setValue('distrito', defaultDistrito)
     }
-    fetchConfig()
-  }, [siteConfig?.branding?.zona, siteConfig?.branding?.distrito, setValue])
+  }, [defaultZona, defaultDistrito, setValue])
 
   const rol = watch('rol')
   const sistemaSalud = watch('sistemaSalud')

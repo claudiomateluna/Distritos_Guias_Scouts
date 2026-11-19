@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase'
 import type { Perfil, Unidad } from '@/types'
 import { toast } from 'sonner'
 import { useSiteConfigSafe } from '@/contexts/site-config-context'
+import { useTenant } from '@/contexts/TenantContext'
 
 interface EditingActividad {
   id: string
@@ -26,7 +27,7 @@ interface DashModActividadCrearProps {
   editingActividad?: EditingActividad | null
 }
 
-import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, normalizarZonaAGSCh, COMUNAS_CHILE } from '@/lib/territorio-agsch'
+import { ZONAS_AGSCH, ZONAS_DISTRITOS_AGSCH, COMUNAS_CHILE, resolveGrupoTerritorio } from '@/lib/territorio-agsch'
 
 export default function DashModActividadCrear({
   isOpen,
@@ -39,10 +40,10 @@ export default function DashModActividadCrear({
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(false)
   const siteConfig = useSiteConfigSafe()
-  const rawZona = siteConfig?.branding?.zona || 'Santiago Sur'
-  const defaultZona = normalizarZonaAGSCh(rawZona) || 'Santiago Sur'
-  const defaultDistrito = siteConfig?.branding?.distrito || ZONAS_DISTRITOS_AGSCH[defaultZona]?.[0] || 'San Miguel'
-  const defaultComuna = siteConfig?.contact?.ciudad || 'San Miguel'
+  const tenant = useTenant()
+  const targetGrupo = tenant?.grupo || tenant?.grupos?.find(g => g.id === perfil?.grupo_id) || null
+  const { zona: defaultZona, distrito: defaultDistrito } = resolveGrupoTerritorio(targetGrupo, tenant?.distrito, siteConfig)
+  const defaultComuna = targetGrupo?.direccion_local || siteConfig?.contact?.ciudad || 'La Granja'
   const sigCanvas = useRef<SignatureCanvas>(null)
   const [firmaCapturada, setFirmaCapturada] = useState(false)
 
@@ -168,71 +169,10 @@ export default function DashModActividadCrear({
   useEffect(() => {
     if (!isOpen) return
 
-    // 1. Aplicar primero desde siteConfig si está disponible
-    if (siteConfig?.branding?.zona) {
-      const zNorm = normalizarZonaAGSCh(siteConfig.branding.zona)
-      setZona(zNorm)
-      const dists = ZONAS_DISTRITOS_AGSCH[zNorm] || []
-      if (siteConfig.branding.distrito && dists.includes(siteConfig.branding.distrito)) {
-        setDistrito(siteConfig.branding.distrito)
-      } else if (dists[0]) {
-        setDistrito(dists[0])
-      }
-    }
-    if (siteConfig?.contact?.ciudad) {
-      setComuna(siteConfig.contact.ciudad)
-    }
-
-    // 2. Consultar directamente a configuracion_sitio para garantizar los datos más frescos en tiempo real
-    const fetchLatestConfig = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('configuracion_sitio')
-          .select('categoria, clave, valor')
-          .in('categoria', ['branding', 'contact'])
-
-        if (!error && data && data.length > 0) {
-          let bZona = ''
-          let bDistrito = ''
-          let cCiudad = ''
-
-          for (const row of data) {
-            let val = row.valor
-            if (typeof val === 'string') {
-              try { val = JSON.parse(val) } catch { /* valor ya deserializado */ }
-            }
-            if (row.categoria === 'branding' && row.clave === 'zona' && typeof val === 'string') {
-              bZona = val
-            }
-            if (row.categoria === 'branding' && row.clave === 'distrito' && typeof val === 'string') {
-              bDistrito = val
-            }
-            if (row.categoria === 'contact' && row.clave === 'ciudad' && typeof val === 'string') {
-              cCiudad = val
-            }
-          }
-
-          if (bZona) {
-            const zNorm = normalizarZonaAGSCh(bZona)
-            setZona(zNorm)
-            const distritosDisponibles = ZONAS_DISTRITOS_AGSCH[zNorm] || []
-            if (bDistrito && distritosDisponibles.includes(bDistrito)) {
-              setDistrito(bDistrito)
-            } else if (distritosDisponibles.length > 0) {
-              setDistrito(distritosDisponibles[0])
-            }
-          }
-          if (cCiudad) {
-            setComuna(cCiudad)
-          }
-        }
-      } catch (err) {
-        console.error('Error al sincronizar configuración de marca para salidas:', err)
-      }
-    }
-
-    fetchLatestConfig()
-  }, [isOpen, siteConfig?.branding?.zona, siteConfig?.branding?.distrito, siteConfig?.contact?.ciudad])
+    if (defaultZona) setZona(defaultZona)
+    if (defaultDistrito) setDistrito(defaultDistrito)
+    if (defaultComuna) setComuna(defaultComuna)
+  }, [isOpen, defaultZona, defaultDistrito, defaultComuna])
 
   // Máscara de teléfono Chileno
   const aplicarMascaraFono = (val: string) => {

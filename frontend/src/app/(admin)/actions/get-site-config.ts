@@ -40,6 +40,8 @@ export async function getSiteConfig(grupoId?: string | null): Promise<SiteConfig
         nombre_corto: grpConfig.nombre_corto || grp.nombre || baseConfig.branding.nombre_corto,
         slogan: grpConfig.slogan || baseConfig.branding.slogan,
         mision: grp.historia_resumen || grpConfig.mision || baseConfig.branding.mision,
+        zona: grpConfig.branding?.zona || grpConfig.zona || baseConfig.branding.zona,
+        distrito: grpConfig.branding?.distrito || grpConfig.distrito || baseConfig.branding.distrito,
         ...(grpConfig.branding || {}),
       },
       contact: {

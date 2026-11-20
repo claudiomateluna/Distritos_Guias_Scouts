@@ -316,14 +316,12 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
     
     try {
       let currentActaId = editingActa?.id
-      const isActaDistrital = actaData.tipo.includes('Distrito')
       const payload = {
         tipo: actaData.tipo,
         fecha: actaData.fecha,
         resumen: actaData.resumen,
         confidencialidad: actaData.confidencialidad,
         unidad_id: actaData.tipo === 'Consejo de Unidad' ? perfil.unidad_id : null,
-        grupo_id: isActaDistrital ? null : perfil.grupo_id,
         proxima_reunion: actaData.proxima_reunion || null,
         observaciones_finales: actaData.observaciones_finales,
         estado: estadoActa
@@ -450,7 +448,15 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
       toast.success('¡Todo listo! El acta y sus componentes se guardaron correctamente.')
       onSuccess(); onClose();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err)
+      const msg = err instanceof Error 
+        ? err.message 
+        : (err && typeof err === 'object' && 'message' in err && typeof (err as { message: unknown }).message === 'string')
+          ? (err as { message: string }).message
+          : (err && typeof err === 'object' && 'error_description' in err && typeof (err as { error_description: unknown }).error_description === 'string')
+            ? (err as { error_description: string }).error_description
+            : (err && typeof err === 'object')
+              ? JSON.stringify(err)
+              : String(err)
       const isNetworkError = msg.includes('fetch') || msg.includes('Network') || (err as { status?: number }).status === 0;
       if (isNetworkError && !editingActa) {
         console.warn('Fallo el guardado online del acta por error de red. Encolando en outbox...', err)
@@ -517,7 +523,14 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
           onSuccess(); onClose();
           return
         } catch (e: unknown) {
-          toast.error('FALLO CRÍTICO: ' + (e instanceof Error ? e.message : String(e)))
+          const subMsg = e instanceof Error 
+            ? e.message 
+            : (e && typeof e === 'object' && 'message' in e && typeof (e as { message: unknown }).message === 'string')
+              ? (e as { message: string }).message
+              : (e && typeof e === 'object')
+                ? JSON.stringify(e)
+                : String(e)
+          toast.error('FALLO CRÍTICO: ' + subMsg)
         }
       } else {
         toast.error('FALLO CRÍTICO: ' + msg)

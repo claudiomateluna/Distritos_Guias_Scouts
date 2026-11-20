@@ -37,28 +37,43 @@ export default function ActasPage() {
     router.replace('/panel/actas')
   }, [router])
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { data } = await supabase
-          .from('actas')
-          .select('*, unidades(nombre), acta_temas(*), acta_firmas(*)')
-          .order('fecha', { ascending: false })
+  const fetchData = useCallback(async () => {
+    if (!perfil?.id) return
+    try {
+      const { data } = await supabase
+        .from('actas')
+        .select(`
+          *,
+          unidades(nombre),
+          acta_temas(*),
+          acta_firmas(*),
+          acta_acuerdos(*, responsable:perfiles!acta_acuerdos_responsable_id_fkey(id, nombres, apellidos)),
+          acta_participantes(*, perfiles(id, nombres, apellidos, rut, rol_id))
+        `)
+        .order('fecha', { ascending: false })
 
-        const mapped = (data || []).map((a: any) => ({
-          ...a,
-          mi_firma: a.acta_firmas?.find((f: any) => f.perfil_id === perfil?.id) || null
-        }))
-        setActas(mapped as Acta[])
-      } catch (err) {
-        console.error('Error fetching actas:', err)
-      } finally {
-        setLoading(false)
-      }
+      const mapped = (data || []).map((a: any) => ({
+        ...a,
+        temas: a.acta_temas || [],
+        acuerdos: (a.acta_acuerdos || []).map((ac: any) => ({
+          ...ac,
+          responsable: ac.responsable || null
+        })),
+        participantes: a.acta_participantes || [],
+        firmas: a.acta_firmas || [],
+        mi_firma: a.acta_firmas?.find((f: any) => f.perfil_id === perfil?.id) || null
+      }))
+      setActas(mapped as Acta[])
+    } catch (err) {
+      console.error('Error fetching actas:', err)
+    } finally {
+      setLoading(false)
     }
-
-    if (perfil?.id) fetchData()
   }, [perfil?.id])
+
+  useEffect(() => {
+    fetchData()
+  }, [fetchData])
 
   // Handle modal query params
   useEffect(() => {
@@ -105,7 +120,7 @@ export default function ActasPage() {
       />
 
       {/* Modales */}
-      <DashModActaCrear isOpen={isModCrearOpen} onClose={closeModal} perfil={perfil} miembrosUnidad={[]} onSuccess={() => { fetchProfile(); closeModal() }} editingActa={editingActa} />
+      <DashModActaCrear isOpen={isModCrearOpen} onClose={closeModal} perfil={perfil} miembrosUnidad={[]} onSuccess={() => { fetchData(); fetchProfile(); closeModal() }} editingActa={editingActa} />
       <DashModActaVer isOpen={isModVerOpen} onClose={closeModal} acta={viewingActa} />
     </div>
   )

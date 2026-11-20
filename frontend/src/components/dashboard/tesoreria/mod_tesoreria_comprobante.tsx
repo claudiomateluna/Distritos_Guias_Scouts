@@ -62,6 +62,7 @@ export default function DashModComprobante({ isOpen, onClose, onSuccess, perfil,
         forma_pago: form.forma_pago,
         numero_documento: form.numero_documento,
         unidad_id: form.unidad_id || null,
+        grupo_id: perfil.grupo_id || null,
         hecho_por: perfil.id,
         estado: 'Aprobado'
       }).select().single()
@@ -92,6 +93,7 @@ export default function DashModComprobante({ isOpen, onClose, onSuccess, perfil,
         monto_ingreso: tipo === 'Ingreso' ? total : 0,
         monto_egreso: tipo === 'Egreso' ? total : 0,
         unidad_id: form.unidad_id || null,
+        grupo_id: perfil.grupo_id || null,
         registrado_por: perfil.id
       })
 

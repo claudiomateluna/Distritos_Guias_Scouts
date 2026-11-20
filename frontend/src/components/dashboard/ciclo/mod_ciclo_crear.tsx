@@ -30,6 +30,7 @@ export default function DashModCicloCrear({ isOpen, onClose, perfil, unidadId, o
       const { error } = await supabase.from('ciclos_unidad').insert([{
         ...formData,
         unidad_id: unidadId ?? perfil.unidad_id,
+        grupo_id: perfil.grupo_id || null,
         creado_por: perfil.id,
         fase_actual: 1
       }])

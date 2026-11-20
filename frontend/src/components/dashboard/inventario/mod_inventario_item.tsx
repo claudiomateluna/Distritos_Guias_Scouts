@@ -12,7 +12,7 @@ interface DashModInventarioItemProps {
   onClose: () => void
   onSuccess: () => void
   editingItem: any
-  perfil: { id: string; unidad_id?: number | null }
+  perfil: { id: string; unidad_id?: number | null; grupo_id?: string | null }
   unidades: Unidad[]
 }
 
@@ -140,6 +140,7 @@ export default function DashModInventarioItem({ isOpen, onClose, onSuccess, edit
         fecha_garantia: formData.tiene_garantia ? (formData.fecha_garantia || null) : null,
         ubicacion: formData.ubicacion || null,
         unidad_id: formData.unidad_id === 'grupal' ? null : formData.unidad_id,
+        grupo_id: perfil.grupo_id || null,
         fecha_caducidad: formData.fecha_caducidad || null,
         imagen_url: formData.imagenes.length > 0 ? formData.imagenes[0] : null
       }

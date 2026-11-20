@@ -300,6 +300,7 @@ export default function DashModActividadCrear({
         fecha_inicio: fechaInicio,
         fecha_fin: fechaFin,
         unidad_id: targetUnidadId,
+        grupo_id: perfil.grupo_id || null,
         creado_por: perfil.id,
         estado: 'borrador',
       }

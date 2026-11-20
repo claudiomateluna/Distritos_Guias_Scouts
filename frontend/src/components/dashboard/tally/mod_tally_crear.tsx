@@ -110,6 +110,7 @@ export default function DashModBitacoraCrear({ isOpen, onClose, perfil, unidadId
         excluir_dirigentes: formData.excluir_dirigentes,
         imagenes: formData.imagenes,
         unidad_id: targetUnidadId,
+        grupo_id: perfil.grupo_id || null,
         autor_id: perfil.id
       }
 

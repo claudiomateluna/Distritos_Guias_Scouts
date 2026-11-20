@@ -123,6 +123,7 @@ export default function DashModMovimiento({ isOpen, onClose, onSuccess, editingM
         monto_ingreso: parseInt(formData.monto_ingreso) || 0,
         monto_egreso: parseInt(formData.monto_egreso) || 0,
         unidad_id: formData.unidad_id === 'grupal' ? null : (formData.unidad_id ? parseInt(formData.unidad_id) : null),
+        grupo_id: perfil.grupo_id || null,
         imagen_respaldo_url: formData.imagen_respaldo_url || null,
         registrado_por: perfil.id
       }

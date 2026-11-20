@@ -91,13 +91,24 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
   })
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen || !perfil) return
     const loadGlobal = async () => {
-      const { data } = await supabase.from('perfiles').select('id, nombres, apellidos').not('rol_id', 'in', `(${getRoleIds('nnj').join(',')})`).neq('estado', 'inactivo').order('nombres')
+      const isDistrital = actaData.tipo.includes('Distrito')
+      let query = supabase
+        .from('perfiles')
+        .select('id, nombres, apellidos, grupo_id, rol_id')
+        .not('rol_id', 'in', `(${getRoleIds('nnj').join(',')})`)
+        .neq('estado', 'inactivo')
+        .order('nombres')
+
+      if (!isDistrital && perfil.grupo_id) {
+        query = query.eq('grupo_id', perfil.grupo_id)
+      }
+      const { data } = await query
       setAllMiembros((data as unknown as Perfil[]) || [])
     }
     loadGlobal()
-  }, [isOpen])
+  }, [isOpen, actaData.tipo, perfil?.grupo_id])
 
   useEffect(() => {
     if (!isOpen || !perfil) return
@@ -173,51 +184,97 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
 
   const updateParticipantsByType = async (tipo: string) => {
     if (!perfil) return
-    const [adminsResult, typeResult] = await Promise.all([
-      tipo === 'Consejo de Unidad' && perfil.unidad_id
-        ? supabase.from('perfiles').select('*, roles(name)').eq('unidad_id', String(perfil.unidad_id)).neq('estado', 'inactivo')
-        : supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo'),
-      (async () => {
-        if (tipo === 'Consejo de Unidad') {
-          if (!perfil.unidad_id) return []
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').eq('unidad_id', String(perfil.unidad_id)).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Reunión de Sábado') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Comité de Padres') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivaPadres')).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Reunión de Apoderados') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', [...getRoleIds('directivaPadres'), Rol.Apoderado]).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Consejo de Grupo') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', [...getRoleIds('dirigentes'), ...getRoleIds('directivaPadres')]).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Consejo de Distrito') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').or('cargo_grupo.in.(responsable_grupo,asistente_grupo),es_equipo_distrital.eq.true').neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Asamblea de Distrito') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Consejo de Distrito') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').or('cargo_grupo.in.(responsable_grupo,asistente_grupo),es_equipo_distrital.eq.true').neq('estado', 'inactivo')
-          return data || []
-        } else if (tipo === 'Asamblea de Distrito') {
-          const { data } = await supabase.from('perfiles').select('*, roles(name)').in('rol_id', getRoleIds('directivos')).neq('estado', 'inactivo')
-          return data || []
+    const isActaDistrital = tipo.includes('Distrito')
+    const grupoId = perfil.grupo_id
+
+    let participantesCargados: Perfil[] = []
+
+    if (isActaDistrital) {
+      if (tipo === 'Consejo de Distrito') {
+        const { data } = await supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .or('cargo_grupo.in.(responsable_grupo,asistente_grupo),es_equipo_distrital.eq.true')
+          .neq('estado', 'inactivo')
+        participantesCargados = (data as unknown as Perfil[]) || []
+      } else if (tipo === 'Asamblea de Distrito') {
+        const { data } = await supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .in('rol_id', getRoleIds('directivos'))
+          .neq('estado', 'inactivo')
+        participantesCargados = (data as unknown as Perfil[]) || []
+      }
+    } else {
+      // Actas de Grupo: Aislamiento estricto por grupo_id
+      if (tipo === 'Consejo de Unidad') {
+        if (perfil.unidad_id) {
+          let query = supabase
+            .from('perfiles')
+            .select('*, roles(name)')
+            .eq('unidad_id', String(perfil.unidad_id))
+            .neq('estado', 'inactivo')
+          if (grupoId) {
+            query = query.eq('grupo_id', grupoId)
+          }
+          const { data } = await query
+          participantesCargados = (data as unknown as Perfil[]) || []
         }
-        return []
-      })()
-    ])
+      } else if (tipo === 'Reunión de Sábado') {
+        let query = supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .in('rol_id', getRoleIds('directivos'))
+          .neq('estado', 'inactivo')
+        if (grupoId) {
+          query = query.eq('grupo_id', grupoId)
+        }
+        const { data } = await query
+        participantesCargados = (data as unknown as Perfil[]) || []
+      } else if (tipo === 'Comité de Padres') {
+        let query = supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .in('rol_id', getRoleIds('directivaPadres'))
+          .neq('estado', 'inactivo')
+        if (grupoId) {
+          query = query.eq('grupo_id', grupoId)
+        }
+        const { data } = await query
+        participantesCargados = (data as unknown as Perfil[]) || []
+      } else if (tipo === 'Reunión de Apoderados') {
+        let query = supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .in('rol_id', [...getRoleIds('directivaPadres'), Rol.Apoderado])
+          .neq('estado', 'inactivo')
+        if (grupoId) {
+          query = query.eq('grupo_id', grupoId)
+        }
+        const { data } = await query
+        participantesCargados = (data as unknown as Perfil[]) || []
+      } else if (tipo === 'Consejo de Grupo') {
+        let query = supabase
+          .from('perfiles')
+          .select('*, roles(name)')
+          .in('rol_id', [...getRoleIds('dirigentes'), ...getRoleIds('directivaPadres')])
+          .neq('estado', 'inactivo')
+        if (grupoId) {
+          query = query.eq('grupo_id', grupoId)
+        }
+        const { data } = await query
+        participantesCargados = (data as unknown as Perfil[]) || []
+      }
+    }
 
-    const listAdmins = adminsResult.data || []
-    const p = typeResult || []
-
-    const up = Array.from(new Map([...p, ...listAdmins].map(m => [m.id, m])).values())
+    const up = Array.from(new Map(participantesCargados.map(m => [m.id, m])).values())
     setParticipantes(up)
-    const asis: Record<string, string> = {}; const rolesP: Record<string, string> = {};
-    up.forEach(m => { asis[m.id] = 'Ausente'; rolesP[m.id] = 'Asistente'; })
+    const asis: Record<string, string> = {}
+    const rolesP: Record<string, string> = {}
+    up.forEach(m => {
+      asis[m.id] = 'Ausente'
+      rolesP[m.id] = 'Asistente'
+    })
     setActaData((prev: ActaData) => ({ ...prev, asistencia: asis, roles_participantes: rolesP }))
   }
 

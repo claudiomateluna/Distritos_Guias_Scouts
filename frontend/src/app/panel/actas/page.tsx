@@ -40,8 +40,16 @@ export default function ActasPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const { data } = await supabase.from('actas').select('*, unidades(nombre), acta_temas(*), mi_firma:acta_firmas!acta_firmas_acta_id_fkey(*)').eq('acta_firmas.perfil_id', perfil?.id).order('fecha', { ascending: false })
-        setActas((data || []) as Acta[])
+        const { data } = await supabase
+          .from('actas')
+          .select('*, unidades(nombre), acta_temas(*), acta_firmas(*)')
+          .order('fecha', { ascending: false })
+
+        const mapped = (data || []).map((a: any) => ({
+          ...a,
+          mi_firma: a.acta_firmas?.find((f: any) => f.perfil_id === perfil?.id) || null
+        }))
+        setActas(mapped as Acta[])
       } catch (err) {
         console.error('Error fetching actas:', err)
       } finally {

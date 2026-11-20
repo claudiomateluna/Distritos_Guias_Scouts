@@ -243,12 +243,14 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
         return
       }
 
+      const isActaDistrital = actaData.tipo.includes('Distrito')
       const actaPayload = {
         tipo: actaData.tipo,
         fecha: actaData.fecha,
         resumen: actaData.resumen,
         confidencialidad: actaData.confidencialidad,
         unidad_id: actaData.tipo === 'Consejo de Unidad' ? perfil.unidad_id : null,
+        grupo_id: isActaDistrital ? null : perfil.grupo_id,
         proxima_reunion: actaData.proxima_reunion || null,
         observaciones_finales: actaData.observaciones_finales,
         estado: estadoActa,
@@ -316,12 +318,14 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
     
     try {
       let currentActaId = editingActa?.id
+      const isActaDistrital = actaData.tipo.includes('Distrito')
       const payload = {
         tipo: actaData.tipo,
         fecha: actaData.fecha,
         resumen: actaData.resumen,
         confidencialidad: actaData.confidencialidad,
         unidad_id: actaData.tipo === 'Consejo de Unidad' ? perfil.unidad_id : null,
+        grupo_id: isActaDistrital ? null : perfil.grupo_id,
         proxima_reunion: actaData.proxima_reunion || null,
         observaciones_finales: actaData.observaciones_finales,
         estado: estadoActa
@@ -461,12 +465,14 @@ export default function DashModActaCrear({ isOpen, onClose, perfil, miembrosUnid
       if (isNetworkError && !editingActa) {
         console.warn('Fallo el guardado online del acta por error de red. Encolando en outbox...', err)
         try {
+          const isActaDistrital = actaData.tipo.includes('Distrito')
           const actaPayload = {
             tipo: actaData.tipo,
             fecha: actaData.fecha,
             resumen: actaData.resumen,
             confidencialidad: actaData.confidencialidad,
             unidad_id: actaData.tipo === 'Consejo de Unidad' ? perfil.unidad_id : null,
+            grupo_id: isActaDistrital ? null : perfil.grupo_id,
             proxima_reunion: actaData.proxima_reunion || null,
             observaciones_finales: actaData.observaciones_finales,
             estado: estadoActa,

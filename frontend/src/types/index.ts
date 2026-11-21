@@ -90,6 +90,34 @@ export interface Unidad {
   activa?: boolean
 }
 
+export interface Distrito {
+  id: string
+  nombre: string
+  slug: string
+  region?: string | null
+  logo_url?: string | null
+  lema?: string | null
+  configuracion?: Record<string, any> | null
+  created_at?: string | null
+}
+
+export interface Grupo {
+  id: string
+  distrito_id: string
+  nombre: string
+  slug: string
+  subdominio: string
+  codigo_activacion?: string | null
+  activo?: boolean
+  activado_en?: string | null
+  direccion_local?: string | null
+  horarios_funcionamiento?: string | null
+  historia_resumen?: string | null
+  dominio_personalizado?: string | null
+  configuracion?: Record<string, any> | null
+  created_at?: string | null
+}
+
 // -- Perfil (con joins de Supabase) -----------------------------------------
 
 export interface Perfil {
@@ -106,6 +134,7 @@ export interface Perfil {
   pertenece_grupo_nua_mana?: boolean | null
   apoderado_id?: string | null
   grupo_id?: string | null
+  cargo_distrital?: string | null
 
   // Datos personales
   fecha_nacimiento?: string | null
@@ -574,6 +603,10 @@ export interface DashModalProps {
   isOpen: boolean
   onClose: () => void
 }
+
+// -- Re-exports de tipos para servicios y pruebas ----------------------------
+export type { AuthData, PerfilData, FichaMedicaData, EspecialidadData } from '@/lib/pdf-service'
+
 
 /** Callback genérico para acciones de éxito que recargan datos. */
 export type onSuccessCallback = () => void | Promise<void>

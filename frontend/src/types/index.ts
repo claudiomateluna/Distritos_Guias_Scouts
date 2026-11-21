@@ -10,34 +10,6 @@
 
 // -- Entidades base ---------------------------------------------------------
 
-export interface Distrito {
-  id: string
-  nombre: string
-  slug: string
-  region?: string | null
-  logo_url?: string | null
-  lema?: string | null
-  configuracion?: Record<string, any>
-  created_at?: string
-}
-
-export interface Grupo {
-  id: string
-  distrito_id: string
-  nombre: string
-  slug: string
-  subdominio: string
-  codigo_activacion?: string | null
-  activo: boolean
-  activado_en?: string | null
-  direccion_local?: string | null
-  horarios_funcionamiento?: string | null
-  historia_resumen?: string | null
-  dominio_personalizado?: string | null
-  configuracion?: Record<string, any>
-  created_at?: string
-}
-
 export interface Rol {
   id: number
   name: string
@@ -100,7 +72,6 @@ export interface UnidadSimbolosData {
 
 export interface Unidad {
   id: number
-  grupo_id?: string | null
   nombre: string
   rama?: string | null
   slug?: string | null
@@ -131,13 +102,10 @@ export interface Perfil {
   estado?: string | null
   rol_id: number | null
   unidad_id?: number | null
-  grupo_id?: string | null
-  cargo_distrital?: string | null
-  es_equipo_distrital?: boolean | null
-  cargo_grupo?: string | null
   created_at?: string | null
   pertenece_grupo_nua_mana?: boolean | null
   apoderado_id?: string | null
+  grupo_id?: string | null
 
   // Datos personales
   fecha_nacimiento?: string | null
@@ -241,8 +209,6 @@ export interface ActaParticipante {
 
 export interface Acta {
   id: string
-  distrito_id?: string | null
-  grupo_id?: string | null
   titulo?: string | null
   fecha: string
   unidad_id?: number | null
@@ -270,7 +236,6 @@ export interface Acta {
 
 export interface Articulo {
   id: string
-  grupo_id?: string | null
   slug: string
   titulo: string
   extracto?: string | null
@@ -402,15 +367,22 @@ export interface TesoreriaItem {
 
 export interface TesoreriaMovimiento {
   id: string
-  tipo: 'ingreso' | 'egreso'
-  monto: number
+  tipo?: 'ingreso' | 'egreso'
+  tipo_documento?: string | null
+  comprobante_numero?: string | null
+  monto?: number
+  monto_ingreso?: number | null
+  monto_egreso?: number | null
   descripcion?: string | null
+  fecha_completa?: string | null
   mes?: number | null
   anio?: number | null
   dia?: number | null
   unidad_id?: number | null
-  item_id?: string | null
-  registrado_por?: string | null
+  grupo_id?: string | null
+  item_id?: string | number | null
+  registrado_por?: any
+  imagen_respaldo_url?: string | null
   created_at?: string | null
   // Joins
   tesoreria_items?: TesoreriaItem | null
@@ -605,6 +577,4 @@ export interface DashModalProps {
 
 /** Callback genérico para acciones de éxito que recargan datos. */
 export type onSuccessCallback = () => void | Promise<void>
-
-export type { AuthData, PerfilData, FichaMedicaData, EspecialidadData } from '@/lib/pdf-service'
 

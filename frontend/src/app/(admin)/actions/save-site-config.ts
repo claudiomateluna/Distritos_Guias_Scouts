@@ -135,6 +135,14 @@ export async function saveSiteConfig(
         updatedConfig.distrito = validatedData.distrito.trim();
         updatedCategoryConfig.distrito = validatedData.distrito.trim();
       }
+      if (typeof validatedData.nombre_pj === 'string') {
+        updatedConfig.nombre_pj = validatedData.nombre_pj.trim();
+        updatedCategoryConfig.nombre_pj = validatedData.nombre_pj.trim();
+      }
+      if (typeof validatedData.rut_pj === 'string') {
+        updatedConfig.rut_pj = validatedData.rut_pj.trim();
+        updatedCategoryConfig.rut_pj = validatedData.rut_pj.trim();
+      }
     }
     if (category === 'contact') {
       if (typeof validatedData.direccion === 'string') {

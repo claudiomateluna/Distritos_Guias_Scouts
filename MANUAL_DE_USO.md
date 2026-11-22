@@ -1177,9 +1177,35 @@ De esta forma, ingresando la información tendremos un libro de control financie
 
 ---
 
-### 6.2. Rendiciones de Gastos, Captura de Boletas y "Vales Por"
+### 6.2. Rendiciones de Gastos
 
-- **Estructura Oficial AGSCh**: Las rendiciones consolidan el total gastado contra los fondos entregados, calculando automáticamente el saldo a reintegrar o reembolsar.
+Las rendiciones consolidan el total gastado contra los fondos entregados, calculando automáticamente el saldo a reintegrar o reembolsar. Pero además sirven para poder entregar la información del estado de cuentas totales para las y los apoderados, y al distrito cuando es solicitado.
+
+Para las rendiciones es necesario comprender la separación de unidades, si una unidad tiene gastos e ingresos esos datos no van a ser incluidos en el **calculo del balance anual** ya que ese botón es para los gastos de grupo, por lo que no se pueden incluir los gastos e ingresos de unidad. Para rendir cuentas anuales al Distrito o a los y las apoderadas el grupo debe consolidar todo (los movimientos generales del grupo más los de todas sus unidades). Esto es intencional para mantener las cuentas de las unidades separadas de las del grupo, por lo que debes considerar que los ingresos y egresos de unidad son eso de las unidades y si la unidad quiere entregar fondos al grupo debes generar ese movimiento dentro de la aplicación, es decir, un movimiento de egreso desde la unidad indicando que se traspasa de la unidad al grupo y otro movimiento de ingreso para ingresarlas al grupo.
+
+Para generar una rendición vamos a hacer clic en el botón **➕ Nueva Rendición** y completaremos los datos en el formulario: 
+
+- primero el nombre de quien rinde el **Responsable**, la aplicación normalmente pondra ahí el nombre del usuario que presiono el botón pero se puede editar;
+- el **Cargo** donde la aplicación pondra el rol (guiadora, dirigente, apoderado, presidente, secretaria, etc);
+- la **Fecha Reporte**;
+- el **Motivo / Actividad** de la rención, es decir, una explicación de por qué se esta generando esta rendición, por ejemplo, visita de evaluación de lugar de campamento.
+- la **Unidad** que esta generando esta rendición, este campo es clave para hacer el balance anual, si seleccionamos una unidad se basara en los datos ingresados para esa unidad, si seleccionamos grupo utilizara los datos ingresados al grupo.
+- los **Movimientos a Rendir** es el espacio donde seleccionamos los gastos e ingresos que aparecen en el **[Libro de Control Financiero](#612-registrar-movimiento)** y que serán los gastos e ingresos que se rendiran, entregandonos si hay un saldo a devolver o un saldo a reembolsar al que esta rindiendo.
+- más abajo tenemos los **montos totales** que se explican en si mismos, sólo aclarar que el primer cuadro **MONTO A RENDIR $** esta destinado al balance del año para mostrar a apoderadas, apoderados o al distrito.
+- y al final del formulario los **Datos para Reembolso (Si aplica)** en caso que sea necesario reembolsar a la persona que esta haciendo la rendición. 
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+![Nueva Rendición](./docs/manual/screenshots/062_rendiciones_nueva.png)
+![Formulario de rendición](./docs/manual/screenshots/062_rendiciones_formulario.png)
+![Vista de Rendiciones](./docs/manual/screenshots/062_rendiciones_cuentas.png)
+![Comprobante de Rendición](./docs/manual/screenshots/062_rendiciones_comprobante.png)
+
+</details>
+
+---
+
 - **Fotografía de Boletas**: Desde la Aplicación, los dirigentes pueden usar la cámara de su celular para capturar el comprobante al momento de la compra en el supermercado o ferretería.
 - **Figura "Vale Por"**: Para gastos de movilización local en transporte público o compras en ferias donde no se emite boleta formal, se utiliza la opción de *Vale Por*, especificando el concepto, monto y responsable que rinde.
 - **Impresión de Planilla de Rendición**: Genera un documento con la misma disposición exigida por los auditores de distrito y la oficina nacional.

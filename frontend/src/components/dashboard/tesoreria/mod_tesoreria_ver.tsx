@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { TesoreriaMovimiento } from '@/types'
+import { useTenant } from '@/contexts/TenantContext'
 
 interface ComprobanteData {
   id: string
@@ -28,7 +29,8 @@ interface DashModTesoreriaVerProps {
   data: any
 }
 
-export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTesoreriaVerProps) {        
+export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTesoreriaVerProps) {
+  const { isDistrito, grupo: tenantGrupo, distrito: tenantDistrito, subdomain } = useTenant()
   const [comprobante, setComprobante] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const [entidadInfo, setEntidadInfo] = useState({
@@ -38,7 +40,8 @@ export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTe
     direccion: 'República 97, Santiago',
     telefono: '+56 2 2630 7452',
     nombre_estructura: 'NUA MANA',
-    logo_url: '/images/logos/LogoColor.svg'
+    logo_url: '/agsch.svg',
+    es_distrito: false
   })
 
   useEffect(() => {
@@ -46,63 +49,98 @@ export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTe
       if (!data) return
       setLoading(true)
 
-      // Cargar configuración de la entidad (grupo o distrito)
+      // Cargar configuración de la entidad (grupo en subdominios / distrito en dominio principal)
       try {
-        let brandingData: any = {}
-        let contactData: any = {}
-        let estructuraNombre = ''
+        const isSubdominioGrupo = !isDistrito || !!subdomain
 
-        if (data.grupo_id) {
-          const { data: grp } = await supabase
-            .from('grupos')
-            .select('nombre, direccion_local, configuracion')
-            .eq('id', data.grupo_id)
-            .maybeSingle()
-          
-          if (grp) {
-            estructuraNombre = grp.nombre || ''
-            const cfg = (grp.configuracion || {}) as any
-            brandingData = cfg.branding || {}
-            contactData = cfg.contact || {}
-            if (grp.direccion_local && !contactData.direccion) {
-              contactData.direccion = grp.direccion_local
+        if (isSubdominioGrupo) {
+          // --- CONTEXTO SUBDOMINIO DE GRUPO ---
+          let targetGroup = tenantGrupo
+
+          if (!targetGroup) {
+            if (subdomain) {
+              const { data: g } = await supabase.from('grupos').select('*').ilike('subdominio', subdomain).maybeSingle()
+              targetGroup = g
+            }
+            if (!targetGroup && data.grupo_id) {
+              const { data: g } = await supabase.from('grupos').select('*').eq('id', data.grupo_id).maybeSingle()
+              targetGroup = g
             }
           }
+
+          const cfg = (targetGroup?.configuracion || {}) as any
+          const brandingData = cfg.branding || {}
+          const contactData = cfg.contact || {}
+
+          const resolvedNombreGrupo = targetGroup?.nombre || brandingData.nombre_grupo || brandingData.nombre_corto || 'Grupo Guías y Scouts'
+          const resolvedNombrePj = brandingData.nombre_pj || 'Asociación de Guías y Scouts de Chile'
+          const resolvedRutPj = brandingData.rut_pj || contactData.rut || '70.022.230-6'
+          const rawDireccion = targetGroup?.direccion_local || contactData.direccion || 'Dirección de Grupo'
+          const cleanDireccion = String(rawDireccion).replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '').trim()
+          const resolvedTelefono = contactData.telefono || brandingData.telefono || '+56 2 2630 7452'
+          const resolvedEstructura = targetGroup?.nombre || resolvedNombreGrupo
+          let resolvedLogo = brandingData.logo_header || brandingData.logo_sidebar || (targetGroup as any)?.insignia_url || '/agsch.svg'
+          if (resolvedLogo && !resolvedLogo.startsWith('/') && !resolvedLogo.startsWith('http')) {
+            resolvedLogo = '/' + resolvedLogo
+          }
+
+          setEntidadInfo({
+            nombre_pj: resolvedNombrePj,
+            nombre_grupo: resolvedNombreGrupo,
+            rut_pj: resolvedRutPj,
+            direccion: cleanDireccion,
+            telefono: resolvedTelefono,
+            nombre_estructura: resolvedEstructura,
+            logo_url: resolvedLogo,
+            es_distrito: false
+          })
+        } else {
+          // --- CONTEXTO DOMINIO PRINCIPAL (DISTRITO) ---
+          let targetDist = tenantDistrito
+          if (!targetDist) {
+            const { data: d } = await supabase.from('distritos').select('*').limit(1).maybeSingle()
+            targetDist = d
+          }
+
+          const { data: siteConfigs } = await supabase
+            .from('configuracion_sitio')
+            .select('categoria, clave, valor')
+            .in('categoria', ['branding', 'contact'])
+
+          const bMap: Record<string, any> = {}
+          const cMap: Record<string, any> = {}
+          siteConfigs?.forEach((row: any) => {
+            if (row.categoria === 'branding') bMap[row.clave] = typeof row.valor === 'string' ? row.valor : JSON.stringify(row.valor).replace(/^"|"$/g, '')
+            if (row.categoria === 'contact') cMap[row.clave] = typeof row.valor === 'string' ? row.valor : JSON.stringify(row.valor).replace(/^"|"$/g, '')
+          })
+
+          const distCfg = (targetDist?.configuracion || {}) as any
+          const distBranding = distCfg.branding || {}
+          const distContact = distCfg.contact || {}
+
+          const resolvedNombreDistrito = targetDist?.nombre || bMap.nombre_distrito || bMap.nombre_grupo || 'Distrito Guías y Scouts'
+          const resolvedNombrePj = distBranding.nombre_pj || bMap.nombre_pj || 'Asociación de Guías y Scouts de Chile'
+          const resolvedRutPj = distBranding.rut_pj || bMap.rut_pj || '70.022.230-6'
+          const rawDireccion = distContact.direccion || cMap.direccion || 'República 97, Santiago'
+          const cleanDireccion = String(rawDireccion).replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '').trim()
+          const resolvedTelefono = distContact.telefono || distCfg.telefono || bMap.telefono || '+56 2 2630 7452'
+          const resolvedEstructura = targetDist?.nombre || resolvedNombreDistrito
+          let resolvedLogo = targetDist?.logo_url || distBranding.logo_header || bMap.logo_header || '/agsch.svg'
+          if (resolvedLogo && !resolvedLogo.startsWith('/') && !resolvedLogo.startsWith('http')) {
+            resolvedLogo = '/' + resolvedLogo
+          }
+
+          setEntidadInfo({
+            nombre_pj: resolvedNombrePj,
+            nombre_grupo: resolvedNombreDistrito,
+            rut_pj: resolvedRutPj,
+            direccion: cleanDireccion,
+            telefono: resolvedTelefono,
+            nombre_estructura: resolvedEstructura,
+            logo_url: resolvedLogo,
+            es_distrito: true
+          })
         }
-
-        const { data: siteConfigs } = await supabase
-          .from('configuracion_sitio')
-          .select('categoria, clave, valor')
-          .in('categoria', ['branding', 'contact'])
-
-        const bMap: Record<string, any> = {}
-        const cMap: Record<string, any> = {}
-        siteConfigs?.forEach((row: any) => {
-          if (row.categoria === 'branding') bMap[row.clave] = typeof row.valor === 'string' ? row.valor : JSON.stringify(row.valor).replace(/^"|"$/g, '')
-          if (row.categoria === 'contact') cMap[row.clave] = typeof row.valor === 'string' ? row.valor : JSON.stringify(row.valor).replace(/^"|"$/g, '')
-        })
-
-        const resolvedNombrePj = brandingData.nombre_pj || bMap.nombre_pj || 'Asociación de Guías y Scouts de Chile'
-        const resolvedRutPj = brandingData.rut_pj || bMap.rut_pj || '70.022.230-6'
-        const rawDireccion = contactData.direccion || cMap.direccion || 'República 97, Santiago'
-        const cleanDireccion = String(rawDireccion).replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '').trim()
-        const resolvedTelefono = brandingData.telefono || bMap.telefono || '+56 2 2630 7452'
-        const resolvedEstructura = estructuraNombre || brandingData.nombre_corto || brandingData.nombre_grupo || bMap.nombre_corto || bMap.nombre_grupo || 'NUA MANA'
-        const resolvedNombreGrupo = estructuraNombre || brandingData.nombre_grupo || bMap.nombre_grupo || brandingData.nombre_corto || bMap.nombre_corto || 'NUA MANA'
-        let resolvedLogo = brandingData.logo_header || brandingData.logo_sidebar || bMap.logo_header || bMap.logo_sidebar || '/images/logos/LogoColor.svg'
-        if (resolvedLogo && !resolvedLogo.startsWith('/') && !resolvedLogo.startsWith('http')) {
-          resolvedLogo = '/' + resolvedLogo
-        }
-
-        setEntidadInfo({
-          nombre_pj: resolvedNombrePj,
-          nombre_grupo: resolvedNombreGrupo,
-          rut_pj: resolvedRutPj,
-          direccion: cleanDireccion,
-          telefono: resolvedTelefono,
-          nombre_estructura: resolvedEstructura,
-          logo_url: resolvedLogo
-        })
       } catch (err) {
         console.error('Error cargando datos de entidad para el vale:', err)
       }
@@ -121,7 +159,7 @@ export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTe
       setLoading(false)
     }
     if (isOpen) fetchFullData()
-  }, [data, isOpen])
+  }, [data, isOpen, isDistrito, tenantGrupo, tenantDistrito, subdomain])
 
   if (!isOpen || !data) return null
 
@@ -139,7 +177,10 @@ export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTe
               <div className="flex items-center gap-4">
                 <img src={entidadInfo.logo_url} alt="Logo" className="w-16 h-16 object-contain" /> 
                 <div className="text-[0.8em] leading-tight font-bold uppercase dark:text-pdclr4 print:text-pclr4 dark:text-pdclr4">
-                  <p>{entidadInfo.nombre_pj}</p>
+                  <p className="text-[1.15em] font-black tracking-tight">{entidadInfo.nombre_grupo}</p>
+                  {entidadInfo.nombre_pj && entidadInfo.nombre_pj !== entidadInfo.nombre_grupo && (
+                    <p className="text-[0.85em] text-pclr7 dark:text-pdclr7">{entidadInfo.nombre_pj}</p>
+                  )}
                   <p>R.U.T.: {entidadInfo.rut_pj}</p>
                   <p>Dirección: {entidadInfo.direccion}</p>
                   <p>Teléfono: {entidadInfo.telefono}</p>
@@ -255,7 +296,7 @@ export default function DashModTesoreriaVer({ isOpen, onClose, data }: DashModTe
               <div className="col-span-4 p-2 border-b-[1.5px] border-pclr2 dark:border-pdclr2 text-center relative overflow-hidden print:border-pclr2">
                 <div className="absolute inset-0 flex items-center justify-center opacity-10 dark:opacity-20 rotate-12 text-pclr6 font-bold text-2xl pointer-events-none">APROBADO</div>
                 <p className="text-[0.9em] font-bold uppercase mb-8">VISTO BUENO</p>
-                <p className="text-[0.8em] font-bold uppercase border-t border-pclr2 dark:border-pdclr2 pt-1 print:border-pclr2">CONSEJO DE GRUPO</p>
+                <p className="text-[0.8em] font-bold uppercase border-t border-pclr2 dark:border-pdclr2 pt-1 print:border-pclr2">{entidadInfo.es_distrito ? 'CONSEJO DE DISTRITO' : 'CONSEJO DE GRUPO'}</p>
               </div>
 
               <div className="col-span-12 p-2 text-center h-20 flex flex-col justify-end">

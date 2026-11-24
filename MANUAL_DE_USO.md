@@ -1224,6 +1224,36 @@ Para generar una rendición vamos a hacer clic en el botón **➕ Nueva Rendici�
      - Si hay inconsistencias, presiona **"Rechazar"** y **escribe obligatoriamente el motivo** (ej: *"El monto transferido ($15.000) no coincide con la cuota fijada ($20.000)"*).
   4. El apoderado recibe una notificación inmediata para corregir y reenviar su comprobante.
 
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+Primero debemos crear la recaudación.
+
+![Nueva Recaudación](./docs/manual/screenshots/063_recaudacion_nueva.png)
+
+Ingresamos los datos solicitados para crear la recaudación
+
+![Crear Recaudación](./docs/manual/screenshots/063_recaudacion_crear.png)
+
+Así se vera una recaudación activa, toda apoderada y apoderado podrá enviar un comprobante, presionando el botón **✉️ Enviar comprobante**
+
+![Gestionar Recaudaciones](./docs/manual/screenshots/063_recaudacion_gestion.png)
+
+Para enviar el comprobante el o la apoderada debe buscar y seleccionar a la persona que esta pagando la recaudación, luego indicar el monto y la fecha **DEL COMPROBANTE**, adjuntar el comprobante y presionar el botón **ENVIAR COMPROBANTE**
+
+![Enviar comprobantes](./docs/manual/screenshots/063_recaudacion_enviar_comprobante.png)
+
+Cada comprobante debe ser validado por el o la tesorera, veremos la notificación **⚠️ XX comprobante por validar** para validar, hacemos clic en el botón **🔎 Ver Detalle**
+
+![Gestionar Recaudaciones](./docs/manual/screenshots/063_recaudacion_validar.png)
+
+
+
+
+
+</details>
+
+---
 
 ### 6.4. Fondos Específicos de Unidad y Coherencia Grupal
 - Aunque las unidades recauden fondos propios para sus proyectos (ej. venta de completos de la Tropa para su campamento de verano), **todos los dineros se registran contablemente en el libro general del grupo**.

@@ -1245,11 +1245,19 @@ Para enviar el comprobante el o la apoderada debe buscar y seleccionar a la pers
 
 Cada comprobante debe ser validado por el o la tesorera, veremos la notificación **⚠️ XX comprobante por validar** para validar, hacemos clic en el botón **🔎 Ver Detalle**
 
-![Gestionar Recaudaciones](./docs/manual/screenshots/063_recaudacion_validar.png)
+![Validar comprobantes](./docs/manual/screenshots/063_recaudacion_validar.png)
 
+Luego la o el tesorero pueden aprobar o rechazar la evidencia de transferencia o pago, una notificación comunicará al usuario el estado de su comprobante.
 
+![Aprobar o rechazar comprobates](./docs/manual/screenshots/063_recaudacion_aprobar_rechazar.png)
 
+Si decidimos rechazar debemos dejar indicado un motivo, por ejemplo, comprobante adjunto no corresponde, o monto en comprobante incompleto, etc. para ello al presionar rechazar se abrira una ventana que le preguntará el motivo.
 
+![Indicar el motivo del rechazo](./docs/manual/screenshots/063_recaudacion_motivo_rechazo.png)
+
+Ahora si el usuario tiene algún descuento, por ejemplo, por haber participado en alguna actividad economica y la repartición le entrego un monto, o por tener alguna beca o premio, etc podemos colocar el monto del descuento en la recaudación.
+
+![Aplicar descuentos](./docs/manual/screenshots/063_recaudacion_dcto.png)
 
 </details>
 
@@ -1261,34 +1269,60 @@ Cada comprobante debe ser validado por el o la tesorera, veremos la notificació
 
 ---
 
-## 7. Inventario y Custodia de Materiales
+## 7. Ciclo de Programa de Unidad (El Núcleo Pedagógico)
 
-![Gestión de Inventario](./docs/manual/screenshots/06_inventario_materiales.png)
-*Figura 6.1: Inventario institucional, estado de conservación y custodia por unidad.*
+El ciclo de programa es la herramienta que materializa el Método Scout en las unidades, estructurando períodos de 3 a 6 meses a través de 5 fases progresivas.
 
-Permite llevar el inventario físico del grupo sin perder rastro de los equipos de campamento:
-- **Ficha de Artículo**: Nombre, categoría (Cocina, Campamento, Herramientas, Transmisiones, Sanidad), cantidad total, modelo y número de serie.
-- **Estado de Conservación**: Clasificado en *Excelente*, *Bueno*, *En Reparación* o *Dado de Baja*.
-- **Garantías y Procedencia**: Registro de factura de compra, fecha de vencimiento de garantía o nombre del donante.
-- **Responsable de Custodia**: Dirigente o miembro del equipo asignado como guardalmacén del ítem.
+```mermaid
+flowchart LR
+    F1["1. Diagnóstico y Énfasis"] --> F2["2. Propuestas y Lluvia de Ideas"]
+    F2 --> F3["3. Juego Democrático (Votación)"]
+    F3 --> F4["4. Calendarización y Vinculación"]
+    F4 --> F5["5. Evaluación y Radar de Progresión"]
+    F5 -.->|Nuevo Ciclo| F1
+```
+
+Dentro del ciclo, hay 3 pestañas que se explican práctimente por si solas, la primera es el ciclo de la unidad del dirigente o guiadora, el momento y la fase en la que se encuentran del **CICLO ACTIVO**, la segunda pestaña es el **HISTORIAL** de ciclos, donde podemos revisar los ciclos anteriores de la unidad para ver en que estaba la unidad antes de este momento, y la última pestaña es donde podemos ver en que se encuentra el ciclo de las **OTRAS UNIDADES** de nuestro grupo.
+
+la segunda y tercera pestaña sólo nos permiten visualizar y no interactuar con esos ciclos, por supuesto que podemos hacer acciones como copiar y pegar o ver detalles de actividades, pero nada profundo porque no podemos intervenir en ciclos completados o de otras unidades.
+
+**¡¡IMPORTANTE!!** no se puede volver atras en una fase del ciclo, si nos falto incorporar algo debemos eliminar el ciclo y volverlo a crear, esto porque no queremos que lo que este consolidado sea alterado posteriormente.
+
+### 7.1. Fase 1: Diagnóstico y Énfasis
+
+![Gestor del Ciclo de Programa](./docs/manual/screenshots/07_ciclo_nuevo.png)
+
+*Figura 7.1: Vista del ciclo de programa de unidad y navegación entre sus fases pedagógicas.*
+
+- La jefatura de unidad y los jóvenes analizan la realidad de la rama.
+- Se define un **Lema o Énfasis del Ciclo** (ej: *"Guardianes de la Naturaleza"* o *"Forjando la Autonomía"*), una fecha de inicio y una fecha de término.
+- Se cargan los objetivos de desarrollo que se priorizarán durante el período.
+
+### 7.2. Fase 2: Lluvia de Ideas y Propuestas Juveniles
+- Los jóvenes proponen actividades, juegos, proyectos y excursiones que sueñan realizar.
+- Cada propuesta puede redactarse libremente o seleccionarse desde el banco de actividades de la plataforma.
+
+### 7.3. Fase 3: Juego Democrático y Votación
+- El dirigente configura las reglas de votación según la rama (por ejemplo, cada patrulla tiene 5 votos ponderados, o votación individual en Manada).
+- Los beneficiarios votan democráticamente sus actividades favoritas directamente en la aplicación.
+- Las actividades más votadas pasan automáticamente a la nómina de preselección.
+
+### 7.4. Fase 4: Calendarización, Vinculación y Flexibilidad
+- **El Calendario Visual**: Las actividades seleccionadas se distribuyen en los sábados del ciclo, asignando horarios y responsables.
+- **Códigos de Color**: El calendario distingue con claridad actividades propias de unidad y **actividades grupales o distritales** programadas mediante actas (ej: Aniversario del Grupo o San Jorge).
+- **Regla de Avance Sin Retorno**:
+  > [!CAUTION]
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
+- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
 
 ---
 
-## 8. Libro de Mowha / Tally y Bitácoras Juveniles
 
-![Libro de Mowha / Tally](./docs/manual/screenshots/07_libro_mowha_tally.png)
-*Figura 7.1: Bitácora de tradiciones y registros de patrulla con privacidad de rama.*
 
-El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones.
 
-- **Creación por Beneficiarios**: Los jóvenes pueden redactar crónicas desde sus dispositivos, agregando imágenes tomadas durante las actividades.
-- **Privacidad y Mística Juvenil**:
-  - Una entrada puede marcarse como **Privada de Unidad**: en este caso, queda visible solo para los integrantes de la rama y oculta para los dirigentes regulares, fomentando la intimidad de patrulla.
-  - **Supervisión de Protección**: Para salvaguardar la seguridad de los menores, los administradores maestros siempre tienen capacidad de auditoría sobre el contenido global.
 
----
 
-## 9. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
+## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
 
 ![Banco de Recursos y Blog](./docs/manual/screenshots/08_banco_actividades_blog.png)
 *Figura 8.1: Repositorio público e interoperable de actividades scouts.*
@@ -1327,48 +1361,60 @@ El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos
 
 ---
 
-## 10. Ciclo de Programa de Unidad (El Núcleo Pedagógico)
+## 9. Libro de Mowha / Tally y Bitácoras Juveniles
 
-El ciclo de programa es la herramienta que materializa el Método Scout en las unidades, estructurando períodos de 2 a 3 meses a través de 4 fases progresivas.
+![Libro de Mowha / Tally](./docs/manual/screenshots/07_libro_mowha_tally.png)
+*Figura 7.1: Bitácora de tradiciones y registros de patrulla con privacidad de rama.*
 
-```mermaid
-flowchart LR
-    F1["1. Diagnóstico y Énfasis"] --> F2["2. Propuestas y Lluvia de Ideas"]
-    F2 --> F3["3. Juego Democrático (Votación)"]
-    F3 --> F4["4. Calendarización y Vinculación"]
-    F4 --> F5["5. Evaluación y Radar de Progresión"]
-    F5 -.->|Nuevo Ciclo| F1
-```
+El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones.
 
-### 9.1. Fase 1: Diagnóstico y Énfasis
-
-![Gestor del Ciclo de Programa](./docs/manual/screenshots/09_ciclo_programa_fases.png)
-*Figura 9.1: Vista del ciclo de programa de unidad y navegación entre sus fases pedagógicas.*
-
-- La jefatura de unidad y los jóvenes analizan la realidad de la rama.
-- Se define un **Lema o Énfasis del Ciclo** (ej: *"Guardianes de la Naturaleza"* o *"Forjando la Autonomía"*), una fecha de inicio y una fecha de término.
-- Se cargan los objetivos de desarrollo que se priorizarán durante el período.
-
-### 9.2. Fase 2: Lluvia de Ideas y Propuestas Juveniles
-- Los jóvenes proponen actividades, juegos, proyectos y excursiones que sueñan realizar.
-- Cada propuesta puede redactarse libremente o seleccionarse desde el banco de actividades de la plataforma.
-
-### 9.3. Fase 3: Juego Democrático y Votación
-- El dirigente configura las reglas de votación según la rama (por ejemplo, cada patrulla tiene 5 votos ponderados, o votación individual en Manada).
-- Los beneficiarios votan democráticamente sus actividades favoritas directamente en la aplicación.
-- Las actividades más votadas pasan automáticamente a la nómina de preselección.
-
-### 9.4. Fase 4: Calendarización, Vinculación y Flexibilidad
-- **El Calendario Visual**: Las actividades seleccionadas se distribuyen en los sábados del ciclo, asignando horarios y responsables.
-- **Códigos de Color**: El calendario distingue con claridad actividades propias de unidad y **actividades grupales o distritales** programadas mediante actas (ej: Aniversario del Grupo o San Jorge).
-- **Regla de Avance Sin Retorno**:
-  > [!CAUTION]
-  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
-- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
+- **Creación por Beneficiarios**: Los jóvenes pueden redactar crónicas desde sus dispositivos, agregando imágenes tomadas durante las actividades.
+- **Privacidad y Mística Juvenil**:
+  - Una entrada puede marcarse como **Privada de Unidad**: en este caso, queda visible solo para los integrantes de la rama y oculta para los dirigentes regulares, fomentando la intimidad de patrulla.
+  - **Supervisión de Protección**: Para salvaguardar la seguridad de los menores, los administradores maestros siempre tienen capacidad de auditoría sobre el contenido global.
 
 ---
 
-## 11. Evaluación, Progresión Personal y Especialidades
+## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
+
+![Banco de Recursos y Blog](./docs/manual/screenshots/08_banco_actividades_blog.png)
+*Figura 8.1: Repositorio público e interoperable de actividades scouts.*
+
+El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos para planificar el programa de sábado a sábado.
+
+### 8.1. Creación de Contenidos y Taxonomías
+
+![Formulario de Creación de Actividades](./docs/manual/screenshots/08_creador_actividades_formulario.png)
+*Figura 8.2: Editor de actividades con selección multi-categoría y objetivos educativos.*
+
+- **Categorías Estructuradas**:
+  - *Actividades*: Dinámicas, Juegos, Juegos Nocturnos, Talleres.
+  - *Técnicas*: Cabuyería, Campismo, Primeros Auxilios, Cocina, Pionerismo, Claves y Pistas, Animación.
+  - *Historia y Marco Simbólico*: Historia Scout, Historias Scouts, Biografías.
+- **Metadatos Técnicos Obligatorios**:
+  - Unidad objetivo (Manada, Compañía, Tropa, Avanzada, Clan).
+  - Áreas de desarrollo prioritarias.
+  - Duración estimada (ej: 20 minutos) y cantidad recomendada de participantes.
+  - Lugares aptos (Interior/Exterior, Campo Abierto, Salón, etc.).
+  - Lista de materiales requeridos.
+  - Variaciones y recomendaciones metodológicas de seguridad.
+
+### 8.2. Metadatos Educativos y Fichas en PDF
+- **Objetivos Educativos Oficiales**: Toda actividad debe vincularse con los objetivos del catálogo oficial de la progresión y detallar el campo: **"¿Cómo se cumple en esta actividad?"**.
+- **Generación de Ficha Técnica PDF**:
+  - Genera un documento PDF oficial con el logo institucional del grupo estampado en el encabezado.
+  - Cuenta con un selector interactivo por Rama y Área de desarrollo, garantizando que el PDF descargado solo incluya los objetivos pertinentes al momento formativo.
+
+### 8.3. Interoperabilidad (Compartir entre Grupos y Distritos)
+- Cada actividad publicada cuenta con un botón **"Compartir Ficha"**.
+- Permite transferir la actividad completa (título, descripción, HTML, objetivos, materiales y tiempos) a otro grupo o distrito mediante:
+  1. Enlace directo de importación remota.
+  2. Paquete de datos en formato JSON estructurado.
+- El sistema normaliza automáticamente objetivos, categorías y etiquetas al importarse en la plataforma receptora.
+
+---
+
+## 10. Evaluación, Progresión Personal y Especialidades
 
 ### 10.1. Evaluación Cualitativa Juvenil de Actividades
 - Al finalizar una reunión de sábado, **los beneficiarios evalúan la actividad jugada** (no los adultos).
@@ -1407,6 +1453,19 @@ El sistema acompaña al scout en el desarrollo de sus especialidades vocacionale
 2. **Exploración**: Se asigna un **Monitor de Especialidad** (dirigente del grupo o profesional externo de la comunidad) y se pactan los objetivos a cumplir.
 3. **Planificación**: Se diseñan tareas concretas con plazos definidos y vinculación con las actividades de campamento.
 4. **Ejecución**: El beneficiario demuestra prácticamente sus conocimientos ante su unidad o comunidad y el monitor aprueba la entrega de la insignia.
+
+---
+
+## 11. Inventario y Custodia de Materiales
+
+![Gestión de Inventario](./docs/manual/screenshots/06_inventario_materiales.png)
+*Figura 6.1: Inventario institucional, estado de conservación y custodia por unidad.*
+
+Permite llevar el inventario físico del grupo sin perder rastro de los equipos de campamento:
+- **Ficha de Artículo**: Nombre, categoría (Cocina, Campamento, Herramientas, Transmisiones, Sanidad), cantidad total, modelo y número de serie.
+- **Estado de Conservación**: Clasificado en *Excelente*, *Bueno*, *En Reparación* o *Dado de Baja*.
+- **Garantías y Procedencia**: Registro de factura de compra, fecha de vencimiento de garantía o nombre del donante.
+- **Responsable de Custodia**: Dirigente o miembro del equipo asignado como guardalmacén del ítem.
 
 ---
 

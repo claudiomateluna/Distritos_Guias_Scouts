@@ -49,13 +49,7 @@ const Header = () => {
   const config = useSiteConfigSafe();
   const { isDistrito, distrito, grupo } = useTenant();
 
-  const configuredNombreCorto = config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Distrito'
-    ? config.branding.nombre_corto
-    : null;
-  const nombreDistrito = configuredNombreCorto
-    || (distrito?.nombre
-      ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
-      : (config?.branding.nombre_grupo || FALLBACK.nombre_corto));
+  const nombreDistrito = config?.branding.nombre_corto || distrito?.nombre || config?.branding.nombre_grupo || FALLBACK.nombre_corto;
   const sloganDistrito = config?.branding.slogan || ((distrito?.configuracion as any)?.slogan) || distrito?.lema || FALLBACK.slogan;
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';

@@ -4,9 +4,11 @@ import React from 'react'
 import Link from 'next/link'
 import SecondaryHeader from '@/components/SecondaryHeader'
 import { useTenant } from '@/contexts/TenantContext'
+import { useSiteConfigSafe } from '@/contexts/site-config-context'
 
 export default function DistrictHomePage() {
   const { distrito, grupos, loading } = useTenant()
+  const config = useSiteConfigSafe()
 
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'localhost:3000'
   const protocol = typeof window !== 'undefined' && window.location.protocol ? window.location.protocol : 'http:'
@@ -22,10 +24,11 @@ export default function DistrictHomePage() {
             ⚜️ Portal Institucional Distrital
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight max-w-4xl mx-auto leading-tight font-display text-clr2 dark:text-dclr2">
-            {distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito de Guías y Scouts'}
+            {config?.branding.nombre_corto || distrito?.nombre || 'Distrito de Guías y Scouts'}
           </h1>
           <p className="mt-6 text-lg max-w-2xl mx-auto text-clr3 dark:text-dclr3 font-medium">
-            {((distrito?.configuracion as any)?.mision) ||
+            {config?.branding.mision ||
+              ((distrito?.configuracion as any)?.mision) ||
               distrito?.lema ||
               'Coordinando la acción educativa, el método scout y el servicio de nuestros grupos en la comunidad.'}
           </p>

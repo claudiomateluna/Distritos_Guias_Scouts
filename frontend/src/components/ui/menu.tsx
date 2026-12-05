@@ -134,13 +134,7 @@ const SidebarDrawer = ({ isOpen, onClose }: SidebarDrawerProps) => {
   const router = useRouter();
   const config = useSiteConfigSafe();
 
-  const configuredNombreCorto = config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Distrito'
-    ? config.branding.nombre_corto
-    : null;
-  const nombreDistrito = configuredNombreCorto
-    || (distrito?.nombre
-      ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
-      : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts'));
+  const nombreDistrito = config?.branding.nombre_corto || distrito?.nombre || config?.branding.nombre_grupo || 'Distrito Guías y Scouts';
   const sloganDistrito = config?.branding.slogan || ((distrito?.configuracion as any)?.slogan) || distrito?.lema || 'Siempre Guia - Siempre Scout';
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';

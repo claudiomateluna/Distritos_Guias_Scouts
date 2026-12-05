@@ -61,13 +61,13 @@ Este manual detalla paso a paso el funcionamiento técnico y pedagógico de la p
 
 ## 0. Configuración Inicial
 
-Una vez completada la instalación del servidor debemos hacer la configuración inicial de la aplicación, para ello colocaremos en la url despúes del dominio del distrito la extensión (`/setup`) y presionamos enter para ingresar.
+Una vez completada la instalación del servidor debemos hacer la configuración inicial de la aplicación; para ello colocaremos en la URL, después del dominio del distrito, la extensión (`/setup`) y presionamos Enter para ingresar.
 
 ### 0.1. Configurar el Distrito
 
-El sitio del distrito es el que contendra los sitios de los grupos dentro del distrito, esto es netamente para reducir costos de la aplicación de su grupo y si bien el distrito les facilita el espacio, nada de lo que tiene su grupo puede ser revisado por el equipo distrital. Es importante también indicar que esta configuración debe ser realizada en cuanto este lista la instalación y por temas de seguridad **NO** puede esperar.
+El sitio del distrito es el que contendrá los sitios de los grupos dentro del distrito; esto es netamente para reducir costos de la aplicación de su grupo y, si bien el distrito les facilita el espacio, nada de lo que tiene su grupo puede ser revisado por el equipo distrital. Es importante también indicar que esta configuración debe ser realizada en cuanto esté lista la instalación y, por temas de seguridad, **NO** puede esperar.
 
-Una vez dentro de la extensión (`/setup`) veremos la pantalla de configuración y sólo debemos seguir los pasos del asistente de configuración.
+Una vez dentro de la extensión (`/setup`) veremos la pantalla de configuración y solo debemos seguir los pasos del asistente de configuración.
 
 <details>
 <summary><strong>Ver más detalles</strong></summary>
@@ -75,7 +75,7 @@ Una vez dentro de la extensión (`/setup`) veremos la pantalla de configuración
 ![Configurar Distrito Paso 1](./docs/manual/screenshots/00_configurar_distrito.png)
 *Figura 0.1.1: Pantalla de configuración del distrito.*
 
-Aquí configuraremos los detalles iniciales del distrito dentro de un wizard que facilita la misma, en el primer paso indicaremos el *Nombre del Distrito*, que se explica sólo, pero se utilizara luego en la parte superior del encabezado de la pagina y será el nombre de la pagina y la aplicación, luego la *Zona*, que es la zona a la que pertenece ese distrito, y la *Región* que es la región dentro de Chile donde esta ubicado ese *Distrito*, además de eso colocaremos el *Lema* o la frase fuerza del *Distrito* que será lo que se muestra justo debajo del titulo en el encabezado de la página.
+Aquí configuraremos los detalles iniciales del distrito dentro de un wizard que facilita el proceso. En el primer paso indicaremos el *Nombre del Distrito*, que se explica solo, y se utilizará luego en la parte superior del encabezado de la página y será el nombre de la página y la aplicación; luego la *Zona*, que es la zona a la que pertenece ese distrito, y la *Región*, que es la región dentro de Chile donde está ubicado ese *Distrito*. Además de eso colocaremos el *Lema* o la frase fuerza del *Distrito*, que será lo que se muestra justo debajo del título en el encabezado de la página.
 
 Completados los datos, presionamos el botón **SIGUIENTE**.
 
@@ -89,19 +89,19 @@ Completados los datos, presionamos el botón **SIGUIENTE**.
 ![Configurar Distrito Paso 3](./docs/manual/screenshots/00_configurar_distrito_3.png)
 *Figura 0.1.3: Paso 3 de la configuración del distrito.*
 
-En el paso 3, colocaremos la información del usuario administrador de la aplicación, el mismo con el que posteriormente ingresaremos a la aplicación para configurar colores, menu, dar acceso a los grupos, etc, por lo que es de vital importancia no perder la información que colocaremos aquí, el *R.U.T.* debe ser real ya que la aplicación valida que sea un R.U.T. o R.U.N. real.
+En el paso 3, colocaremos la información del usuario administrador de la aplicación, el mismo con el que posteriormente ingresaremos a la aplicación para configurar colores, menú, dar acceso a los grupos, etc., por lo que es de vital importancia no perder la información que colocaremos aquí. El *R.U.T.* debe ser real, ya que la aplicación valida que sea un R.U.T. o R.U.N. real.
 
-Los campos en este paso se explican por si mismos, ahora ¿qué sucede cuando cambiar el director de distrito? simplemente se le asigna otro rol dentro de la aplicación para que no tenga más privilegios que la directora de distrito en funciones, por supuesto que la administración de la aplicación también puede llevarla otra persona del equipo que no sea el director o directora.
+Los campos en este paso se explican por sí mismos. Ahora, ¿qué sucede cuando cambia el director de distrito? Simplemente se le asigna otro rol dentro de la aplicación para que no tenga más privilegios que la directora de distrito en funciones; por supuesto que la administración de la aplicación también puede llevarla otra persona del equipo que no sea el director o directora.
 
-Para completar el wizard de configuración presionamos el botón **Finalizar y Crear Distrito ⚜️**
+Para completar el wizard de configuración presionamos el botón **Finalizar y Crear Distrito ⚜️**.
 
-**Es de suma importancia** señalar que una vez completada la configuración no se puede volver a ingresar al wizard de configuración a menos que se desinstale toda la aplicación, comenzando desde Cero la instalación de la aplicación.
+**Es de suma importancia** señalar que una vez completada la configuración no se puede volver a ingresar al wizard de configuración a menos que se desinstale toda la aplicación, comenzando desde cero la instalación de la aplicación.
 
 </details>
 
 ### 0.2. Primer Ingreso en la aplicación
 
-Una vez completados los pasos de configuración de la aplicación ya podremos iniciar sesión ingresando en la URL con la extensión `/login` o directamente haciendo clic en el botón **`ACCEDER`**
+Una vez completados los pasos de configuración de la aplicación ya podremos iniciar sesión ingresando en la URL con la extensión `/login` o directamente haciendo clic en el botón **`ACCEDER`**.
 
 ![Iniciar Sesión por Primera Vez](./docs/manual/screenshots/00_login.png)
 *Figura 0.2.1: Iniciar Sesión por Primera Vez.*
@@ -115,11 +115,11 @@ Luego hacemos clic en el botón **INGRESAR**.
 ![Iniciar Sesión por Primera Vez](./docs/manual/screenshots/00_panel_inicial_distrito.png)
 *Figura 0.3.1: Iniciar Sesión por Primera Vez.*
 
-Acá tenemos la visión del panel, esta es la pantalla que se visualiza despues del login y en la parte superior podemos ver las funciones existentes para el Distrito, dentro de esas funciones estan la **[FICHA](#22-importancia-de-la-información-médica-y-alertas-visuales)**, que permite visualizar información médica y registrada en la pagina sobre el usuario, la veracidad de esta información es de exclusiva responsabilidad del mismo usuario y se puede actualizar presionando el botón **ACTUALIZAR DATOS**; los **[GRUPOS](#14-administración-de-los-grupos)** donde se pueden administrar los grupos asociados al distrito, en esta sección es donde crearemos la contraseña que le permitirá al responsable de grupo, o a quien el grupo decida, crear su propia aplicación para el grupo bajo el subdominio `nombre-del-grupo.eldistrito.cl` y donde podemos visualizar los grupo creados; las **[ACTAS](#4-sistema-de-actas-y-gobernanza)** donde se puede dejar registro de las distintas reuniones del Distrito, los acuerdos, los compromisos, y los responsables de cada acción que se acuerde, firmas de asistentes a través de la misma aplicación, entre otras cosas; la **[TESORERIA](#5-tesorería-y-libro-financiero-digital)**, donde podemos llevar los gastos del distrito, los ingresos, egresos, vales de compra, etc.; los **[ARTICULOS](#8-banco-de-actividades-técnicas-y-recursos-blog-educativo)**, que permitiran la acumulación de conocimientos y fichas de actividad para poder facilitar la acción de evaluación de la progresión de los NNJ, acá es importante señalar, si el articulo es publicado en la pagina del distrito inmediatamente se publica en las paginas de todos los grupos; Finalmente esta la pestaña de **[INVENTARIO](#6-inventario-y-custodia-de-materiales)** donde se puede mantener y gestionar todo el inventario del distrito, indicar ubicación de cada elemento, dar altas y bajas de inventario, etc.
+Acá tenemos la visión del panel: esta es la pantalla que se visualiza después del login y en la parte superior podemos ver las funciones existentes para el Distrito. Dentro de esas funciones están la **[FICHA](#22-importancia-de-la-información-médica-y-alertas-visuales)**, que permite visualizar información médica y registrada en la página sobre el usuario (la veracidad de esta información es de exclusiva responsabilidad del mismo usuario y se puede actualizar presionando el botón **ACTUALIZAR DATOS**); los **[GRUPOS](#14-administración-de-los-grupos)**, donde se pueden administrar los grupos asociados al distrito —en esta sección es donde crearemos la contraseña que le permitirá al responsable de grupo, o a quien el grupo decida, crear su propia aplicación para el grupo bajo el subdominio `nombre-del-grupo.eldistrito.cl` y donde podemos visualizar los grupos creados—; las **[ACTAS](#4-sistema-de-actas-y-gobernanza)**, donde se puede dejar registro de las distintas reuniones del Distrito, los acuerdos, los compromisos y los responsables de cada acción que se acuerde, firmas de asistentes a través de la misma aplicación, entre otras cosas; la **[TESORERÍA](#5-tesorería-y-libro-financiero-digital)**, donde podemos llevar los gastos del distrito, los ingresos, egresos, vales de compra, etc.; los **[ARTÍCULOS](#8-banco-de-actividades-técnicas-y-recursos-blog-educativo)**, que permitirán la acumulación de conocimientos y fichas de actividad para poder facilitar la acción de evaluación de la progresión de los NNJ (acá es importante señalar que si el artículo es publicado en la página del distrito, inmediatamente se publica en las páginas de todos los grupos); finalmente está la pestaña de **[INVENTARIO](#6-inventario-y-custodia-de-materiales)**, donde se puede mantener y gestionar todo el inventario del distrito, indicar ubicación de cada elemento, dar altas y bajas de inventario, etc.
 
 ### 0.4. Visión General y Funciones de los Grupos
 
-Para los grupos existen muchas más funciones, a las anteriores se agregan la información de la **[UNIDAD](#3-nómina-de-unidad-y-contacto-en-terreno)** donde cada guiadora y dirigente puede ver las fichas de NNJ y adultos de su unidad y las autorizaciones firmadas para salidas y campamentos; la pestaña de **[GRUPO](#3-nómina-de-unidad-y-contacto-en-terreno)** donde tenemos todas las fichas de NNJ y adultos del grupo, incluidos los apoderados; el **[CICLO](#9-ciclo-de-programa-de-unidad-el-núcleo-pedagógico)** donde podremos llevar todo el ciclo de cada unidad propia del dirigente o guiadora, además de ver el proceso de ciclo de las demás unidades del grupo; la pestaña de **[LIBRO DE MOWHA / DIARIO DE VUELO / TALLY / BITACORA](#7-libro-de-mowha--tally-y-bitácoras-juveniles)** que permite a NNJ llevar un registro de sus diferentes aventuras dentro de la unidad, colocando fotografías y recuerdos para la memoria posterior, **[PROGRESIÓN](#10-evaluación-progresión-personal-y-especialidades)** que permitira hacer la evaluación de la progresión personal de NNJ facilitando el proceso que se sincroniza con el **[CICLO](#9-ciclo-de-programa-de-unidad-el-núcleo-pedagógico)** y la asistencia de NNJ a las actividades, permitiendo a las NNJ evaluar su avance con una escala clara de 1 a 8 al mismo tiempo que grafica el progreso mediante un diagrama de radar y facilita el seguimiento de especialidades, los avances y ceremonias con fotografías, entre otras funciones; finalmente para los grupos esta disponible la pestaña **[CAMPAMENTOS](#12-planificación-y-organización-de-campamentos)** que facilita la planificación de campamentos, con la organización de menus, cronogramas grupales y de unidad, presupuestos, cotizaciones, costos por persona, etc.
+Para los grupos existen muchas más funciones; a las anteriores se agregan la información de la **[UNIDAD](#3-nómina-de-unidad-y-contacto-en-terreno)**, donde cada guiadora y dirigente puede ver las fichas de NNJ y adultos de su unidad y las autorizaciones firmadas para salidas y campamentos; la pestaña de **[GRUPO](#3-nómina-de-unidad-y-contacto-en-terreno)**, donde tenemos todas las fichas de NNJ y adultos del grupo, incluidos los apoderados; el **[CICLO](#9-ciclo-de-programa-de-unidad-el-núcleo-pedagógico)**, donde podremos llevar todo el ciclo de cada unidad propia del dirigente o guiadora, además de ver el proceso de ciclo de las demás unidades del grupo; la pestaña de **[LIBRO DE MOWHA / DIARIO DE VUELO / TALLY / BITÁCORA](#7-libro-de-mowha--tally-y-bitácoras-juveniles)**, que permite a NNJ llevar un registro de sus diferentes aventuras dentro de la unidad, colocando fotografías y recuerdos para la memoria posterior; **[PROGRESIÓN](#10-evaluación-progresión-personal-y-especialidades)**, que permitirá hacer la evaluación de la progresión personal de NNJ facilitando el proceso que se sincroniza con el **[CICLO](#9-ciclo-de-programa-de-unidad-el-núcleo-pedagógico)** y la asistencia de NNJ a las actividades, permitiendo a las y los NNJ evaluar su avance con una escala clara de 1 a 8 al mismo tiempo que grafica el progreso mediante un diagrama de radar y facilita el seguimiento de especialidades, los avances y ceremonias con fotografías, entre otras funciones; finalmente para los grupos está disponible la pestaña **[CAMPAMENTOS](#12-planificación-y-organización-de-campamentos)**, que facilita la planificación de campamentos, con la organización de menús, cronogramas grupales y de unidad, presupuestos, cotizaciones, costos por persona, etc.
 
 ![Iniciar Sesión de Grupo por Primera Vez](./docs/manual/screenshots/00_panel_inicial_grupo.png)
 
@@ -164,63 +164,63 @@ La plataforma está desarrollada como una **PWA (Progressive Web Application)** 
 
 ### 1.4. Administración de los Grupos
 
-Para la creación y administración de los grupos la gestión es sencilla, el encargado de la aplicación del distrito sólo debe crear al grupo dentro de la aplicación, para eso ira a la pestaña **GRUPOS** y hara clic en **+ Nuevo Grupo Guias y Scouts** a continuación se abrira una ventana para crear al grupo.
+Para la creación y administración de los grupos la gestión es sencilla: el encargado de la aplicación del distrito solo debe crear al grupo dentro de la aplicación. Para eso irá a la pestaña **GRUPOS** y hará clic en **+ Nuevo Grupo Guías y Scouts**; a continuación se abrirá una ventana para crear al grupo.
 
 <details>
 <summary><strong>Ver más detalles</strong></summary>
 
-![Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/14_nuevo_grupo.png)
-*Figura 1.4.1: Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/14_nuevo_grupo.png)
+*Figura 1.4.1: Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-Completa los datos que se solicitan, **Nombre del grupo** y **Subdominio** (!IMPORTANTE el subdominio no puede tener espacios y debe ir todo en minusculas) y presiona el botón **CREAR Y GENERAR CÓDIGO**
+Completa los datos que se solicitan, **Nombre del grupo** y **Subdominio** (¡IMPORTANTE!: el subdominio no puede tener espacios y debe ir todo en minúsculas), y presiona el botón **CREAR Y GENERAR CÓDIGO**.
 
-![Ventana Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/14_modal_crear_grupo.png)
-*Figura 1.4.2: Ventana de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Ventana Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/14_modal_crear_grupo.png)
+*Figura 1.4.2: Ventana de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-Una vez creado envie el código al responsable del grupo y/o al encargado de la aplicación en el grupo para que pueda configurarlo.
+Una vez creado, envíe el código al responsable del grupo y/o al encargado de la aplicación en el grupo para que pueda configurarlo.
 
-![Código de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/14_codigo_grupo.png)
-*Figura 1.4.2: Código de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Código de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/14_codigo_grupo.png)
+*Figura 1.4.3: Código de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
 </details>
 
 #### 1.4.1 Creación del Nuevo Grupo dentro del Distrito
 
-Para crear su grupo dentro de la página del distrito sólo debe ingresar en **`/setup-grupo`**, **ingresar el código** de grupo que le facilite el administrador de la aplicación del Distrito, presionar en el botón **VERIFICAR Y COMENZAR**, y seguir los pasos que le da el asistente de configuración completando la información solicitada.
+Para crear su grupo dentro de la página del distrito solo debe ingresar en **`/setup-grupo`**, **ingresar el código** de grupo que le facilite el administrador de la aplicación del Distrito, presionar en el botón **VERIFICAR Y COMENZAR**, y seguir los pasos que le da el asistente de configuración completando la información solicitada.
 
-![Asistente de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/141_setup_grupo.png)
-*Figura 1.4.1.1: Asistente de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Asistente de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/141_setup_grupo.png)
+*Figura 1.4.1.1: Asistente de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-En sólo 4 sencillos pasos tendras la aplicación lista para ser utilizada por tu grupo.
+En solo 4 sencillos pasos tendrás la aplicación lista para ser utilizada por tu grupo.
 
 #### 1.4.2. Pasos para Crear tu Grupo dentro del Distrito
 
-Sigue los 4 pasos del asistente de creación de grupo, cada uno de los pasos se explica por si mismo pero si necesitas acá abajo dejamos más detalles
+Sigue los 4 pasos del asistente de creación de grupo; cada uno de los pasos se explica por sí mismo, pero si necesitas, acá abajo dejamos más detalles:
 
 <details>
 <summary><strong>Ver más detalles</strong></summary>
 
-En el **paso 1** deberas indicar el **Nombre de Grupo**, el **Nombre Corto del Grupo**, el **Slogan o Lema del Grupo** y los **Colores Principales** del grupo, todos son elementos que diferenciaran a tu pagina de otras paginas de grupo, luego en la **[Administración](#13-panel-de-administración-del-sitio-administracion)** veremos cómo diferenciarlo aún más.
+En el **paso 1** deberás indicar el **Nombre de Grupo**, el **Nombre Corto del Grupo**, el **Slogan o Lema del Grupo** y los **Colores Principales** del grupo; todos son elementos que diferenciarán a tu página de otras páginas de grupo. Luego, en la **[Administración](#13-panel-de-administración-del-sitio-administracion)** veremos cómo diferenciarlo aún más.
 
-![Paso 1 del Asistente de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/142_paso_1_setup_grupo.png)
-*Figura 1.4.2.1: Paso 1 del Asistente de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Paso 1 del Asistente de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/142_paso_1_setup_grupo.png)
+*Figura 1.4.2.1: Paso 1 del Asistente de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-En el **paso 2** indica la **Dirección**, el **Horario de Funcionamiento del grupo**, y una **Breve Reseña Historica** del grupo, todos son elementos que se utilizaran luego en la aplicación de tu grupo y que se pueden editar posteriormente si lo necesitas dentro de la **[Administración](#13-panel-de-administración-del-sitio-administracion)**
+En el **paso 2** indica la **Dirección**, el **Horario de Funcionamiento del grupo** y una **Breve Reseña Histórica** del grupo; todos son elementos que se utilizarán luego en la aplicación de tu grupo y que se pueden editar posteriormente si lo necesitas dentro de la **[Administración](#13-panel-de-administración-del-sitio-administracion)**.
 
-![Paso 2 del Asistente de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/142_paso_2_setup_grupo.png)
-*Figura 1.4.2.2: Paso 2 del Asistente de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Paso 2 del Asistente de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/142_paso_2_setup_grupo.png)
+*Figura 1.4.2.2: Paso 2 del Asistente de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-En el **paso 3** debes seleccionar que unidades existen dentro de tu grupo Guia y Scout.
+En el **paso 3** debes seleccionar qué unidades existen dentro de tu grupo Guía y Scout.
 
-![Paso 3 del Asistente de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/142_paso_3_setup_grupo.png)
-*Figura 1.4.2.3: Paso 3 del Asistente de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Paso 3 del Asistente de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/142_paso_3_setup_grupo.png)
+*Figura 1.4.2.3: Paso 3 del Asistente de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
-En el **paso 4** configuramos al usuario que será el administrador inicial de la aplicación, si tu grupo tiene un R.U.T. puedes colocar ese dato y el nombre del grupo como **Nombres** y **Apellidos**, de esta manera cuando se cambie el administrador de la aplicación sólo tendran que cambiar la contraseña de la aplicación y no la configuración del usuario, es importante señalar que para los grupos lo recomendable es que exista sólo un administrador.
+En el **paso 4** configuramos al usuario que será el administrador inicial de la aplicación. Si tu grupo tiene un R.U.T., puedes colocar ese dato y el nombre del grupo como **Nombres** y **Apellidos**; de esta manera, cuando se cambie el administrador de la aplicación solo tendrán que cambiar la contraseña de la aplicación y no la configuración del usuario. Es importante señalar que para los grupos lo recomendable es que exista solo un administrador.
 
-El dato más importante en este paso es la **Clave de Registro para Miembros** ya que tu página le solicitara ese código a cada persona que se quiera registrar en la aplicación, y la aplicación lo utiliza para evitar que personas ajenas al grupo se registren dentro de la aplicación, de esta manera sólo a quienes les compartas ese código podran registrarse.
+El dato más importante en este paso es la **Clave de Registro para Miembros**, ya que tu página le solicitará ese código a cada persona que se quiera registrar en la aplicación, y la aplicación lo utiliza para evitar que personas ajenas al grupo se registren dentro de la aplicación; de esta manera solo a quienes les compartas ese código podrán registrarse.
 
-![Paso 4 del Asistente de Creación de Nuevo Grupo Guias y Scouts](./docs/manual/screenshots/142_paso_4_setup_grupo.png)
-*Figura 1.4.2.4: Paso 4 del Asistente de Creación de un nuevo grupo Guias y Scouts en el Distrito.*
+![Paso 4 del Asistente de Creación de Nuevo Grupo Guías y Scouts](./docs/manual/screenshots/142_paso_4_setup_grupo.png)
+*Figura 1.4.2.4: Paso 4 del Asistente de Creación de un nuevo grupo Guías y Scouts en el Distrito.*
 
 </details>
 
@@ -228,15 +228,15 @@ El dato más importante en este paso es la **Clave de Registro para Miembros** y
 
 ### 1.5. Registro de Usuarios Nuevos
 
-Para que los NNJ, Apoderados y Dirigentes puedan usar su nueva aplicación deben registrarse en la misma, durante el registro se completaran datos de la ficha personal, ficha médica y la autorización de uso de imagen, toda esta información se almancena dentro de la aplicación para que luego cuando firmen **[Autorizaciones]()** toda la información este cargada y el usuario sólo debe revisarla y actualizarla.
+Para que los NNJ, Apoderados y Dirigentes puedan usar su nueva aplicación deben registrarse en la misma. Durante el registro se completarán datos de la ficha personal, ficha médica y la autorización de uso de imagen; toda esta información se almacena dentro de la aplicación para que luego, cuando firmen **[Autorizaciones]()**, toda la información esté cargada y el usuario solo deba revisarla y actualizarla.
 
-El Registro de Usuarios filtra para cada rol de la aplicación datos diferentes y se lo entrega en una cantidad de pasos que veremos a continuación, con cada elemento detallado y explicado para facilitar el proceso.
+El Registro de Usuarios filtra para cada rol de la aplicación datos diferentes y se los entrega en una cantidad de pasos que veremos a continuación, con cada elemento detallado y explicado para facilitar el proceso.
 
 ---
 
 #### 1.5.1 Clave de Registro
 
-El **Paso 1** pide ingresar la clave de registro, que es la misma que se configuro en el **[Paso 4](#142-pasos-para-crear-tu-grupo-dentro-del-distrito)** de la configuración de la aplicación.
+El **Paso 1** pide ingresar la clave de registro, que es la misma que se configuró en el **[Paso 4](#142-pasos-para-crear-tu-grupo-dentro-del-distrito)** de la configuración de la aplicación.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -248,31 +248,31 @@ El **Paso 1** pide ingresar la clave de registro, que es la misma que se configu
 
 ---
 
-### 1.5.2. Datos del Usuario.
+### 1.5.2. Datos del Usuario
 
-La aplicación solicita al usuario que se registra información variada sobre datos personales, médicos y familiares, que veremos acá, presiona en **Más Información** para ver los detalles
+La aplicación solicita al usuario que se registra información variada sobre datos personales, médicos y familiares, que veremos acá; presiona en **Más Información** para ver los detalles.
 
 <details>
 <summary><strong> Más Información</strong></summary>
 
-El **Paso 2** pide seleccionar el tipo de usuario entre las diferentes unidades para NNJ, Guiadora, Dirigente o Apoderado, de acuerdo a esta selección los pasos siguientes seran diferentes para cada rol.
+El **Paso 2** pide seleccionar el tipo de usuario entre las diferentes unidades para NNJ, Guiadora, Dirigente o Apoderado; de acuerdo con esta selección los pasos siguientes serán diferentes para cada rol.
 
 ![Paso 2 Tipo de Usuario](./docs/manual/screenshots/151_paso_2_tipo_usuario.png)
 *Figura 1.5.2.2: Paso 2 Tipo de Usuario.*
 
-El **Paso 3** pide ingresar los nombres del usuario, los apeliidos y la nacionalidad 
+El **Paso 3** pide ingresar los nombres del usuario, los apellidos y la nacionalidad.
 
 ![Paso 3 Nombre, Apellido, Nacionalidad](./docs/manual/screenshots/151_paso_3_nombre.png)
 *Figura 1.5.2.3: Paso 3 Nombre, Apellido y Nacionalidad.*
 
-El **Paso 4** pide ingresar el R.U.T. del usuario, ese rol debe ser único y valido, ya que el campo R.U.T. tiene un validador de formato y R.U.T. y no permitirá ingresar un R.U.T. que ya haya sido ingresado en la aplicación
+El **Paso 4** pide ingresar el R.U.T. del usuario; ese rol debe ser único y válido, ya que el campo R.U.T. tiene un validador de formato y R.U.T. y no permitirá ingresar un R.U.T. que ya haya sido ingresado en la aplicación.
 
 ![Paso 4 R.U.T.](./docs/manual/screenshots/151_paso_4_rut.png)
 *Figura 1.5.2.4: Paso 4 RUT.*
 
-El **Paso 5** pide ingresar el Teléfono del usuario, el campo tiene un formato estandard para telefonos de Chile que configura como +56 X XXXX XXXX
+El **Paso 5** pide ingresar el Teléfono del usuario; el campo tiene un formato estándar para teléfonos de Chile que se configura como +56 X XXXX XXXX.
 
-![Paso 5 Telefono](./docs/manual/screenshots/151_paso_5_telefono.png)
+![Paso 5 Teléfono](./docs/manual/screenshots/151_paso_5_telefono.png)
 *Figura 1.5.2.5: Paso 5 Teléfono.*
 
 El **Paso 6** pide ingresar la fecha de nacimiento del usuario.
@@ -280,12 +280,12 @@ El **Paso 6** pide ingresar la fecha de nacimiento del usuario.
 ![Paso 6 Fecha de Nacimiento](./docs/manual/screenshots/151_paso_6_nacimiento.png)
 *Figura 1.5.2.6: Paso 6 Fecha de Nacimiento.*
 
-El **Paso 7** pide ingresar el correo electrónico del usuario, a este correo llegaran los mensajes para restablecer la contraseña y debe ser único para el usuario, es decir, el apoderado no puede colocar un email propio aquí y luego repetirlo en su cuenta personal.
+El **Paso 7** pide ingresar el correo electrónico del usuario; a este correo llegarán los mensajes para restablecer la contraseña y debe ser único para el usuario, es decir, el apoderado no puede colocar un email propio aquí y luego repetirlo en su cuenta personal.
 
 ![Paso 7 Correo Electrónico](./docs/manual/screenshots/151_paso_7_email.png)
 *Figura 1.5.2.7: Paso 7 Correo Electrónico.*
 
-El **Paso 8** pide ingresar la dirección del usuario, un campo es para el nombre de la calle y el número, y el otro es un selector para la comuna.
+El **Paso 8** pide ingresar la dirección del usuario: un campo es para el nombre de la calle y el número, y el otro es un selector para la comuna.
 
 ![Paso 8 Dirección](./docs/manual/screenshots/151_paso_8_direccion.png)
 *Figura 1.5.2.8: Paso 8 Dirección.*
@@ -295,7 +295,7 @@ El **Paso 9** pide la asignación masculina/femenina al momento de nacer del usu
 ![Paso 9 asignación masculina/femenina al nacer](./docs/manual/screenshots/151_paso_9_asignacion.png)
 *Figura 1.5.2.9: Paso 9 asignación masculina/femenina al momento de nacer.*
 
-El **Paso 10** pide la condición religiosa del usuario, en otras palabras la fé que profesa, el listado de selección es bastante amplio.
+El **Paso 10** pide la condición religiosa del usuario, en otras palabras la fe que profesa; el listado de selección es bastante amplio.
 
 ![Paso 10 Condición Religiosa](./docs/manual/screenshots/151_paso_10_religion.png)
 *Figura 1.5.2.10: Paso 10 condición religiosa.*
@@ -306,7 +306,7 @@ El **Paso 10** pide la condición religiosa del usuario, en otras palabras la f�
 
 ### 1.5.3. Información Guía / Scout
 
-La aplicación tambien recopila datos scouts en el siguiente paso tendremos que seleccionar el **Grupo**, que tendrá como única opción al grupo propietario de la aplicación o del sitio; La **Unidad** que es relevante ya que asignará a la persona a esa unidad dentro de la aplicación; La **Zona** que cuenta con todas las zonas administrativas de la AGSCH; Y el **Distrito** que se muestra de acuerdo a la zona seleccionada antes.
+La aplicación también recopila datos scouts; en el siguiente paso tendremos que seleccionar el **Grupo**, que tendrá como única opción al grupo propietario de la aplicación o del sitio; la **Unidad**, que es relevante ya que asignará a la persona a esa unidad dentro de la aplicación; la **Zona**, que cuenta con todas las zonas administrativas de la AGSCh; y el **Distrito**, que se muestra de acuerdo con la zona seleccionada antes.
 
 <details>
 <summary><strong> Más Información</strong></summary>
@@ -320,7 +320,7 @@ La aplicación tambien recopila datos scouts en el siguiente paso tendremos que 
 
 ### 1.5.4. Información Escolar y Apoderado
 
-Para las y los NNJ la aplicación recopila información escolar, sobre el nivel escolar del NNJ que esta cursando, además de eso le solicita la información de su apoderado, en el paso 12 puede seleccionar un colegio y el nivel educacional, mientras que en el paso 13 debe ingresar los datos del apoderado, el **Nombre del Apoderado**, la **Relación** que tiene con su apoderada, y el **Teléfono** del Apoderado. Esta información por razones obvias sólo se les solicita a los NNJ y no a los demás perfiles.
+Para las y los NNJ la aplicación recopila información escolar sobre el nivel escolar que está cursando; además de eso le solicita la información de su apoderado. En el paso 12 puede seleccionar un colegio y el nivel educacional, mientras que en el paso 13 debe ingresar los datos del apoderado: el **Nombre del Apoderado**, la **Relación** que tiene con su apoderada y el **Teléfono** del Apoderado. Esta información, por razones obvias, solo se les solicita a los NNJ y no a los demás perfiles.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -337,7 +337,7 @@ Para las y los NNJ la aplicación recopila información escolar, sobre el nivel 
 
 ### 1.5.5. Pupilos y Contactos de Emergencia
 
-A los apoderados, guiadoras y dirigentes en el paso 14 se les solicita información sobre sus pupilos, donde deben completar los datos de los mismos, **Nombre**, **Relación** y **Unidad** a la que pertenece el pupilo. Mientras que en el paso 15 a los NNJ, Guiadoras y Dirigentes se les solicita información sobre sus contactos de emergencia, pidiendoles **Nombre**, **Relación** y **Teléfono**.
+A los apoderados, guiadoras y dirigentes en el paso 14 se les solicita información sobre sus pupilos, donde deben completar los datos de los mismos: **Nombre**, **Relación** y **Unidad** a la que pertenece el pupilo. Mientras que en el paso 15 a los NNJ, Guiadoras y Dirigentes se les solicita información sobre sus contactos de emergencia, pidiéndoles **Nombre**, **Relación** y **Teléfono**.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -348,11 +348,11 @@ A los apoderados, guiadoras y dirigentes en el paso 14 se les solicita informaci
 ![Paso 14 Información sobre Pupilos](./docs/manual/screenshots/151_paso_14_pupilos_2.png)
 *Figura 1.5.2.14.2: Paso 14 Información sobre Pupilos datos solicitados.*
 
-![Paso 15 Información sobre Contactos de Emergencía](./docs/manual/screenshots/151_paso_15_contactos_1.png)
-*Figura 1.5.2.15.1: Paso 15 Información sobre Contactos de Emergencía.*
+![Paso 15 Información sobre Contactos de Emergencia](./docs/manual/screenshots/151_paso_15_contactos_1.png)
+*Figura 1.5.2.15.1: Paso 15 Información sobre Contactos de Emergencia.*
 
-![Paso 15 Información sobre Contactos de Emergencía datos a completar](./docs/manual/screenshots/151_paso_15_contactos_2.png)
-*Figura 1.5.2.15.2: Paso 15 Información sobre Contactos de Emergencía.*
+![Paso 15 Información sobre Contactos de Emergencia datos a completar](./docs/manual/screenshots/151_paso_15_contactos_2.png)
+*Figura 1.5.2.15.2: Paso 15 Información sobre Contactos de Emergencia.*
 
 </details>
 
@@ -360,7 +360,7 @@ A los apoderados, guiadoras y dirigentes en el paso 14 se les solicita informaci
 
 ### 1.5.6. Información Médica
 
-En el **paso 16** tendremos que completar información sobre el sistema de previsión del usuario y si tiene o no un seguro complementario, la información de ese seguro complementario debe ser adjuntado en cada salida o campamento al que asista el usuario. 
+En el **paso 16** tendremos que completar información sobre el sistema de previsión del usuario y si tiene o no un seguro complementario; la información de ese seguro complementario debe ser adjuntada en cada salida o campamento al que asista el usuario.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -372,7 +372,7 @@ En el **paso 16** tendremos que completar información sobre el sistema de previ
 
 ---
 
-En el **paso 17** tendremos que completar información sobre el tipo de sangre del usuario, y aunque es posible indicar **"No Sabe"** para facilitar el registro, es tambien importante informarles a los usuarios que este dato puede salvar la vida de las personas que asistan a una actividad. 
+En el **paso 17** tendremos que completar información sobre el tipo de sangre del usuario, y aunque es posible indicar **"No Sabe"** para facilitar el registro, es también importante informarles a los usuarios que este dato puede salvar la vida de las personas que asistan a una actividad.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -384,7 +384,7 @@ En el **paso 17** tendremos que completar información sobre el tipo de sangre d
 
 ---
 
-En el **paso 18** tendremos que completar información sobre alergias que pueda tener el o la usuaria, si la o el usuario no tiene alergias debe marcar **NO**, pero si el usuario tiene alergias al marcar la opción **SI** se abrira una casilla para describir la alergia, al mismo tiempo los usuarios que tengan alguna alergia apareceran en sus fichas con un signo de exclamación para alertar sobre la alergia a sus guiadoras o dirigentes. 
+En el **paso 18** tendremos que completar información sobre alergias que pueda tener el o la usuaria; si la o el usuario no tiene alergias debe marcar **NO**, pero si el usuario tiene alergias, al marcar la opción **SÍ** se abrirá una casilla para describir la alergia. Al mismo tiempo, los usuarios que tengan alguna alergia aparecerán en sus fichas con un signo de exclamación para alertar sobre la alergia a sus guiadoras o dirigentes.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -396,7 +396,7 @@ En el **paso 18** tendremos que completar información sobre alergias que pueda 
 
 ---
 
-En el **paso 19** indicaremos sobre las enfermedades crónicas que tenga la o el usuario, si el o la usuaria no tiene una enfermedad crónica debe marcar la opción **Ninguna** de lo contrario selecciona la o las enfermedades que sufra. 
+En el **paso 19** indicaremos sobre las enfermedades crónicas que tenga la o el usuario; si el o la usuaria no tiene una enfermedad crónica debe marcar la opción **Ninguna**, de lo contrario selecciona la o las enfermedades que sufra.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -408,7 +408,7 @@ En el **paso 19** indicaremos sobre las enfermedades crónicas que tenga la o el
 
 ---
 
-En el **paso 20** indicaremos sobre los tratamientos médicos que tenga el o la usuaria, si la o el usuario no esta en ningún tratamiento médico debe indicar **NINGUNO**. 
+En el **paso 20** indicaremos sobre los tratamientos médicos que tenga el o la usuaria; si la o el usuario no está en ningún tratamiento médico debe indicar **NINGUNO**.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -420,7 +420,7 @@ En el **paso 20** indicaremos sobre los tratamientos médicos que tenga el o la 
 
 ---
 
-En el **paso 21** indicaremos si la o el usuario esta consumiendo algún medicamento, si el o la usuaria no esta consumiendo ningún medicamento debe indicar **No Consume**. 
+En el **paso 21** indicaremos si la o el usuario está consumiendo algún medicamento; si el o la usuaria no está consumiendo ningún medicamento debe indicar **No Consume**.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -444,7 +444,7 @@ En el **paso 22** indicaremos la dieta (menú general, vegetariano o vegano) de 
 
 ---
 
-En el **paso 23** veremos el Uso de Imagen, acá la o el usuario podrá indicar de antemano si autoriza o no el uso de imagen dentro de la aplicación y en general para las actividades del grupo.
+En el **paso 23** veremos el Uso de Imagen; acá la o el usuario podrá indicar de antemano si autoriza o no el uso de imagen dentro de la aplicación y en general para las actividades del grupo.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
@@ -456,13 +456,13 @@ En el **paso 23** veremos el Uso de Imagen, acá la o el usuario podrá indicar 
 
 ---
 
-En el **paso 24** veremos un acto sencillo, y es la confirmación de que todo los datos que proporciono el o la usuaria son verdaderos.
+En el **paso 24** veremos un acto sencillo, y es la confirmación de que todos los datos que proporcionó el o la usuaria son verdaderos.
 
 <details>
 <summary><strong>Ver detalles</strong></summary>
 
-![Paso 24 Fé Pública](./docs/manual/screenshots/151_paso_24_fe_publica.png)
-*Figura 1.5.2.24: Paso 24 Fé Pública.*
+![Paso 24 Fe Pública](./docs/manual/screenshots/151_paso_24_fe_publica.png)
+*Figura 1.5.2.24: Paso 24 Fe Pública.*
 
 </details>
 
@@ -482,11 +482,11 @@ El **paso 25** y final del asistente de registro es el establecimiento de la con
 
 ## 2. Gestión de Miembros, Fichas Médicas y Autorizaciones
 
-Cuando la página de grupo este configurada, podra ingresar al dominio o subdominio de tu grupo a la URL **[`/login`](#13-modelo-de-seguridad-y-credenciales)** e iniciar sesión con la cuenta que creaste en la configuración anterior.
+Cuando la página de grupo esté configurada, podrás ingresar al dominio o subdominio de tu grupo a la URL **[`/login`](#13-modelo-de-seguridad-y-credenciales)** e iniciar sesión con la cuenta que creaste en la configuración anterior.
 
 ### 2.1. Ficha Personal y enlaces rápidos
 
-En el acceso al `/panel` veremos la primera pestaña **FICHA** donde estaran los datos personales del usuario además de otros botones de acceso rápido. En la Ficha tenemos los datos de la ficha médica, los datos de contacto de emergencia y las autorizaciones firmadas, además de si autoriza el uso de imagen o no.
+En el acceso al `/panel` veremos la primera pestaña **FICHA**, donde estarán los datos personales del usuario además de otros botones de acceso rápido. En la Ficha tenemos los datos de la ficha médica, los datos de contacto de emergencia y las autorizaciones firmadas, además de si autoriza el uso de imagen o no.
 
 <details>
 <summary><strong>Ver Figura 2.1: Ficha Personal y enlaces rápidos superiores.</strong></summary>
@@ -498,14 +498,14 @@ En el acceso al `/panel` veremos la primera pestaña **FICHA** donde estaran los
 
 ---
 
-Más abajo tenemos los botones de acceso rápido que son diferentes para los usuarios de acuerdo a su rol en el grupo, sin considerar al administrador de la aplicación, los usuarios con roles de dirigentes o guiadoras tienen todos los accesos y permisos en la aplicación, primero veamos los accesos rápidos que tienen todos los usuarios, estos son:
+Más abajo tenemos los botones de acceso rápido, que son diferentes para los usuarios de acuerdo con su rol en el grupo. Sin considerar al administrador de la aplicación, los usuarios con roles de dirigentes o guiadoras tienen todos los accesos y permisos en la aplicación; primero veamos los accesos rápidos que tienen todos los usuarios, estos son:
 
 <details>
 <summary><strong>Salir</strong>, que permite cerrar la sesión del usuario;</summary>
 
 ---
 
-Presiona el botón **Salir** para cerrar sesión en la aplicación
+Presiona el botón **Salir** para cerrar sesión en la aplicación.
 
 ---
 
@@ -516,7 +516,7 @@ Presiona el botón **Salir** para cerrar sesión en la aplicación
 
 ---
 
-Ingresa tu nueva contraseña y presiona en **Actualizar**
+Ingresa tu nueva contraseña y presiona en **Actualizar**.
 
 ![Cambio de Contraseña](./docs/manual/screenshots/021_pass.png)
 
@@ -531,7 +531,7 @@ Ingresa tu nueva contraseña y presiona en **Actualizar**
 
 ---
 
-Haga las modificaciones necesarias a su información personal, luego haga clic en el botón de abajo **GUARDAR FICHA PERMANENTE**
+Haga las modificaciones necesarias a su información personal; luego haga clic en el botón de abajo **GUARDAR FICHA PERMANENTE**.
 
 ![Actualizar Datos Primera Vista](./docs/manual/screenshots/021_actualizar_datos_1.png)
 ![Actualizar Datos Botón Guardar](./docs/manual/screenshots/021_actualizar_datos_2.png)
@@ -547,21 +547,21 @@ Haga las modificaciones necesarias a su información personal, luego haga clic e
 
 ---
 
-El asistente para completar la autorización tiene 18 pasos que permiten completar los formularios necesarios para que los NNJ puedan asistir a salidas y campamentos, veremos esos pasos a continuación.
+El asistente para completar la autorización tiene 18 pasos que permiten completar los formularios necesarios para que los NNJ puedan asistir a salidas y campamentos; veremos esos pasos a continuación.
 
-El apoderado puede completar la autorización directamente desde su perfil si tiene **[vinculado](#22-vinculación-de-apoderados-y-pupilos)** a su pupilo como se ve aca abajo.
+El apoderado puede completar la autorización directamente desde su perfil si tiene **[vinculado](#22-vinculación-de-apoderados-y-pupilos)** a su pupilo como se ve acá abajo.
 
 ![Asistente de Autorización 1](./docs/manual/screenshots/021_asistente_autorizacion_01.png)
 
-Desde ahí al presionar el botón Autorización se abrira una selección sobre para quien es la autorización, seleccione el perfil del NNJ que va a autorizar para que asista a la salida o campamento. La autorización tambien se puede completar desde el perfil del NNJ para los casos en los que el apoderado no tenga vinculado a su pupilo.
+Desde ahí, al presionar el botón Autorización se abrirá una selección sobre para quién es la autorización; seleccione el perfil del NNJ que va a autorizar para que asista a la salida o campamento. La autorización también se puede completar desde el perfil del NNJ para los casos en los que el apoderado no tenga vinculado a su pupilo.
 
 ![Asistente de Autorización 2](./docs/manual/screenshots/021_asistente_autorizacion_02.png)
 
-Ahora debe seleccionar la actividad para la que esta autorizando y completando el formulario, en general, no se mostraran salidas o campamentos para otras unidades o que ya haya pasado la fecha de la actividad, por lo que no verá una lista interminable de actividades y normalmente sólo aparecerá una o dos.
+Ahora debe seleccionar la actividad para la que está autorizando y completando el formulario; en general, no se mostrarán salidas o campamentos para otras unidades o cuya fecha ya haya pasado, por lo que no verá una lista interminable de actividades y normalmente solo aparecerán una o dos.
 
 ![Asistente de Autorización 3](./docs/manual/screenshots/021_asistente_autorizacion_03.png)
 
-Luego debemos ir completando los datos que muestra el asistente lo más fidedignamente posible, cabe destacar que cualquier dato que coloque al completar la autorización tambien se actualizará en el perfil del usuario, esto con el fin de simplificar los datos ingresados y evitar que el apoderado o NNJ tenga que estar completando siempre los datos nuevamente, por lo que la próxima vez que la apoderada o NNJ haga una autorización la información de la autorización anterior ya estara en la misma y sólo debe validar y actualizar lo que necesite.
+Luego debemos ir completando los datos que muestra el asistente lo más fidedignamente posible. Cabe destacar que cualquier dato que coloque al completar la autorización también se actualizará en el perfil del usuario; esto con el fin de simplificar los datos ingresados y evitar que el apoderado o NNJ tenga que estar completando siempre los datos nuevamente, por lo que la próxima vez que la apoderada o NNJ haga una autorización la información de la autorización anterior ya estará en la misma y solo debe validar y actualizar lo que necesite.
 
 ![Asistente de Autorización 4](./docs/manual/screenshots/021_asistente_autorizacion_04.png)
 
@@ -585,7 +585,7 @@ Luego debemos ir completando los datos que muestra el asistente lo más fidedign
 
 ---
 
-El asistente de autorización tiene durante todo el proceso elementos informativos, si usted posiciona el mouse encima de la *"i"* con un circulo le mostrara el detalle de la información que se solicita en caso de que no entienda sobre que se trata.
+El asistente de autorización tiene durante todo el proceso elementos informativos: si usted posiciona el mouse encima de la *"i"* con un círculo, le mostrará el detalle de la información que se solicita en caso de que no entienda de qué se trata.
 
 ![Asistente de Autorización 17](./docs/manual/screenshots/021_asistente_autorizacion_17.png)
 ![Asistente de Autorización 18](./docs/manual/screenshots/021_asistente_autorizacion_18.png)
@@ -595,7 +595,7 @@ El asistente de autorización tiene durante todo el proceso elementos informativ
 
 ![Asistente de Autorización 19](./docs/manual/screenshots/021_asistente_autorizacion_19.png)
 
-En algunos elementos puede ser necesario desplazarse hacia abajo para ver los cuadros de texto que falta completar y leer la información que esta firmando.
+En algunos elementos puede ser necesario desplazarse hacia abajo para ver los cuadros de texto que falta completar y leer la información que está firmando.
 
 ![Asistente de Autorización 20](./docs/manual/screenshots/021_asistente_autorizacion_20.png)
 ![Asistente de Autorización 21](./docs/manual/screenshots/021_asistente_autorizacion_21.png)
@@ -606,12 +606,12 @@ En algunos elementos puede ser necesario desplazarse hacia abajo para ver los cu
 
 </details>
 
-En el último paso el apoderado debe firmar digitalmente la autorización, para ello puede usar el mouse o su dedo si tiene una pantalla táctil, una vez que complete la firma debe presionar el botón **Confirmar Firma** y finalmente el botón **Finalizar**.
+En el último paso el apoderado debe firmar digitalmente la autorización; para ello puede usar el mouse o su dedo si tiene una pantalla táctil. Una vez que complete la firma debe presionar el botón **Confirmar Firma** y finalmente el botón **Finalizar**.
 
 ![Asistente de Autorización 24](./docs/manual/screenshots/021_asistente_autorizacion_24.png)
 ![Asistente de Autorización 25](./docs/manual/screenshots/021_asistente_autorizacion_25.png)
 
-Una vez que este completada y firmada la autorización el apoderado la puede visualizar donde tiene el listado de sus pupilos para cada uno de los y las mismas.
+Una vez que esté completada y firmada la autorización, el apoderado la puede visualizar donde tiene el listado de sus pupilos para cada uno de los y las mismas.
 
 ![Asistente de Autorización 26](./docs/manual/screenshots/021_asistente_autorizacion_26.png)
 
@@ -623,16 +623,16 @@ Mientras que la guiadora o dirigente puede verlo en el listado de salidas, dentr
 
 ---
 
-Las otras opciones son visibles sólo para usuarios con roles de guiadoras y dirigentes, estas son: 
+Las otras opciones son visibles solo para usuarios con roles de guiadoras y dirigentes; estas son:
 
 <details>
-<summary><strong>CREAR SALIDA</strong>, que abre un asistente para completar los datos de una salida o campamento, el que a su vez envia el aviso al distrito y genera el documento de aviso para el reten de carabineros más cercano al lugar de campamento;</summary>
+<summary><strong>CREAR SALIDA</strong>, que abre un asistente para completar los datos de una salida o campamento, el que a su vez envía el aviso al distrito y genera el documento de aviso para el retén de Carabineros más cercano al lugar de campamento;</summary>
 
 ---
 
-Para que los apoderados puedan firmar autorizaciones para salidas o campamentos es necesario **Crear la Salida o Campamento** para ello existe este botón, con el vamos a hacer 3 cosas distintas, permitir que las apoderadas puedan firmar las autorizaciones, enviar el aviso al distrito con una copia al correo del grupo y generar el documento de aviso a carabineros para ser entregado fisicamente en el recinto policial más cercano al lugar de campamento.
+Para que los apoderados puedan firmar autorizaciones para salidas o campamentos es necesario **Crear la Salida o Campamento**; para ello existe este botón. Con él vamos a hacer 3 cosas distintas: permitir que las apoderadas puedan firmar las autorizaciones, enviar el aviso al distrito con una copia al correo del grupo y generar el documento de aviso a Carabineros para ser entregado físicamente en el recinto policial más cercano al lugar de campamento.
 
-Debido a todas esas funciones, la creación de salida o campamento abrira un asistente de 4 pasos, sólo debemos completar los datos que nos solicita y firmar digitalmente.
+Debido a todas esas funciones, la creación de salida o campamento abrirá un asistente de 4 pasos; solo debemos completar los datos que nos solicita y firmar digitalmente.
 
 ---
 
@@ -653,7 +653,7 @@ Debido a todas esas funciones, la creación de salida o campamento abrira un asi
 </details>
 
 <details>
-<summary><strong>REVISAR SALIDAS</strong>, que nos mostrara un historial de fichas de autorización firmadas en la aplicación de su grupo para su unidad y en caso que lo necesite para las otras unidades de su grupo;</summary>
+<summary><strong>REVISAR SALIDAS</strong>, que nos mostrará un historial de fichas de autorización firmadas en la aplicación de su grupo para su unidad y, en caso de que lo necesite, para las otras unidades de su grupo;</summary>
 
 ---
 
@@ -664,11 +664,11 @@ Debido a todas esas funciones, la creación de salida o campamento abrira un asi
 </details>
 
 <details>
-<summary><strong>CAMPAMENTO</strong>, que nos permite descargar la información en el movil para que este disponible donde no haya señal de internet;</summary>
+<summary><strong>CAMPAMENTO</strong>, que nos permite descargar la información en el móvil para que esté disponible donde no haya señal de internet;</summary>
 
 ---
 
-Cuando presionamos el botón campamento, la aplicación sincronizara su información en su dispositivo móvil almacenandola para que este disponible donde no tenga señal, sin embargo, es necesario que antes y despues de presionar el botón **Campamento** visite cada pestaña del panel para que se sincronice, porque no su dispositivo no descargará nada que no haya visto antes, finalmente no se confie y descargue sobretodo los PDF de autorizaciones para que con total seguridad los tenga almacenados en su dispositivo ya que siempre va a depender de la configuración que tenga para eliminar cache en su telefono.
+Cuando presionamos el botón Campamento, la aplicación sincronizará su información en su dispositivo móvil almacenándola para que esté disponible donde no tenga señal. Sin embargo, es necesario que antes y después de presionar el botón **Campamento** visite cada pestaña del panel para que se sincronice, porque su dispositivo no descargará nada que no haya visto antes. Finalmente, no se confíe y descargue sobre todo los PDF de autorizaciones para que con total seguridad los tenga almacenados en su dispositivo, ya que siempre va a depender de la configuración que tenga para eliminar caché en su teléfono.
 
 ![Sincronizar la aplicación en su dispositivo](./docs/manual/screenshots/021_sincronizar_camp_1.png)
 ![Sincronización completada](./docs/manual/screenshots/021_sincronizar_camp_2.png)
@@ -678,13 +678,13 @@ Cuando presionamos el botón campamento, la aplicación sincronizara su informac
 </details>
 
 <details>
-<summary><strong>ACTIVAR SEGURO SCOUT</strong>, que nos abre un asistente para completar digitalmente los formularios para el seguro, al menos la parte que debe completar el dirigente o guiadora y el apoderado, para la parte del médico debe descargar e imprimir el documento para que sea firmado, además mantiene siempre a la vista los formularios en blanco para imprimirlos y completarlos a mano totalmente.</summary>
+<summary><strong>ACTIVAR SEGURO SCOUT</strong>, que nos abre un asistente para completar digitalmente los formularios para el seguro, al menos la parte que debe completar el dirigente o guiadora y el apoderado; para la parte del médico debe descargar e imprimir el documento para que sea firmado, y además mantiene siempre a la vista los formularios en blanco para imprimirlos y completarlos a mano totalmente.</summary>
 
 ---
 
 El botón del **Seguro** nos permitirá hacer varias acciones independientes una de otra o todas juntas si así lo deseamos.
 
-Lo primero, en la parte superior en todo momento tendremos acceso a un articulo que explica ¿cómo se usa el seguro guia-scout de MAPFRE? Adicionalmente, en todo momento en la parte superior se pueden descargar los documentos en blanco, en formato pdf que pueden ser completados en línea o manualmente.
+Lo primero: en la parte superior en todo momento tendremos acceso a un artículo que explica *¿Cómo se usa el seguro guía-scout de MAPFRE?*. Adicionalmente, en todo momento en la parte superior se pueden descargar los documentos en blanco, en formato PDF, que pueden ser completados en línea o manualmente.
 
 ![Seguro Scout Descargar Documentos](./docs/manual/screenshots/021_seguro_1.png)
 
@@ -692,15 +692,15 @@ Si elegimos completarlo digitalmente, vamos a ir al cuadro de texto y colocaremo
 
 ![Ingresa el nombre o el RUT en el cuadro de texto](./docs/manual/screenshots/021_seguro_2.png)
 
-Esto nos mostrara la lista de usuarios en la aplicación que coincide con lo que escribiste.
+Esto nos mostrará la lista de usuarios en la aplicación que coincide con lo que escribiste.
 
-![Vea como aparecen los usuarios que coinciden con lo que busco](./docs/manual/screenshots/021_seguro_3.png)
+![Vea cómo aparecen los usuarios que coinciden con lo que buscó](./docs/manual/screenshots/021_seguro_3.png)
 
-Cuando seleccionamos el usuario en la aplicación puede presionar el botón siguiente para continuar al segundo paso.
+Cuando seleccionamos el usuario en la aplicación, puede presionar el botón Siguiente para continuar al segundo paso.
 
-![Continua con el asistente de ingreso para el Seguro](./docs/manual/screenshots/021_seguro_4.png)
+![Continúa con el asistente de ingreso para el Seguro](./docs/manual/screenshots/021_seguro_4.png)
 
-Los datos médicos que van a ir en los formularios se sacarán directamente del perfil del usuario, pero puede cambiar los datos que necesite, además tiene un botón para llamar directamente al teléfono registrado de la apoderada una vez modificada la información puede continuar con el botón siguiente.
+Los datos médicos que van a ir en los formularios se sacarán directamente del perfil del usuario, pero puede cambiar los datos que necesite; además tiene un botón para llamar directamente al teléfono registrado de la apoderada. Una vez modificada la información puede continuar con el botón Siguiente.
 
 ![Datos Precargados desde el perfil del NNJ](./docs/manual/screenshots/021_seguro_5.png)
 
@@ -710,17 +710,17 @@ En el siguiente paso del asistente, entregaremos los datos del accidente y coloc
 ![Datos del accidente](./docs/manual/screenshots/021_seguro_7.png)
 ![Datos del accidente](./docs/manual/screenshots/021_seguro_8.png)
 
-Los campos de testigos pueden autocompletar la información, si así le facilita la gestión, con cualquier usuario registrado, sólo debemos escribir el nombre o el R.U.T.
+Los campos de testigos pueden autocompletar la información, si así le facilita la gestión, con cualquier usuario registrado; solo debemos escribir el nombre o el R.U.T.
 
 ![Testigos autocompletados](./docs/manual/screenshots/021_seguro_7a.png)
 
-Toda la información completada antes sirve para completar dos formularios, la constancia de accidente y el formulario de accidente MAPFRE, este último de cualquier forma se debe descargar e imprimir ya que el médico debe completar información dentro del formulario y firmarlo. También podremos guardar la información del caso en la web para futuras referencias o poder reimprimir los formularios, sino guardamos los formularios no se podran reimprimir.
+Toda la información completada antes sirve para completar dos formularios: la constancia de accidente y el formulario de accidente MAPFRE. Este último de cualquier forma se debe descargar e imprimir, ya que el médico debe completar información dentro del formulario y firmarlo. También podremos guardar la información del caso en la web para futuras referencias o poder reimprimir los formularios; si no guardamos, los formularios no se podrán reimprimir.
 
 ![Descargar los Formularios](./docs/manual/screenshots/021_seguro_9.png)
 
-Debido a que los formularios se deben imprimir de todas formas para presentarlos ante el médico y ante la aseguradora, luego vamos a necesitar escanearlos o sacarles una foto para enviarlos a la AGSCH a la encargada del seguro, por ello en el siguiente paso podremos copiar la plantilla del email a cualquier correo y luego adjuntar los formularios escaneados para enviarselos, este paso por supuesto no quita la parte en que se tiene que ir a las oficinas de MAPFRE para cobrar el seguro, pero antes de ello la institución debe estar informada del hecho ya que es la AGSCH la asegurada contra accidentes personales.
+Debido a que los formularios se deben imprimir de todas formas para presentarlos ante el médico y ante la aseguradora, luego vamos a necesitar escanearlos o sacarles una foto para enviarlos a la AGSCh, a la encargada del seguro; por ello en el siguiente paso podremos copiar la plantilla del email a cualquier correo y luego adjuntar los formularios escaneados para enviárselos. Este paso por supuesto no quita la parte en que se tiene que ir a las oficinas de MAPFRE para cobrar el seguro, pero antes de ello la institución debe estar informada del hecho, ya que es la AGSCh la asegurada contra accidentes personales.
 
-![Enviar correo a la AGSCH](./docs/manual/screenshots/021_seguro_10.png)
+![Enviar correo a la AGSCh](./docs/manual/screenshots/021_seguro_10.png)
 
 ---
 
@@ -730,9 +730,9 @@ Debido a que los formularios se deben imprimir de todas formas para presentarlos
 
 ### 2.2. Vinculación de Apoderados y Pupilos
 
-Cualquier adulto registrado como guiadora, dirigente o apoderado puede vincular a sus pupilos, esto le permitirá hacer seguimiento de su progresión, evaluar sus objetivos educativos, firmar sus autorizaciones entre otras funciones.
+Cualquier adulto registrado como guiadora, dirigente o apoderado puede vincular a sus pupilos; esto le permitirá hacer seguimiento de su progresión, evaluar sus objetivos educativos y firmar sus autorizaciones, entre otras funciones.
 
-Lo recomendable es que la apoderada se registre primero en la aplicación y una vez que este registrada proceda a registrar a sus pupilos y pupilas, para ello contará con el botón **+ Agregar Nuevo** que abrira el registro de un nuevo usuario y una vez creado ese nuevo usuario quedara relacionado como pupila o pupilo del apoderado.
+Lo recomendable es que la apoderada se registre primero en la aplicación y, una vez que esté registrada, proceda a registrar a sus pupilos y pupilas; para ello contará con el botón **+ Agregar Nuevo**, que abrirá el registro de un nuevo usuario y, una vez creado ese nuevo usuario, quedará relacionado como pupila o pupilo del apoderado.
 
 ![Asistente de Registro](./docs/manual/screenshots/22_vincular_1.png)
 *[Ver Proceso de Registro](#15-registro-de-usuarios-nuevos)*
@@ -748,7 +748,7 @@ El registro inicial de un beneficiario se realiza a través de un asistente guia
 
 ---
 
-La Otra opción es que la o el NNJ se haya registrado antes por su cuenta, y en este caso deba vincular a su pupilo o pupila mediante el botón **Vincular Existente** para ello en la ventana que se abre podemos ingresar el nombre o el R.U.N. de la NNJ y luego presionamos en el botón **Vincular**
+La otra opción es que la o el NNJ se haya registrado antes por su cuenta, y en este caso deba vincular a su pupilo o pupila mediante el botón **Vincular Existente**; para ello, en la ventana que se abre podemos ingresar el nombre o el R.U.N. de la NNJ y luego presionamos en el botón **Vincular**.
 
 ![Vincular NNJ existente al apoderado](./docs/manual/screenshots/22_vincular_2.png)
 
@@ -769,15 +769,15 @@ La Otra opción es que la o el NNJ se haya registrado antes por su cuenta, y en 
 
 ## 3. Nómina de Unidad
 
-La pestaña **UNIDAD** tiene a todos los usuarios asignados a su unidad, en ella puede ver cada una de las fichas de las guiadoras, dirigentes y NNJ dentro de su unidad, cuando un usuario tiene reportado algún tema médico como un alergia en su cuadro se verá una alerta que dice **SALUD** con el fin de poder ver rápido esa información.
+La pestaña **UNIDAD** tiene a todos los usuarios asignados a su unidad; en ella puede ver cada una de las fichas de las guiadoras, dirigentes y NNJ dentro de su unidad. Cuando un usuario tiene reportado algún tema médico, como una alergia, en su cuadro se verá una alerta que dice **SALUD** con el fin de poder ver rápido esa información.
 
 ![Nómina de Unidad y Contacto](./docs/manual/screenshots/03_nomina_unidad_contacto.png)
 *Figura 3.1: Nómina de miembros de la unidad con estado activo/inactivo y teléfonos directos.*
 
-Sólo para usuarios con rol dirigente o guiadora, cuando estos crean su cuenta en la aplicación, debido a que tienen más privilegios de seguridad, su cuenta queda en estado **PENDIENTE** y cualquier otro dirigente o guiadora puede editar la cuenta y pasar su estado a **ACTIVO**
+Solo para usuarios con rol dirigente o guiadora, cuando estos crean su cuenta en la aplicación, debido a que tienen más privilegios de seguridad, su cuenta queda en estado **PENDIENTE** y cualquier otro dirigente o guiadora puede editar la cuenta y pasar su estado a **ACTIVO**.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Cuenta de Dirigente o Guiadora en Estado Pendiente](./docs/manual/screenshots/03_pendiente.png)
 ![Cuenta de Dirigente o Guiadora en Estado Pendiente](./docs/manual/screenshots/03_pendiente_1.png)
@@ -786,7 +786,7 @@ Sólo para usuarios con rol dirigente o guiadora, cuando estos crean su cuenta e
 
 ---
 
-Para cambiar el estado presionamos el botón **EDITAR** y luego ingresamos en la sección **ESTADO DE CUENTA** y lo cambiamos a **ACTIVO**, luego presionamos el botón **GUARDAR FICHA PERMANENTE** en la parte final de la edición de ficha.
+Para cambiar el estado presionamos el botón **EDITAR** y luego ingresamos en la sección **ESTADO DE CUENTA** y lo cambiamos a **ACTIVO**; luego presionamos el botón **GUARDAR FICHA PERMANENTE** en la parte final de la edición de ficha.
 
 ### 3.1. Nómina Activa vs. Miembros Inactivos
 
@@ -797,7 +797,7 @@ Para cambiar el estado presionamos el botón **EDITAR** y luego ingresamos en la
   3. Permite reactivarlo inmediatamente si regresa en futuros años.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Marcar Perfil como inactivo](./docs/manual/screenshots/031_inactivo_1.png)
 ![Marcar Perfil como inactivo](./docs/manual/screenshots/031_inactivo_2.png)
@@ -813,10 +813,10 @@ Para cambiar el estado presionamos el botón **EDITAR** y luego ingresamos en la
 
 ### 3.3. Descargar la Nómina de Unidad
 
-Dentro de las funciones de la pestaña **UNIDAD** existe un botón para **Descargar Excel** de la nomina completa de integrantes para tenerlo a mano en caso de ser necesario y no tener acceso a una conexión de internet.
+Dentro de las funciones de la pestaña **UNIDAD** existe un botón para **Descargar Excel** de la nómina completa de integrantes para tenerlo a mano en caso de ser necesario y no tener acceso a una conexión de internet.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Descargar Nómina de Unidad](./docs/manual/screenshots/033_nomina.png)
 
@@ -826,10 +826,10 @@ Dentro de las funciones de la pestaña **UNIDAD** existe un botón para **Descar
 
 ### 3.4. Ver Autorizaciones Firmadas
 
-En la pestaña de **UNIDAD** podemos ver de forma rápida las autorizaciones firmadas, en el selector de la derecha de nombre **CONTROL DE AUTORIZACIONES** podemos seleccionar una salida o campamento de la lista e inmediatamente los usuarios que hayan completado su autorización apareceran con una barra de color verde a la izquierda de su nombre.
+En la pestaña de **UNIDAD** podemos ver de forma rápida las autorizaciones firmadas: en el selector de la derecha de nombre **CONTROL DE AUTORIZACIONES** podemos seleccionar una salida o campamento de la lista e inmediatamente los usuarios que hayan completado su autorización aparecerán con una barra de color verde a la izquierda de su nombre.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>035_salidas_autorizaciones_1
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Descargar Nómina de Unidad](./docs/manual/screenshots/034_verificar_autorizaciones.png)
 
@@ -839,10 +839,10 @@ En la pestaña de **UNIDAD** podemos ver de forma rápida las autorizaciones fir
 
 ### 3.5. Historial de Autorizaciones
 
-Existe una subpestaña para ver las autorizaciones historicas firmadas por cada NNJ, clic en **SALIDAS Y AUTORIZACIONES** acá podremos ver todas las autorizaciones ordenadas por salida que firmo cada NNJ, además podemos bajar la nomina con los datos de los que firmaron la autorización en formato Excel
+Existe una subpestaña para ver las autorizaciones históricas firmadas por cada NNJ: clic en **SALIDAS Y AUTORIZACIONES**. Acá podremos ver todas las autorizaciones ordenadas por salida que firmó cada NNJ; además podemos bajar la nómina con los datos de los que firmaron la autorización en formato Excel.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Salidas y Autorizaciones](./docs/manual/screenshots/035_salidas_autorizaciones_1.png)
 ![Autorización de Ejemplo](./docs/manual/screenshots/035_autorizacion.png)
@@ -853,14 +853,14 @@ Existe una subpestaña para ver las autorizaciones historicas firmadas por cada 
 
 ## 4. Miembros - Listado del Grupo
 
-La pestaña **MIEMBROS** contiene la lista de todos los usuarios registrados en la aplicación, los cuadros en colores son NNJ o Adultos que estan asignados a una unidad, mientras que los cuadros que no tienen color especifico son para apoderadas y apoderados.
+La pestaña **MIEMBROS** contiene la lista de todos los usuarios registrados en la aplicación: los cuadros en colores son NNJ o Adultos que están asignados a una unidad, mientras que los cuadros que no tienen color específico son para apoderadas y apoderados.
 
-En esta pestaña se puede descargar un excel con la nomina de todos los usuarios activos, al descargarlo se excluye a los apoderados.
+En esta pestaña se puede descargar un Excel con la nómina de todos los usuarios activos; al descargarlo se excluye a los apoderados.
 
 Cuando la lista de usuarios es muy extensa se puede usar el buscador e ingresar el nombre o el R.U.N. para buscar a la usuaria o usuario.
 
 <details>
-<summary><strong>Ver imagenes de referencia</strong></summary>
+<summary><strong>Ver imágenes de referencia</strong></summary>
 
 ![Pestaña Grupo](./docs/manual/screenshots/04_miembros.png)
 
@@ -870,7 +870,7 @@ Cuando la lista de usuarios es muy extensa se puede usar el buscador e ingresar 
 
 ## 5. Sistema de Actas y Gobernanza
 
-La pestaña de actas permite mantener registro de todas las actas de reuniones, desde las asambleas de unidad hasta los consejos de grupo, pasando por reuniones de comite, de equipo de unidad, reuniones de staff y además tiene diferentes niveles de confidencialidad para las reuniones, permite asignar responsabilidades a tareas concretas con fechas de ejecución, e incluye la firma de las actas por parte de los asistentes.
+La pestaña de actas permite mantener registro de todas las actas de reuniones, desde las asambleas de unidad hasta los consejos de grupo, pasando por reuniones de comité, de equipo de unidad y reuniones de staff; además tiene diferentes niveles de confidencialidad para las reuniones, permite asignar responsabilidades a tareas concretas con fechas de ejecución e incluye la firma de las actas por parte de los asistentes.
 
 ![Gestión de Actas y Acuerdos](./docs/manual/screenshots/05_actas_gobernanza.png)
 *Figura 5.1: Panel de actas con estados de confidencialidad, puntos de tabla y acuerdos.*
@@ -911,7 +911,7 @@ El módulo de actas formaliza la toma de decisiones institucionales, consejos de
 
 ### 5.4. Crear un Acta
 
-Para crear una nueva acta sólo debemos hacer clic en el botón **+ Nueva Acta**
+Para crear una nueva acta solo debemos hacer clic en el botón **+ Nueva Acta**.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -924,7 +924,7 @@ Para crear una nueva acta sólo debemos hacer clic en el botón **+ Nueva Acta**
 
 #### 5.4.1. Clasificación del Acta
 
-Al abrirse la ventana para la creación del acta tendremos arriba a la izquierda primero la clasificación del Acta, donde podremos seleccionar que **[tipo de reunión](#51-tipos-de-actas-y-roles-de-reunión)** es, la **fecha** en que se hizo, la **[confidencialidad](#52-los-4-niveles-de-confidencialidad)** de la reunión y un **resumen** sobre lo que trato la reunión.
+Al abrirse la ventana para la creación del acta tendremos arriba a la izquierda primero la clasificación del Acta, donde podremos seleccionar qué **[tipo de reunión](#51-tipos-de-actas-y-roles-de-reunión)** es, la **fecha** en que se hizo, la **[confidencialidad](#52-los-4-niveles-de-confidencialidad)** de la reunión y un **resumen** sobre lo que trató la reunión.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -937,9 +937,9 @@ Al abrirse la ventana para la creación del acta tendremos arriba a la izquierda
 
 #### 5.4.2. Asistentes a la reunión
 
-A la derecha se encuentra la lista de asistentes, donde se puede indicar el [rol](#51-tipos-de-actas-y-roles-de-reunión) de cada uno de los asistentes e invitados, si estuvo o no presente, si su ausencia fue justificada debidamente o si participo de forma remota, tambien podremos agregar invitados a cualquiera de las usuarias y usuarios que tengan un cuenta en la aplicación.
+A la derecha se encuentra la lista de asistentes, donde se puede indicar el [rol](#51-tipos-de-actas-y-roles-de-reunión) de cada uno de los asistentes e invitados, si estuvo o no presente, si su ausencia fue justificada debidamente o si participó de forma remota; también podremos agregar como invitados a cualquiera de las usuarias y usuarios que tengan una cuenta en la aplicación.
 
-En general, la aplicación discriminará por rol a las personas que carga automaticamente a la lista de asistentes, por ejemplo, para un consejo de unidad colocará a todos las NNJ, Guiadoras y Dirigentes de la Unidad de la persona que esta creando el acta, mientras que para una reunión de apoderados cargará a todos y todas las y los usuarios y usuarias que tengan el rol de apoderados, etc.
+En general, la aplicación discriminará por rol a las personas que carga automáticamente a la lista de asistentes; por ejemplo, para un consejo de unidad colocará a todas las y los NNJ, Guiadoras y Dirigentes de la Unidad de la persona que está creando el acta, mientras que para una reunión de apoderados cargará a todas y todos los usuarios que tengan el rol de apoderados, etc.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -952,9 +952,9 @@ En general, la aplicación discriminará por rol a las personas que carga automa
 
 #### 5.4.3. Tabla de la reunión
 
-En la parte central del acta esta la Tabla, cada elemento de la tabla se compone de un **TITULO o TEMA**, una **DESCRIPCIÓN**, las **CONCLUSIONES O DECISIONES** del tema, un **tiempo estimado de duración** que se colocará cuando se planifica la reunión, y un **tiempo real de duración** que se colocará cuando se termine de discutir el tema en la reunión, este último elemento esta destinado a ir optimizando y mejorando la calidad de las reuniones con el tiempo.
+En la parte central del acta está la Tabla: cada elemento de la tabla se compone de un **TÍTULO o TEMA**, una **DESCRIPCIÓN**, las **CONCLUSIONES O DECISIONES** del tema, un **tiempo estimado de duración** que se colocará cuando se planifica la reunión y un **tiempo real de duración** que se colocará cuando se termine de discutir el tema en la reunión; este último elemento está destinado a ir optimizando y mejorando la calidad de las reuniones con el tiempo.
 
-Finalmente, podremos agregar o quitar todos los temas que queramos en la reunión, por ejemplo ex post, podemos desglosar los varios en diferentes temás, es importante señalar de antemano que cualquier edición posterior sólo la podran hacer los usuarios que tengan asignado el [rol](#51-tipos-de-actas-y-roles-de-reunión) de *propietario* o *tomador de notas*, el resto sólo podra leer y firmar el acta.
+Finalmente, podremos agregar o quitar todos los temas que queramos en la reunión; por ejemplo, ex post podemos desglosar los varios en diferentes temas. Es importante señalar de antemano que cualquier edición posterior solo la podrán hacer los usuarios que tengan asignado el [rol](#51-tipos-de-actas-y-roles-de-reunión) de *propietario* o *tomador de notas*; el resto solo podrá leer y firmar el acta.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -967,7 +967,7 @@ Finalmente, podremos agregar o quitar todos los temas que queramos en la reunió
 
 #### 5.4.4. Acuerdos y Tareas
 
-Posterior a la tabla tenemos los acuerdos y tareas, que son para actos concretos y tangibles, por ejemplo, la reunión llevo a tomar la decisión de hacer un bingo para financiar un campamento o salida, o se decidio hacer una actividad grupal en X fecha; por ello asignamos la tarea con un nombre o indicando **¿Qué se hará?** la describimos o damos el **Detalle de la tarea**, se la asignamos a un **Responsable** que puede ser cualquiera de los usuarios registrados en la aplicación, le damos un **Plazo** o fecha limite para realizar la tarea y asignamos una **Prioridad**, finalmente si el acuerdo o tarea es una **actividad grupal** marcamos la casilla para que de esta manera quede automaticamente tomada la fecha en los calendarios y ciclos de todas las unidades del grupo.
+Posterior a la tabla tenemos los acuerdos y tareas, que son para actos concretos y tangibles; por ejemplo, la reunión llevó a tomar la decisión de hacer un bingo para financiar un campamento o salida, o se decidió hacer una actividad grupal en X fecha. Por ello asignamos la tarea con un nombre o indicando **¿Qué se hará?**, la describimos o damos el **Detalle de la tarea**, se la asignamos a un **Responsable** que puede ser cualquiera de los usuarios registrados en la aplicación, le damos un **Plazo** o fecha límite para realizar la tarea y asignamos una **Prioridad**; finalmente, si el acuerdo o tarea es una **actividad grupal**, marcamos la casilla para que de esta manera quede automáticamente tomada la fecha en los calendarios y ciclos de todas las unidades del grupo.
 
 Podemos agregar o quitar todos los acuerdos o tareas que estimemos necesarios en cada reunión.
 
@@ -982,7 +982,7 @@ Podemos agregar o quitar todos los acuerdos o tareas que estimemos necesarios en
 
 #### 5.4.5. Cierre y Observaciones finales
 
-Al final del acta podremos establecer en caso de estimarse necesario la fecha de la **próxima reunión** y algunas **observaciones finales** o comentarios sobre la reunión, sobre como poder mejorar la velocidad o dinamismo de la reunión, etc. para guardar todo simplemente presionamos el botón **Guardar Acta** y el acta quedara almacenada y será visible por los usuarios de acuerdo a la configuración en la [clasificación](#541-clasificación-del-acta) y a los [asistentes](#542-asistentes-a-la-reunión) que registro.
+Al final del acta podremos establecer, en caso de estimarse necesario, la fecha de la **próxima reunión** y algunas **observaciones finales** o comentarios sobre la reunión, sobre cómo poder mejorar la velocidad o dinamismo de la reunión, etc. Para guardar todo simplemente presionamos el botón **Guardar Acta** y el acta quedará almacenada y será visible por los usuarios de acuerdo con la configuración en la [clasificación](#541-clasificación-del-acta) y a los [asistentes](#542-asistentes-a-la-reunión) que registró.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -995,7 +995,7 @@ Al final del acta podremos establecer en caso de estimarse necesario la fecha de
 
 #### 5.4.6. Firmar Actas y Visualizarlas
 
-Para validar que los asistentes leyeron el acta realizada esta el botón **✍️ Firmar**, para ver el acta puede presionar el botón **📂 Abrir** lo que desplegara todo el detalle del acta, el botón **✏️** sólo lo veran aquellos asignados como *Owner* o como *Tomador de Notas* en la lista de asistentes.
+Para validar que los asistentes leyeron el acta realizada está el botón **✍️ Firmar**; para ver el acta puede presionar el botón **📂 Abrir**, lo que desplegará todo el detalle del acta; el botón **✏️** solo lo verán aquellos asignados como *Owner* o como *Tomador de Notas* en la lista de asistentes.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1009,9 +1009,9 @@ Para validar que los asistentes leyeron el acta realizada esta el botón **✍�
 
 ### 5.5. Acuerdos y Compromisos
 
-Los acuerdos y compromisos pueden generar tareas con responsables concretos y fechas concretas para su cumplimiento, eso que se genera durante la reunión luego se puede concretar con evidencias dentro de la misma acta de reunión, para ello vamos a **📂 Abrir** el acta y nos desplazaremos a la sección "**Acuerdos y Compromisos**" si una de las tareas tiene asignado un responsable ese responsable puede dejar evidencia y cambiar el estado de la tarea.
+Los acuerdos y compromisos pueden generar tareas con responsables concretos y fechas concretas para su cumplimiento; eso que se genera durante la reunión luego se puede concretar con evidencias dentro de la misma acta de reunión. Para ello vamos a **📂 Abrir** el acta y nos desplazaremos a la sección "**Acuerdos y Compromisos**": si una de las tareas tiene asignado un responsable, ese responsable puede dejar evidencia y cambiar el estado de la tarea.
 
-Clic en el botón **📝 Actualizar Estado / Entregar Evidencia** en la sección **Estado de la Tarea** podremos cambiar el estado entre las opciones: *Abierta*, *En Progreso*, *Cumplida* y *Cancelada*. En la sección **Evidencia / Respaldo (URL o Detalle)** podremos colocar un enlace a alguna nube o URL donde podemos dejar la evidencia (*Recuerde configurar ese enlace como visible para cualquiera que tenga el enlace*)
+Clic en el botón **📝 Actualizar Estado / Entregar Evidencia**: en la sección **Estado de la Tarea** podremos cambiar el estado entre las opciones *Abierta*, *En Progreso*, *Cumplida* y *Cancelada*. En la sección **Evidencia / Respaldo (URL o Detalle)** podremos colocar un enlace a alguna nube o URL donde podemos dejar la evidencia (*Recuerde configurar ese enlace como visible para cualquiera que tenga el enlace*).
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1026,7 +1026,7 @@ Clic en el botón **📝 Actualizar Estado / Entregar Evidencia** en la sección
 
 ### 5.6. Eliminar Actas
 
-*¿Se pueden eliminar las actas?* la respuestas para la mayoria de los usuarios es **NO** pero si existe una forma de eliminarlas en caso de algún error, el administrador del sitio puede eliminar un acta, esto esta pensado sólo para casos concretos donde corresponda que se tenga que eliminar, por lo mismo sólo el administrador puede borrar un acta, y por lo mismo se recomienda que sólo un usuario tenga asignado el rol de administrador.
+*¿Se pueden eliminar las actas?* La respuesta para la mayoría de los usuarios es **NO**, pero sí existe una forma de eliminarlas en caso de algún error: el administrador del sitio puede eliminar un acta. Esto está pensado solo para casos concretos donde corresponda que se tenga que eliminar; por lo mismo solo el administrador puede borrar un acta, y por lo mismo se recomienda que solo un usuario tenga asignado el rol de administrador.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1041,7 +1041,7 @@ Clic en el botón **📝 Actualizar Estado / Entregar Evidencia** en la sección
 
 ## 6. Tesorería y Libro Financiero Digital
 
-El sistema de tesorería esta diseñado usando como referencia el libro de control financiero institucional de la AGSCH y contiene las mismas funciones y otras adicionales que le pueden ser util a su grupo, la sub-pestaña **Libro** permite registrar todos lo movimientos financieros del grupo, ingresos y egresos, adjuntar comprobantes para que queden almacenados.
+El sistema de tesorería está diseñado usando como referencia el libro de control financiero institucional de la AGSCh y contiene las mismas funciones y otras adicionales que le pueden ser útiles a su grupo. La sub-pestaña **Libro** permite registrar todos los movimientos financieros del grupo, ingresos y egresos, y adjuntar comprobantes para que queden almacenados.
 
 ![Panel de Tesorería y Balance](./docs/manual/screenshots/06_tesoreria_general.png)
 
@@ -1057,7 +1057,7 @@ La sub-pestaña **Rendiciones** nos permitirá generar rendiciones del año o de
 
 ---
 
-La última sub-pestaña **Recaudaciones** es para esos momentos donde se junta el dinero de pagos de campamentos o de eventos concretos, para llevar la cuenta de quien ha pagado y tener los comprobantes de esos pagos en un lugar centralizado, es por su funcionamiento que esta dividida por unidades o por grupo ya que muchas veces es sólo una unidad la que hace una recaudación para algo concreto.
+La última sub-pestaña **Recaudaciones** es para esos momentos donde se junta el dinero de pagos de campamentos o de eventos concretos, para llevar la cuenta de quién ha pagado y tener los comprobantes de esos pagos en un lugar centralizado; es por su funcionamiento que está dividida por unidades o por grupo, ya que muchas veces es solo una unidad la que hace una recaudación para algo concreto.
 
 ![Panel de Recaudaciones](./docs/manual/screenshots/06_recaudaciones.png)
 
@@ -1067,15 +1067,15 @@ La última sub-pestaña **Recaudaciones** es para esos momentos donde se junta e
 
 ### 6.1. Libro de Control Financiero
 
-Primero revisemos el funcionamiento del Libro de Control Financiero. 
+Primero revisemos el funcionamiento del Libro de Control Financiero.
 
-En la sub-pestaña **LIBRO** veremos el **Saldo Anterior** lo que viene de la suma de ingresos y egresos anteriores, los **Ingresos Mes** todo lo que se ha ingresado en el registro durante el mes o periodo seleccionado, los **Egresos Mes** todo lo que ha salido por gastos y compras durante el periodo seleccionado, y el **Saldo Final** lo que queda de juntar Ingresos y Egresos en el periodo seleccionado.
+En la sub-pestaña **LIBRO** veremos el **Saldo Anterior** (lo que viene de la suma de ingresos y egresos anteriores), los **Ingresos Mes** (todo lo que se ha ingresado en el registro durante el mes o periodo seleccionado), los **Egresos Mes** (todo lo que ha salido por gastos y compras durante el periodo seleccionado) y el **Saldo Final** (lo que queda de juntar Ingresos y Egresos en el periodo seleccionado).
 
 ![Libro de Control Financiero Números Totales](./docs/manual/screenshots/061_saldos.png)
 
-Más abajo veremos la sección de filtros, donde podremos filtrar por **Año**, **Mes** y **Unidades**, por defecto siempre nos mostrara el mes en el que se ingresa y a todo el grupo.
+Más abajo veremos la sección de filtros, donde podremos filtrar por **Año**, **Mes** y **Unidades**; por defecto siempre nos mostrará el mes en el que se ingresa y a todo el grupo.
 
-![Libro de Control Financiero Filtros de Busqueda](./docs/manual/screenshots/061_filtros.png)
+![Libro de Control Financiero Filtros de Búsqueda](./docs/manual/screenshots/061_filtros.png)
 
 Todos los movimientos se imputan estrictamente a uno de los 6 ítems oficiales:
 1. **Administrativo**: Gastos de oficina, papelería, internet de sede, artículos de aseo.
@@ -1087,15 +1087,15 @@ Todos los movimientos se imputan estrictamente a uno de los 6 ítems oficiales:
 
 #### 6.1.1. Emitir Vale Por
 
-El Vale por es un documento que nos permite registrar algunos tipos de gastos menores, lo que se conoce como gastos de caja chica, un vale por en ningún caso deberia superar un monto total de $20.000.- y nos puede servir, por ejemplo, para detallar gastos como compra de pan, pago de pasajes en transporte urbano, compras de cosas pequeñas en las que se puede haber perdido la boleta, etc.
+El Vale Por es un documento que nos permite registrar algunos tipos de gastos menores, lo que se conoce como gastos de caja chica; un vale por en ningún caso debería superar un monto total de $20.000.- y nos puede servir, por ejemplo, para detallar gastos como compra de pan, pago de pasajes en transporte urbano, compras de cosas pequeñas en las que se puede haber perdido la boleta, etc.
 
-La aplicación permite emitir un Vale por generando un documento archivable con un número de documento que puede ser asociado a los gastos dentro de las cuentas del grupo, para ello hacemos clic en **🖨️ EMITIR VALE POR**.
+La aplicación permite emitir un Vale Por generando un documento archivable con un número de documento que puede ser asociado a los gastos dentro de las cuentas del grupo; para ello hacemos clic en **🖨️ EMITIR VALE POR**.
 
-En la ventana que se despliega completamos la información que nos solicita, lo primero es a quien se pago o quien lo pago si es un ingreso **PAGADO A** o **RECIBIDO DE**, acá podemos poner le nombre de la persona o institución, ejemplo, Dueño del lugar de campamento. Lo siguiente es la **FECHA** en que se pago o se recibio el pago; La **FORMA DE PAGO** que puede ser *efectivo*, *transferencia*, *deposito* o *documento*; el **NÚMERO DE TRANSACCIÓN o DOCUMENTO**, este valor es opcional pero por ejemplo, se puede utilizar para indicar el número de documento de una transferencia.
+En la ventana que se despliega completamos la información que nos solicita: lo primero es a quién se pagó o quién lo pagó si es un ingreso (**PAGADO A** o **RECIBIDO DE**), acá podemos poner el nombre de la persona o institución, ejemplo: Dueño del lugar de campamento. Lo siguiente es la **FECHA** en que se pagó o se recibió el pago; la **FORMA DE PAGO**, que puede ser *efectivo*, *transferencia*, *depósito* o *documento*; el **NÚMERO DE TRANSACCIÓN o DOCUMENTO**, este valor es opcional pero, por ejemplo, se puede utilizar para indicar el número de documento de una transferencia.
 
-**REGISTRADO POR** este campo es invariable y siempre indicara el usuario que lo esta generando, **UNIDAD ASOCIADA** se ocupa netamente para saber a que unidad asociar el gasto o el ingreso, es importante porque cuando usamos los filtros que veremos más adelante esto será clave.
+**REGISTRADO POR**: este campo es invariable y siempre indicará el usuario que lo está generando; **UNIDAD ASOCIADA** se ocupa netamente para saber a qué unidad asociar el gasto o el ingreso, es importante porque cuando usamos los filtros que veremos más adelante esto será clave.
 
-Finalmente tenemos el **detalle del comprobante** que tiene 4 elementos, los podemos usar todos o sólo uno para detallar los gastos o ingresos en ese vale, el elemento más clave además del monto es el que se llama **ITEM** aquí se contiene la clasificación que utiliza la AGSCh para los gastos e ingresos por lo que es vital leerlos y clasificar el elemento donde corresponde, luego se encuentra la **DESCRIPCIÓN DEL CONCEPTO** aquí simplemente detallamos en que se gasto, por ejemplo, "Pan del día XX-XX-XXX"; a continuación tenemos el **MONTO** en pesos y escrito con números para que la aplicación lo pueda sumar o restar.
+Finalmente tenemos el **detalle del comprobante**, que tiene 4 elementos (los podemos usar todos o solo uno para detallar los gastos o ingresos en ese vale): el elemento más clave además del monto es el que se llama **ÍTEM**, aquí se contiene la clasificación que utiliza la AGSCh para los gastos e ingresos por lo que es vital leerlos y clasificar el elemento donde corresponde; luego se encuentra la **DESCRIPCIÓN DEL CONCEPTO**, aquí simplemente detallamos en qué se gastó, por ejemplo, "Pan del día XX-XX-XXXX"; a continuación tenemos el **MONTO** en pesos y escrito con números para que la aplicación lo pueda sumar o restar.
 
 Finalmente presionamos el botón **🖨️ EMITIR VALE POR**.
 
@@ -1108,12 +1108,12 @@ Finalmente presionamos el botón **🖨️ EMITIR VALE POR**.
 
 ---
 
-Para ver el vale por hacemos clic en el icono del Documento **📄**
+Para ver el vale por hacemos clic en el ícono del Documento **📄**.
 
 ![Ver el Vale por](./docs/manual/screenshots/0611_vale_por_3.png)
 ![Vale por](./docs/manual/screenshots/0611_vale_por_4.png)
 
-**¿Se pueden Eliminar o Editar los Vales Por?** sólo los pueden editar o eliminar, el administrador del sitio, la persona que lo generó y/o la tesorera o tesorero del grupo. Para editarlo o eliminarlo *pasamos el mouse sobre la fila* que tiene el vale y presionamos sobre el botón que corresponda **✏️** para editar o **🗑️** para eliminar.
+**¿Se pueden Eliminar o Editar los Vales Por?** Solo los pueden editar o eliminar el administrador del sitio, la persona que lo generó y/o la tesorera o tesorero del grupo. Para editarlo o eliminarlo *pasamos el mouse sobre la fila* que tiene el vale y presionamos sobre el botón que corresponda: **✏️** para editar o **🗑️** para eliminar.
 
 ![Editar o Eliminar el Vale por](./docs/manual/screenshots/0611_vale_por_5.png)
 
@@ -1123,31 +1123,31 @@ Para ver el vale por hacemos clic en el icono del Documento **📄**
 
 #### 6.1.2. Registrar Movimiento
 
-La aplicación no hace magia, requiere que se le provea de información como suministro para que sea visible y transparente para todos, en el caso de la tesoreria necesitamos indicar cada ingreso y egreso que se haga en las arcas del grupo para que se mantenga al día, si por ejemplo, realizamos una visita para evaluar un lugar de campamento debemos rendir cada gasto generado con las respectivas boletas y/o facturas de esos gastos.
+La aplicación no hace magia, requiere que se le provea de información como suministro para que sea visible y transparente para todos. En el caso de la tesorería necesitamos indicar cada ingreso y egreso que se haga en las arcas del grupo para que se mantenga al día; si, por ejemplo, realizamos una visita para evaluar un lugar de campamento debemos rendir cada gasto generado con las respectivas boletas y/o facturas de esos gastos.
 
-Veamos cómo registrar un movimiento, primero hacemos clic en el botón **Registrar Movimiento** esto abrira una ventana donde podremos dar el detalle.
+Veamos cómo registrar un movimiento: primero hacemos clic en el botón **Registrar Movimiento**, esto abrirá una ventana donde podremos dar el detalle.
 
-Primero la **FECHA** indicando el día, mes y año, todo indicado con números.
+Primero la **FECHA**, indicando el día, mes y año, todo indicado con números.
 
-Despúes indicamos el **Tipo de Documento** explicaremos las opciones acá: 
+Después indicamos el **Tipo de Documento**; explicaremos las opciones acá:
 - *Ingreso*, para todas esas oportunidades donde se ingresa dinero pero no hay una boleta o factura de la mano;
-- *Egreso*, para esos gastos donde por alguna razón extraordinaria y que no deberia superar los $20.000.- no hay una boleta o factura que acompañe el gasto, por ejemplo, cuando compramos pan en el lugar de campamento y la persona no tiene boletas ya que es un acuerdo de palabra entre las partes, **¡IMPORTANTE!** ESTO SE DEBE ACOMPAÑAR DE UN VALE POR; 
-- *Boleta*, para los gastos que llevan una boleta; 
+- *Egreso*, para esos gastos donde por alguna razón extraordinaria y que no debería superar los $20.000.- no hay una boleta o factura que acompañe el gasto, por ejemplo, cuando compramos pan en el lugar de campamento y la persona no tiene boletas ya que es un acuerdo de palabra entre las partes. **¡IMPORTANTE!** ESTO SE DEBE ACOMPAÑAR DE UN VALE POR;
+- *Boleta*, para los gastos que llevan una boleta;
 - *Factura*, para los gastos que implican una factura;
 
-**Número de Comprobante / boleta** aquí colocaremos el número de boleta, factura o transferencia que aparece en el comprobante, todo comprobante estará numerado por razones fiscales, si esta usando la función **EMITIR VALE POR** no es necesario volver a ingresar el valor o monto ya que el mismo fue incorporado en la contabilidad al momento de generarlo.
+**Número de Comprobante / boleta**: aquí colocaremos el número de boleta, factura o transferencia que aparece en el comprobante. Todo comprobante estará numerado por razones fiscales; si está usando la función **EMITIR VALE POR** no es necesario volver a ingresar el valor o monto, ya que el mismo fue incorporado en la contabilidad al momento de generarlo.
 
-**Ítem Presupuestario (Glosario)** esta es la clasificación institucional de la AGSCh para el movimiento dentro de la contabilidad, debe escoger uno adecuado a la razón por la que se hizo el movimiento de dinero.
+**Ítem Presupuestario (Glosario)**: esta es la clasificación institucional de la AGSCh para el movimiento dentro de la contabilidad; debe escoger uno adecuado a la razón por la que se hizo el movimiento de dinero.
 
-**Descripción Detallada** aquí debemos ser minusiosos y detallar lo más posible la razón del movimiento econommico en la tesoreria del grupo, esto evitara futuras confusiones cuando se haga la comisión revisora de cuentas.
+**Descripción Detallada**: aquí debemos ser minuciosos y detallar lo más posible la razón del movimiento económico en la tesorería del grupo; esto evitará futuras confusiones cuando se haga la comisión revisora de cuentas.
 
-**Ingreso** o **Egreso** estan en cuadros separados para evitar confusiones de signos positivos o negativos, la aplicación impide que se ingresen ambos en el mismo movimiento de esta manera mantenemos movimientos con menos errores humanos.
+**Ingreso** o **Egreso** están en cuadros separados para evitar confusiones de signos positivos o negativos; la aplicación impide que se ingresen ambos en el mismo movimiento, de esta manera mantenemos movimientos con menos errores humanos.
 
-**Asignación de Unidad** tiene la finalidad de ayudar posteriormente al filtrado de movimientos de acuerdo a la unidad o si afecta a todo el grupo, es necesario que seleccione una de las opciones.
+**Asignación de Unidad** tiene la finalidad de ayudar posteriormente al filtrado de movimientos de acuerdo a la unidad o si afecta a todo el grupo; es necesario que seleccione una de las opciones.
 
-**Documento de Respaldo (Boleta/Factura)** aunque se explica por si mismo es una de las piezas más importantes, acá adjuntamos la foto de la boleta o documento de evidencia del gasto o ingreso.
+**Documento de Respaldo (Boleta/Factura)**: aunque se explica por sí mismo, es una de las piezas más importantes; acá adjuntamos la foto de la boleta o documento de evidencia del gasto o ingreso.
 
-Finalmente para almacenar el movimiento financiero presionamos el botón 
+Finalmente, para almacenar el movimiento financiero presionamos el botón correspondiente.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1160,7 +1160,7 @@ Finalmente para almacenar el movimiento financiero presionamos el botón
 
 ---
 
-Una vez que hayamos registrado el movimiento este se reflejará en el desglose del sistema y podremos ver la boleta o factura presionando en el botón de documento **📄**, de la misma manera el usuario que ingreso el movimiento, el o la tesorera y el usuario con permisos de administrador podrán editar **✏️** o eliminar **🗑️** el movimiento financiero de la aplicación.
+Una vez que hayamos registrado el movimiento, este se reflejará en el desglose del sistema y podremos ver la boleta o factura presionando en el botón de documento **📄**; de la misma manera, el usuario que ingresó el movimiento, el o la tesorera y el usuario con permisos de administrador podrán editar **✏️** o eliminar **🗑️** el movimiento financiero de la aplicación.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1171,7 +1171,7 @@ Una vez que hayamos registrado el movimiento este se reflejará en el desglose d
 
 </details>
 
-De esta forma, ingresando la información tendremos un libro de control financiero fácil de ver y de filtrar por unidad, por grupo o incluyendolo todo, con los comprobantes a mano para poder hacer facilmente las rendiciones.
+De esta forma, ingresando la información tendremos un libro de control financiero fácil de ver y de filtrar por unidad, por grupo o incluyéndolo todo, con los comprobantes a mano para poder hacer fácilmente las rendiciones.
 
 ![Flujo de Movimientos](./docs/manual/screenshots/0612_movimiento_6.png)
 
@@ -1181,18 +1181,18 @@ De esta forma, ingresando la información tendremos un libro de control financie
 
 Las rendiciones consolidan el total gastado contra los fondos entregados, calculando automáticamente el saldo a reintegrar o reembolsar. Pero además sirven para poder entregar la información del estado de cuentas totales para las y los apoderados, y al distrito cuando es solicitado.
 
-Para las rendiciones es necesario comprender la separación de unidades, si una unidad tiene gastos e ingresos esos datos no van a ser incluidos en el **calculo del balance anual** ya que ese botón es para los gastos de grupo, por lo que no se pueden incluir los gastos e ingresos de unidad. Para rendir cuentas anuales al Distrito o a los y las apoderadas el grupo debe consolidar todo (los movimientos generales del grupo más los de todas sus unidades). Esto es intencional para mantener las cuentas de las unidades separadas de las del grupo, por lo que debes considerar que los ingresos y egresos de unidad son eso de las unidades y si la unidad quiere entregar fondos al grupo debes generar ese movimiento dentro de la aplicación, es decir, un movimiento de egreso desde la unidad indicando que se traspasa de la unidad al grupo y otro movimiento de ingreso para ingresarlas al grupo.
+Para las rendiciones es necesario comprender la separación de unidades: si una unidad tiene gastos e ingresos, esos datos no van a ser incluidos en el **cálculo del balance anual**, ya que ese botón es para los gastos de grupo, por lo que no se pueden incluir los gastos e ingresos de unidad. Para rendir cuentas anuales al Distrito o a los y las apoderadas el grupo debe consolidar todo (los movimientos generales del grupo más los de todas sus unidades). Esto es intencional para mantener las cuentas de las unidades separadas de las del grupo, por lo que debes considerar que los ingresos y egresos de unidad son eso, de las unidades, y si la unidad quiere entregar fondos al grupo debes generar ese movimiento dentro de la aplicación, es decir, un movimiento de egreso desde la unidad indicando que se traspasa de la unidad al grupo y otro movimiento de ingreso para ingresarlos al grupo.
 
-Para generar una rendición vamos a hacer clic en el botón **➕ Nueva Rendición** y completaremos los datos en el formulario: 
+Para generar una rendición vamos a hacer clic en el botón **➕ Nueva Rendición** y completaremos los datos en el formulario:
 
-- primero el nombre de quien rinde el **Responsable**, la aplicación normalmente pondra ahí el nombre del usuario que presiono el botón pero se puede editar;
-- el **Cargo** donde la aplicación pondra el rol (guiadora, dirigente, apoderado, presidente, secretaria, etc);
+- primero el nombre de quien rinde, el **Responsable**: la aplicación normalmente pondrá ahí el nombre del usuario que presionó el botón, pero se puede editar;
+- el **Cargo**, donde la aplicación pondrá el rol (guiadora, dirigente, apoderado, presidente, secretaria, etc.);
 - la **Fecha Reporte**;
-- el **Motivo / Actividad** de la rención, es decir, una explicación de por qué se esta generando esta rendición, por ejemplo, visita de evaluación de lugar de campamento.
-- la **Unidad** que esta generando esta rendición, este campo es clave para hacer el balance anual, si seleccionamos una unidad se basara en los datos ingresados para esa unidad, si seleccionamos grupo utilizara los datos ingresados al grupo.
-- los **Movimientos a Rendir** es el espacio donde seleccionamos los gastos e ingresos que aparecen en el **[Libro de Control Financiero](#612-registrar-movimiento)** y que serán los gastos e ingresos que se rendiran, entregandonos si hay un saldo a devolver o un saldo a reembolsar al que esta rindiendo.
-- más abajo tenemos los **montos totales** que se explican en si mismos, sólo aclarar que el primer cuadro **MONTO A RENDIR $** esta destinado al balance del año para mostrar a apoderadas, apoderados o al distrito.
-- y al final del formulario los **Datos para Reembolso (Si aplica)** en caso que sea necesario reembolsar a la persona que esta haciendo la rendición. 
+- el **Motivo / Actividad** de la rendición, es decir, una explicación de por qué se está generando esta rendición, por ejemplo, visita de evaluación de lugar de campamento;
+- la **Unidad** que está generando esta rendición: este campo es clave para hacer el balance anual; si seleccionamos una unidad se basará en los datos ingresados para esa unidad, si seleccionamos grupo utilizará los datos ingresados al grupo;
+- los **Movimientos a Rendir**: es el espacio donde seleccionamos los gastos e ingresos que aparecen en el **[Libro de Control Financiero](#612-registrar-movimiento)** y que serán los gastos e ingresos que se rendirán, entregándonos si hay un saldo a devolver o un saldo a reembolsar al que está rindiendo;
+- más abajo tenemos los **montos totales**, que se explican por sí mismos; solo aclarar que el primer cuadro **MONTO A RENDIR $** está destinado al balance del año para mostrar a apoderadas, apoderados o al distrito;
+- y al final del formulario los **Datos para Reembolso (Si aplica)**, en caso de que sea necesario reembolsar a la persona que está haciendo la rendición.
 
 <details>
 <summary><strong>Ver Imagen de Referencia</strong></summary>
@@ -1231,31 +1231,31 @@ Primero debemos crear la recaudación.
 
 ![Nueva Recaudación](./docs/manual/screenshots/063_recaudacion_nueva.png)
 
-Ingresamos los datos solicitados para crear la recaudación
+Ingresamos los datos solicitados para crear la recaudación.
 
 ![Crear Recaudación](./docs/manual/screenshots/063_recaudacion_crear.png)
 
-Así se vera una recaudación activa, toda apoderada y apoderado podrá enviar un comprobante, presionando el botón **✉️ Enviar comprobante**
+Así se verá una recaudación activa: toda apoderada y apoderado podrá enviar un comprobante presionando el botón **✉️ Enviar comprobante**.
 
 ![Gestionar Recaudaciones](./docs/manual/screenshots/063_recaudacion_gestion.png)
 
-Para enviar el comprobante el o la apoderada debe buscar y seleccionar a la persona que esta pagando la recaudación, luego indicar el monto y la fecha **DEL COMPROBANTE**, adjuntar el comprobante y presionar el botón **ENVIAR COMPROBANTE**
+Para enviar el comprobante, el o la apoderada debe buscar y seleccionar a la persona que está pagando la recaudación, luego indicar el monto y la fecha **DEL COMPROBANTE**, adjuntar el comprobante y presionar el botón **ENVIAR COMPROBANTE**.
 
 ![Enviar comprobantes](./docs/manual/screenshots/063_recaudacion_enviar_comprobante.png)
 
-Cada comprobante debe ser validado por el o la tesorera, veremos la notificación **⚠️ XX comprobante por validar** para validar, hacemos clic en el botón **🔎 Ver Detalle**
+Cada comprobante debe ser validado por el o la tesorera: veremos la notificación **⚠️ XX comprobante por validar**; para validar, hacemos clic en el botón **🔎 Ver Detalle**.
 
 ![Validar comprobantes](./docs/manual/screenshots/063_recaudacion_validar.png)
 
-Luego la o el tesorero pueden aprobar o rechazar la evidencia de transferencia o pago, una notificación comunicará al usuario el estado de su comprobante.
+Luego la o el tesorero pueden aprobar o rechazar la evidencia de transferencia o pago; una notificación comunicará al usuario el estado de su comprobante.
 
-![Aprobar o rechazar comprobates](./docs/manual/screenshots/063_recaudacion_aprobar_rechazar.png)
+![Aprobar o rechazar comprobantes](./docs/manual/screenshots/063_recaudacion_aprobar_rechazar.png)
 
-Si decidimos rechazar debemos dejar indicado un motivo, por ejemplo, comprobante adjunto no corresponde, o monto en comprobante incompleto, etc. para ello al presionar rechazar se abrira una ventana que le preguntará el motivo.
+Si decidimos rechazar debemos dejar indicado un motivo —por ejemplo, comprobante adjunto no corresponde, o monto en comprobante incompleto, etc.—; para ello, al presionar rechazar se abrirá una ventana que le preguntará el motivo.
 
 ![Indicar el motivo del rechazo](./docs/manual/screenshots/063_recaudacion_motivo_rechazo.png)
 
-Ahora si el usuario tiene algún descuento, por ejemplo, por haber participado en alguna actividad economica y la repartición le entrego un monto, o por tener alguna beca o premio, etc podemos colocar el monto del descuento en la recaudación.
+Ahora, si el usuario tiene algún descuento —por ejemplo, por haber participado en alguna actividad económica y la repartición le entregó un monto, o por tener alguna beca o premio, etc.— podemos colocar el monto del descuento en la recaudación.
 
 ![Aplicar descuentos](./docs/manual/screenshots/063_recaudacion_dcto.png)
 
@@ -1282,47 +1282,226 @@ flowchart LR
     F5 -.->|Nuevo Ciclo| F1
 ```
 
-Dentro del ciclo, hay 3 pestañas que se explican práctimente por si solas, la primera es el ciclo de la unidad del dirigente o guiadora, el momento y la fase en la que se encuentran del **CICLO ACTIVO**, la segunda pestaña es el **HISTORIAL** de ciclos, donde podemos revisar los ciclos anteriores de la unidad para ver en que estaba la unidad antes de este momento, y la última pestaña es donde podemos ver en que se encuentra el ciclo de las **OTRAS UNIDADES** de nuestro grupo.
+Dentro del ciclo hay 3 pestañas que se explican prácticamente por sí solas: la primera es el ciclo de la unidad del dirigente o guiadora, el momento y la fase en la que se encuentran del **CICLO ACTIVO**; la segunda pestaña es el **HISTORIAL** de ciclos, donde podemos revisar los ciclos anteriores de la unidad para ver en qué estaba la unidad antes de este momento; y la última pestaña es donde podemos ver en qué se encuentra el ciclo de las **OTRAS UNIDADES** de nuestro grupo.
 
-la segunda y tercera pestaña sólo nos permiten visualizar y no interactuar con esos ciclos, por supuesto que podemos hacer acciones como copiar y pegar o ver detalles de actividades, pero nada profundo porque no podemos intervenir en ciclos completados o de otras unidades.
+La segunda y tercera pestaña solo nos permiten visualizar y no interactuar con esos ciclos; por supuesto que podemos hacer acciones como copiar y pegar o ver detalles de actividades, pero nada profundo porque no podemos intervenir en ciclos completados o de otras unidades.
 
-**¡¡IMPORTANTE!!** no se puede volver atras en una fase del ciclo, si nos falto incorporar algo debemos eliminar el ciclo y volverlo a crear, esto porque no queremos que lo que este consolidado sea alterado posteriormente.
+**¡¡IMPORTANTE!!** No se puede volver atrás en una fase del ciclo: si nos faltó incorporar algo debemos eliminar el ciclo y volverlo a crear, esto porque no queremos que lo que esté consolidado sea alterado posteriormente.
 
 ### 7.1. Fase 1: Diagnóstico y Énfasis
 
-![Gestor del Ciclo de Programa](./docs/manual/screenshots/07_ciclo_nuevo.png)
+![Gestor del Ciclo de Programa](./docs/manual/screenshots/071_ciclo_nuevo.png)
 
 *Figura 7.1: Vista del ciclo de programa de unidad y navegación entre sus fases pedagógicas.*
 
 - La jefatura de unidad y los jóvenes analizan la realidad de la rama.
 - Se define un **Lema o Énfasis del Ciclo** (ej: *"Guardianes de la Naturaleza"* o *"Forjando la Autonomía"*), una fecha de inicio y una fecha de término.
 - Se cargan los objetivos de desarrollo que se priorizarán durante el período.
-
-### 7.2. Fase 2: Lluvia de Ideas y Propuestas Juveniles
 - Los jóvenes proponen actividades, juegos, proyectos y excursiones que sueñan realizar.
-- Cada propuesta puede redactarse libremente o seleccionarse desde el banco de actividades de la plataforma.
+- Cada propuesta puede redactarse libremente.
+- **Regla de Avance Sin Retorno**:
+  > **¡IMPORTANTE!**
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
 
-### 7.3. Fase 3: Juego Democrático y Votación
+
+Para eso vamos a hacer clic en **✨ Iniciar Nuevo Ciclo**.
+
+Se abrirá la ventana que solicita los datos iniciales del nuevo ciclo: **NOMBRE DEL CICLO** es solo una referencia que a usted y su unidad le haga sentido para que sea rápido de buscar, por lo que se recomiendan nombres como 1° Semestre 2026; **ÉNFASIS DEL CICLO**, la frase motivadora que resume el objetivo de la unidad para ese ciclo; el **DIAGNÓSTICO DE LA UNIDAD**, su visión de en qué situación se encuentra la unidad (va a tener siempre directa relación con la evaluación del ciclo anterior y con el énfasis del ciclo); finalmente la **FECHA ESTIMADA DE TÉRMINO** del ciclo, y presionamos el botón **🚀 Lanzar Ciclo de Programa**.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+![Iniciar nuevo Ciclo de Programa](./docs/manual/screenshots/071_ciclo_nuevo_iniciar.png)
+
+</details>
+
+---
+
+Con el ciclo iniciado veremos la pantalla de la Fase 1 "**Diagnóstico y Énfasis**": en la misma tendremos los datos ingresados en la ventana de iniciar el ciclo, el **🩺 Diagnóstico de la Unidad** y más abajo estará la **LLUVIA DE IDEAS**. Para poder avanzar a la siguiente fase debemos ingresar al menos 4 ideas para el ciclo; las ideas son las actividades propuestas por los NNJ para este ciclo, y en esta primera etapa no es necesario asociarlas a una actividad concreta, solo enumerarlas para que luego puedan ser votadas en la Fase 2.
+
+Para agregar ideas presionamos el botón **💡 Proponer Idea**, que nos mostrará la ventana para proponer una idea; muy simple: colocamos el Nombre de la idea donde dice **¿Qué Quieres Hacer?** y abajo colocamos una **Descripción** simple de la **Idea** o actividad; finalmente presionamos el botón **📤 Subir Idea** para agregar la idea a la Lluvia de ideas.
+
+Todos los usuarios —Guiadoras, Dirigentes y NNJ— pueden agregar todas las ideas que quieran; las Guiadoras y Dirigentes pueden atribuir esa idea a algún NNJ o alguien más dentro de la unidad donde dice **👤 Atribuir Propuesta a** para darle el mérito de la idea a quien corresponda.
+
+Luego cada tarjeta de idea contiene quién la propuso, el nombre y la descripción de la idea; estos datos quedan ahí para poder ayudar en la votación posterior del juego democrático.
+
+Una vez que hayamos agregado todas las ideas propuestas para el Ciclo debemos hacer la preselección: para ello simplemente hacemos clic en el botón **PRESELECCIONAR**; también podemos presionar el botón **🗑️** para *Eliminar* la idea en caso de que algo haya quedado mal escrito o tenga algún error.
+
+Para avanzar a la siguiente Fase presionamos el botón "**⏭️ Siguiente Fase**", pero es **¡IMPORTANTE!** antes de eso haber **PRESELECCIONADO** las ideas que van a participar del juego democrático: si no presionó el botón **PRESELECCIONAR**, esas actividades no podrán participar de la votación posterior y al avanzar a la **⏭️ Siguiente Fase** ¡NO SE PUEDE VOLVER ATRÁS PARA EDITAR!.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+![Ciclo de Programa Fase 1](./docs/manual/screenshots/071_ciclo_fase_1.png)
+![Proponer Ideas](./docs/manual/screenshots/071_ciclo_proponer_idea.png)
+![Proponer Ideas](./docs/manual/screenshots/071_ciclo_fase_1_a.png)
+![Proponer Ideas](./docs/manual/screenshots/071_ciclo_fase_1_b.png)
+
+</details>
+
+---
+
+### 7.2. Fase 2: Juego Democrático y Votación
 - El dirigente configura las reglas de votación según la rama (por ejemplo, cada patrulla tiene 5 votos ponderados, o votación individual en Manada).
 - Los beneficiarios votan democráticamente sus actividades favoritas directamente en la aplicación.
 - Las actividades más votadas pasan automáticamente a la nómina de preselección.
-
-### 7.4. Fase 4: Calendarización, Vinculación y Flexibilidad
-- **El Calendario Visual**: Las actividades seleccionadas se distribuyen en los sábados del ciclo, asignando horarios y responsables.
-- **Códigos de Color**: El calendario distingue con claridad actividades propias de unidad y **actividades grupales o distritales** programadas mediante actas (ej: Aniversario del Grupo o San Jorge).
 - **Regla de Avance Sin Retorno**:
-  > [!CAUTION]
+  > **¡IMPORTANTE!**
   > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
-- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
+
+La Fase 2 **JUEGO DEMOCRÁTICO** es bastante sencilla y se explica prácticamente sola, tenemos las ideas que vienen desde la **LLUVIA DE IDEAS** en la Fase 1 y hay que votar por esas ideas, todo eso se puede hacer dentro de la misma aplicación pero quizás es poco recomendable usar siempre la misma metodología para el Juego democrático, así que le damos flexibilidad.
+
+En la parte superior dirigentes y guiadoras pueden configurar la votación limitando o extendiendo de acuerdo con el Juego Democrático que hayan elegido para la ocasión; por ejemplo, si hicieron el clásico mercado de ideas y a cada NNJ le asignaron una cantidad de dinero que pueden gastar, pueden colocar esa cantidad de dinero como **máximo de votos por participante** y luego los NNJ compran las ideas de juegos que más les gustan asignándoles una cantidad de dinero, o pueden dejar **votos ilimitados** para otra dinámica de juego democrático, o **limitar la cantidad de votos por idea**: estos elementos permiten hacer infinidad de combinaciones.
+
+Más abajo hay un botón que es clave, **🎲 Vincular Dinámica**. ¿Para qué sirve? Con este botón podemos vincular el juego democrático a una ficha de actividad; para poder vincularlo vamos a [Crear un Artículo]() y lo clasificaremos como **Juego Democrático**. Con ello, cada vez que creemos un juego democrático lo tendremos almacenado dentro de la aplicación e iremos acumulando un gran historial de actividades para simplificarnos la vida en el futuro, tanto a nosotros como a otras unidades dentro de nuestro grupo, y como las actividades son exportables también tendremos a nuestra disposición actividades que otros grupos hayan creado en sus propias aplicaciones.
+
+Finalmente tenemos los votos: como dijimos antes, los usuarios con perfil de NNJ pueden votar directamente acá o la guiadora y dirigente pueden usarlo para transparentarle a su unidad la votación en un futuro. En cuanto a los votos es **importante** también indicar que los usuarios con roles de dirigente o guiadora siempre tendrán votos ilimitados, y esto está pensado para que puedan simplemente traspasar la votación de los NNJ en el juego democrático.
+
+Cuando la votación está terminada avanzamos a la **⏭️ Siguiente Fase**.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+![Ciclo de Programa Fase 2](./docs/manual/screenshots/072_ciclo_fase_2.png)
+![Vincular Juego Democrático](./docs/manual/screenshots/072_ciclo_vincular_juego_democratico.png)
+![Juego Democrático Vinculado e ideas votadas](./docs/manual/screenshots/072_ciclo_vincular_juego_democratico_2.png)
+![Ciclo de Programa Fase 2 siguiente fase](./docs/manual/screenshots/072_ciclo_fase_2_siguiente.png)
+
+</details>
 
 ---
 
 
+### 7.3. Fase 3: Calendarización
+- **El Calendario Visual**: Las actividades seleccionadas se distribuyen en los sábados del ciclo, asignando horarios y responsables.
+- **Códigos de Color**: El calendario distingue con claridad actividades propias de unidad y **actividades grupales o distritales** programadas mediante actas (ej: Aniversario del Grupo o San Jorge).
+- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
+- **Regla de Avance Sin Retorno**:
+  > **¡IMPORTANTE!**
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
 
+La **Fase 3** es la calendarización de las ideas votadas: con una interfaz muy simple tenemos a la izquierda las ideas **Resultados de Votación** con sus nombres ordenados desde la más votada a la menos votada; a la derecha tenemos un calendario. En la imagen de ejemplo vemos que ese calendario tiene un punto azul (bandada) marcado en el día 21: este punto corresponde a la salida que creamos en [Crear Salida](#21-ficha-personal-y-enlaces-rápidos) y, como está creada, ya aparece en el calendario. Más abajo del calendario vemos el **Calendario Detallado del Ciclo**; de la misma manera, si se programó una actividad grupal mediante un acta, también aparecerá en el calendario marcada con rojo.
 
+![Visión General de la calendarización](./docs/manual/screenshots/073_calendarizacion_gral.png)
+![Visión General de la calendarización](./docs/manual/screenshots/073_calendarizacion_gral_2.png)
 
+Calendarizar es muy sencillo: simplemente presionamos el botón **AGENDAR** al lado de la idea, seleccionamos la fecha de **¿Cuándo se Realizará?** y finalmente presionamos el botón **✅ Aprobar y Agendar** para establecer la fecha de la actividad; cuando se haya completado se marcará un punto en el calendario en la fecha que se seleccionó y la idea desaparecerá de los **Resultados de Votación**.
+
+En el ejemplo de las imágenes calendarizamos las actividades en días cercanos para que se apreciara la diferencia en el calendario: hay 3 actividades el día 28 y una el día 5, y en el calendario en esas fechas hay 3 puntos para el día 28 y un punto para el día 5, además de la actividad que programamos antes en [Crear Salida](#21-ficha-personal-y-enlaces-rápidos) que aparece con un punto el día 21.
+
+**Vincular** la idea a una ficha es el último paso del calendario y lo que convertirá la idea en una actividad scout real con objetivos educativos, objetivos generales y un propósito para el juego en sí mismo. Cada idea calendarizada ahora tiene un mensaje que dice **FALTA FICHA** *VINCULAR* y esto nos permite crear o asociar la idea con una actividad dentro de los artículos del sitio; es el mismo concepto que explicamos con *🎲 Vincular Dinámica* en el [paso anterior](#72-fase-2-juego-democrático-y-votación). Si equivocamos la fecha simplemente presionamos el botón **DESAGENDAR**.
+
+Una vez que estén todas las ideas relacionadas con actividades concretas que tengan objetivos educativos podremos avanzar a la **⏭️ Siguiente Fase**.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+![Calendarización Agendar Idea](./docs/manual/screenshots/073_calendarizacion_agendar.png)
+![Calendarización Calendario de ideas](./docs/manual/screenshots/073_calendarizacion_calendario.png)
+![Calendarización Calendario de ideas](./docs/manual/screenshots/073_calendarizacion_calendario_2.png)
+![Calendarización Vincular ideas a actividad](./docs/manual/screenshots/073_calendarizacion_vincular_1.png)
+![Calendarización Vincular ideas a actividad](./docs/manual/screenshots/073_calendarizacion_vincular_2.png)
+![Calendarización Actividad Planificada](./docs/manual/screenshots/073_calendarizacion_planificada.png)
+
+</details>
+
+---
+
+### 7.4. Fase 4: Ejecución de Actividades
+- **Flexibilidad ante Imprevistos**: Si un sábado llueve o surge un evento imprevisto, el dirigente puede reorganizar actividades en el calendario o incorporar compromisos aprobados en actas de consejo de unidad sin romper la estructura pedagógica.
+- **Evaluación de Actividades**: Guarda la opinión de los dirigentes y guiadoras de la unidad sobre la actividad de forma simple: qué funcionó, qué no funcionó, qué mejorar, etc.
+- **Calificar**: Permite a los NNJ poner una nota y dejar su opinión sobre la actividad.
+- **Control de Asistencia**: Permite llevar la asistencia a las actividades y, cuando un NNJ tiene asistencia, puede autoevaluar los objetivos educativos de esa actividad en la fase 5.
+- **Escribir en la Bitácora**: Se puede agregar la experiencia de esa actividad en el Diario de Vuelo / Libro de Mowha / Tally / Bitácora de la unidad con fotos y anécdotas.
+- **Regla de Avance Sin Retorno**:
+  > **¡IMPORTANTE!**
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
+
+![Ejecución de Actividades - Vista Guiadoras y Dirigentes](./docs/manual/screenshots/074_ejecucion_dirigentes.png)
+![Ejecución de Actividades - Vista NNJ](./docs/manual/screenshots/074_ejecucion_nnj.png)
+
+Veamos el detalle de los botones de la **Fase 4**: lo primero es que vemos un listado con las actividades ordenadas por fecha y que se pueden **MOVER** y cambiar de fecha para los casos en los que sea necesario. **Mover** una actividad cuando no fue ejecutada en X día es importante porque en la Fase 5 el NNJ podrá evaluar los objetivos educativos que cumplió y el sistema le mostrará cuáles son los objetivos educativos que se trabajaron durante este ciclo.
+
+El botón **🆕 Nueva Actividad** permite agregar una actividad al ciclo; hay momentos en que la planificación hecha por las y los NNJ no alcanza a cubrir todo el día, por lo que es necesario agregar otras actividades: con este botón podemos agregar actividades desde los artículos para que queden asociadas también a los objetivos educativos.
+
+**📝 Evaluar** permite que dirigentes y guiadoras hagan observaciones a la actividad para la mejora de la misma en el futuro: responde la pregunta *¿Cómo resultó "Parque"?* o haz un **Resumen y Observaciones** de la actividad. Mientras que **👥 Asistencia** permite indicar qué NNJ participó de la actividad; con esto las y los NNJ podrán después evaluar los objetivos educativos de esa actividad.
+
+**Escribir en la Bitácora** (Diario de Vuelo, Libro de Mowha, Tally o Bitácora) permite llevar la historia de la unidad desde la visión de las y los NNJ a través del tiempo y, aunque menos romántico que un libro físico (que también se puede llevar en paralelo), tiene varios beneficios como facilitar el acceso a todas y todos y evitar que el libro se pueda perder por variadas razones; esta bitácora siempre permanecerá en la aplicación mientras el servidor exista, además de llevarlo a una realidad más cercana a las presentes generaciones de NNJ.
+
+**⭐ Calificar** es un botón que solo ven los y las NNJ; sirve para que puedan dar su opinión personal de forma simple sobre cómo sintieron que estuvo la actividad y con sus palabras (buena, mala, me gustó, no me gustó aquello). Esa evaluación luego se mostrará en la página de esa actividad junto con la calificación de 1 a 7 que le pongan.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+Las actividades se pueden cambiar de fecha en caso de ser necesario: solo selecciona la nueva fecha y presiona el botón **✅ Confirmar Nueva Fecha**.
+
+![Mover Actividad](./docs/manual/screenshots/074_ejecucion_mover_actividad.png)
+
+Para agregar una nueva actividad completa los datos del formulario: **Título** para el nombre de la actividad, una **Descripción** breve que sea simple sobre la actividad, la **Fecha de Ejecución** para ver dónde se ubica la actividad en el calendario y finalmente vincúlala con un artículo ya creado; para agregarla presiona el botón **✨ Crear Actividad**.
+
+![Nueva Actividad](./docs/manual/screenshots/074_ejecucion_nueva_actividad.png)
+
+Evalúa la actividad como guiadora o dirigente para hacer comentarios a futuro de la misma y mejorarla.
+
+![Evaluar Actividad](./docs/manual/screenshots/074_ejecucion_evaluar.png)
+
+Para llevar la asistencia es sencillo: simplemente seleccionamos a los NNJ de nuestra unidad que estén registrados en la aplicación y que hayan participado de la actividad, y luego presionamos en **💾 Guardar Asistencia**.
+
+![Control de asistencia](./docs/manual/screenshots/074_ejecucion_asistencia.png)
+
+Al ingresar desde una actividad, la aplicación completará varios campos automáticamente como se muestra en la imagen (el nombre, la fecha, una parte base del relato); todos se pueden modificar y editar de acuerdo con lo que estime quien escribe. El botón de visibilidad permite que lo vean todos o que solo lo vean las y los NNJ (aunque el usuario administrador siempre puede verlos por temas de seguridad).
+
+![Escribir en el Diario de Vuelo](./docs/manual/screenshots/074_ejecucion_bitacora.png)
+
+Simplemente las y los NNJ pueden solo dejar su nota o agregar igualmente un comentario; lo pueden publicar con su nombre o de forma anónima (si lo publican anónimamente, de todas maneras dirá, por ejemplo, "una golondrina — XX Fecha" en la página de la actividad).
+
+![Calificar actividad](./docs/manual/screenshots/074_ejecucion_resena.png)
+
+</details>
+
+---
+
+### 7.5. Fase 5: Evaluación y Progresión
+- **Evaluación de Progresión Personal**: Guiadoras y Dirigentes pueden evaluar la progresión de las y los NNJ en esta fase; los NNJ pueden hacer su autoevaluación de los Objetivos Educativos que vivieron.
+- **Evaluación del Ciclo**: Los dirigentes y guiadoras pueden escribir la evaluación del ciclo y su énfasis para poder comenzar el siguiente ciclo.
+- **Resumen del Ciclo**: Al final hay un pequeño resumen de lo que fue el ciclo en general.
+- **Regla de Avance Sin Retorno**:
+  > **¡IMPORTANTE!**
+  > Una vez que se confirma el avance entre fases del ciclo, el sistema consolida la etapa. Asegúrate de tener todas las actividades cargadas y acordadas antes de pasar a la fase siguiente.
+
+![Evaluación del Ciclo](./docs/manual/screenshots/075_evaluacion_1.png)
+![Evaluación del Ciclo](./docs/manual/screenshots/075_evaluacion_1a.png)
+![Evaluación del Ciclo](./docs/manual/screenshots/075_evaluacion_2.png)
+![Evaluación del Ciclo](./docs/manual/screenshots/075_evaluacion_3.png)
+
+La **Fase 5** "Evaluación y Progresión" es la fase final del ciclo: en ella dirigentes, guiadoras, apoderados y NNJ pueden evaluar los objetivos educativos de cada NNJ; las y los NNJ pueden evaluar sus propios objetivos por cada actividad realizada. Además veremos la evaluación sobre cómo resultó cada actividad, la evaluación del Énfasis y la evaluación general del ciclo; más abajo, un resumen de qué objetivos y actividades se realizaron.
+
+Para evaluar los **OBJETIVOS EDUCATIVOS**, guiadoras y dirigentes verán una tarjeta por cada NNJ con los nombres de las actividades; al hacer clic se abrirá una ventana donde pueden evaluar en una escala de 1 a 8 cuánto ese NNJ cumplió con el objetivo, pudiendo revisar la descripción de la actividad y la frase "¿Cómo se cumple?" de esa actividad para efectos de orientación.
+
+Para **EVALUAR EL ÉNFASIS**, dirigentes y guiadoras simplemente deben escribir la evaluación de los NNJ en el cuadro.
+
+Para **EVALUAR EL CICLO**, igual que el anterior, escriben la evaluación del ciclo de los NNJ en el cuadro que corresponde.
+
+Una vez completadas las evaluaciones presionamos el botón **GUARDAR EVALUACIONES CUALITATIVAS** y luego podemos presionar el botón **🔒 Cerrar Ciclo Oficialmente**.
+
+<details>
+<summary><strong>Ver Imagen de Referencia</strong></summary>
+
+Evaluar en escala de 1 a 8 para todos los usuarios es la misma pantalla; toda evaluación se ubica posteriormente en el radar de cada usuario.
+
+![Evaluación de Objetivos Educativos](./docs/manual/screenshots/075_evaluacion_obj.png)
+
+Cada NNJ tiene su propio radar de progresión; los números son un promedio de los objetivos trabajados durante el ciclo. Como se ve en la imagen, los números de dirigentes/guiadoras y apoderados son los mismos: esto es intencional; en el ejemplo el o la apoderada no evaluó el cumplimiento de objetivos de su NNJ y, para evitar que el NNJ se sienta mal por ello, el número se repite; en caso de que sí lo haya hecho, el número se mostrará diferente. Adicionalmente, esa evaluación del apoderado no se hace en la pestaña ciclo, sino en la pestaña progresión para ellos, ya que el apoderado no necesariamente sabrá cómo se comportó su NNJ durante una actividad.
+
+![Radar de Progresión](./docs/manual/screenshots/075_evaluacion_radar.png)
+
+</details>
+
+---
 
 ## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
+
+El eje central de la aplicación, el motor que lo hace funcionar todo, son los artículos del blog: esta es la base de conocimiento de su grupo en cuanto a actividades, técnicas, talleres, historia, etc. Aquí se pueden crear las fichas de actividades que se vinculan en el [Ciclo](#7-ciclo-de-programa-de-unidad-el-núcleo-pedagógico).
 
 ![Banco de Recursos y Blog](./docs/manual/screenshots/08_banco_actividades_blog.png)
 *Figura 8.1: Repositorio público e interoperable de actividades scouts.*
@@ -1331,20 +1510,107 @@ El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos
 
 ### 8.1. Creación de Contenidos y Taxonomías
 
-![Formulario de Creación de Actividades](./docs/manual/screenshots/08_creador_actividades_formulario.png)
+Crear un artículo y editarlo tienen el mismo formulario. Lo más importante es la clasificación de categoría: si seleccionamos "Actividad" aparecerán muchos más campos en el formulario; cada campo en el formulario se debe completar, aunque **no son obligatorios**, ya que utilizarlos facilitará encontrar el artículo a los usuarios y con ello será más fácil poder vincularlos posteriormente.
+
+Como el tipo de artículo más importante es el clasificado como actividad, lo veremos en detalle y con ejemplos a continuación; pero primero lo básico: **TÍTULO DEL ARTÍCULO** es el nombre de la actividad o artículo que estamos ingresando; abajo de eso está el cuadro de **DESCRIPCIÓN**, que es donde va el contenido del artículo o la descripción de cómo se hace la actividad; finalmente está la sección de **DESCARGAS**, que sirve para casos donde se necesita agregar adjuntos —si su actividad, por ejemplo, tiene anexos como listas o mapas, etc., aquí se pueden agregar—.
+
+**IMAGEN DESTACADA**: en la descripción también se pueden colocar imágenes, pero esta será la imagen principal, la que se mostrará en la presentación, por lo que debes hacer o usar una imagen **CUADRADA** de 600 x 600 px; trata de reducir lo más posible el tamaño de la imagen y usar formato `.webp`, que siempre ocupa menos espacio, todo esto hará que tu página de grupo cargue más rápido. Además la aplicación te permite almacenar la imagen dentro de tu web o desde un espacio remoto; la diferencia es dónde usas el espacio: si vas a usar Vercel y Supabase gratuitos, almacénala siempre fuera de tu página. Acá abajo te dejamos algunas herramientas web que te permitirán trabajar el tamaño de la imagen y usar GitHub como un CDN donde puedes colocar tus imágenes.
+
+- [ILoveImg](https://www.iloveimg.com/es): tiene herramientas para cambiar formatos, tamaños y comprimir imágenes.
+- [GitHub as a CDN](https://gaac.vercel.app/): con esta herramienta puedes usar tu cuenta de GitHub para almacenar las imágenes de tu aplicación.
+- [Convertio](https://convertio.co/es/): es una página donde puedes cambiar formatos; acá puedes pasar la imagen a formato `.webp`.
+
+Las **CATEGORÍAS** tienen categorías padre y categorías hijo: si seleccionas una categoría padre como "ACTIVIDADES", "HISTORIA" o "TÉCNICAS" debes seleccionar una categoría hijo; para "ACTIVIDADES" deberías elegir una entre "DINÁMICAS", "JUEGOS", "JUEGOS DEMOCRÁTICOS", "JUEGOS NOCTURNOS" o "TALLERES"; dependiendo de la categoría que elijas pueden aparecer campos adicionales que debes completar.
+
+Las **ETIQUETAS** son una forma de clasificación y agrupación libre: por ejemplo, para actividades con globos puedes poner "Globos" ahí y luego, si haces clic en el enlace dentro del artículo, podrás ir a una página donde estén todos los artículos que tengan la etiqueta Globos.
+
+**IMPORTAR ACTIVIDAD EXTERNA** hace justamente lo que dice: con este botón puedes importar actividades desde otras páginas que usen esta aplicación como base; también puedes importar actividades de otras páginas, pero vas a tener que completar varios de los campos y básicamente lo que funcionaría en esos casos sería el título y la descripción.
+
+![Formulario de Creación de Actividades](./docs/manual/screenshots/081_creador_articulos_formulario.png)
 *Figura 8.2: Editor de actividades con selección multi-categoría y objetivos educativos.*
 
 - **Categorías Estructuradas**:
-  - *Actividades*: Dinámicas, Juegos, Juegos Nocturnos, Talleres.
-  - *Técnicas*: Cabuyería, Campismo, Primeros Auxilios, Cocina, Pionerismo, Claves y Pistas, Animación.
-  - *Historia y Marco Simbólico*: Historia Scout, Historias Scouts, Biografías.
-- **Metadatos Técnicos Obligatorios**:
-  - Unidad objetivo (Manada, Compañía, Tropa, Avanzada, Clan).
-  - Áreas de desarrollo prioritarias.
-  - Duración estimada (ej: 20 minutos) y cantidad recomendada de participantes.
-  - Lugares aptos (Interior/Exterior, Campo Abierto, Salón, etc.).
-  - Lista de materiales requeridos.
-  - Variaciones y recomendaciones metodológicas de seguridad.
+  - *Actividades*: Dinámicas, Juegos, Juegos Democráticos, Juegos Nocturnos, Talleres.
+  - *Administrativo*: Apoderados, Información.
+  - *Ciudadanía*.
+  - *Historia*: Biografías, Historia Scout, Historias Scouts.
+  - *Reflexión*.
+  - *Técnicas*: Animación, Cabuyería, Campismo, Claves y Pistas, Cocina, Pionerismo, Primeros Auxilios.
+- **Metadatos para Actividades Obligatorios**:
+  - *Unidades*: Bandada, Manada, Compañía, Tropa, Avanzada, Clan.
+  - *Áreas de Desarrollo*: Afectividad, Carácter, Corporalidad, Creatividad, Espiritualidad, Sociabilidad.
+  - *Lugar*:
+    - *Exterior*:
+      - *Campo Abierto*: Bosque, Cerro, Río, Montaña.
+      - *Campo Delimitado*: Cancha, Piscina.
+    - *Interior*: Bus, Gimnasio, Sala, Salón.
+
+<details>
+<summary><strong>Ver Detalles Metadatos para Actividades</strong></summary>
+
+Los metadatos sirven para muchas cosas; la más evidente, además de la clasificación, es que permiten agrupar las actividades por similitud: si luego en el artículo hacemos clic, por ejemplo, en la unidad, vamos a ir a una página que agrupa todas las actividades para esa unidad; lo mismo para las áreas de desarrollo, el lugar, etc.
+
+Acá debemos clasificar la actividad: ¿qué **UNIDADES** pueden hacer esta actividad?, ¿a qué **ÁREAS DE DESARROLLO** corresponde esta actividad? (esto luego se enlaza con los objetivos educativos que se pueden seleccionar), ¿en qué **LUGAR** es mejor hacer la actividad? y finalmente una **justificación** sobre por qué se eligen esas áreas de desarrollo.
+
+![Ficha de Actividad](./docs/manual/screenshots/081_creador_ficha_actividad_1.png)
+
+</details>
+
+---
+
+  - *Objetivos Generales*: indica con qué objetivo general se relaciona esta actividad, por ejemplo: Trabajo en equipo, Estimular el Liderazgo, Desarrollar la Motricidad, etc.
+  - *Materiales*: detalla los materiales que se utilizarán en la actividad.
+  - *Duración*: estimada (ej: 20 minutos) u óptima para el desarrollo de la actividad; esto se basa en números predefinidos a intervalos de 5 minutos.
+  - *Cantidad de participantes*: mínima para desarrollar la actividad; esto es importante, considera siempre la cantidad mínima necesaria para que la actividad funcione.
+
+<details>
+<summary><strong>Ver Detalles Metadatos para Actividades</strong></summary>
+
+Los **Objetivos Generales** se enlazan entre sí, por lo que es recomendable usar siempre los mismos conceptos (obviamente que tengan relación con la actividad); esos objetivos (los que ya se hayan ingresado) se muestran en una lista para facilitar que se autocompleten.
+
+Los **Materiales** se vinculan de la misma forma que los objetivos generales, y se muestran en la medida que escribes con los que ya tengas ingresados en la aplicación.
+
+La **Duración** y la **Cantidad de Participantes** son listas estructuradas para que sea fácil vincular la actividad con las ya existentes.
+
+![Ficha de Actividad](./docs/manual/screenshots/081_creador_ficha_actividad_2.png)
+
+</details>
+
+---
+
+  - **Variaciones** de la actividad: por ejemplo, para una pelea de pañolines una variación puede ser hacerla con los ojos vendados o hacerlo cruzándose rápidamente, etc.
+  - **Recomendaciones** de seguridad para que la actividad sea lo más segura posible para las y los NNJ: por ejemplo, si hay que correr, una recomendación puede ser que el terreno sea parejo y sin variaciones que puedan generar caídas.
+
+<details>
+<summary><strong>Ver Detalles Metadatos para Actividades</strong></summary>
+
+![Ficha de Actividad](./docs/manual/screenshots/081_creador_ficha_actividad_3.png)
+
+</details>
+
+---
+
+  - **Objetivos Educativos**: para poder visualizar los objetivos educativos primero debemos haber seleccionado al menos una *unidad* y un *área de desarrollo*; cuando los hayamos seleccionado podremos ver el listado de objetivos educativos completo para la o las unidades seleccionadas en la o las áreas de desarrollo seleccionadas.
+  - *¿Cómo se Cumple?*: es un cuadro de texto donde se puede indicar a las y los NNJ cómo se cumple ese objetivo educativo dentro de la actividad, por ejemplo, corriendo con entusiasmo y sin discriminar a las y los demás.
+
+<details>
+<summary><strong>Ver Detalles Metadatos para Actividades</strong></summary>
+
+Cuando seleccionamos al menos una unidad y un área de desarrollo podremos visualizar los objetivos educativos correspondientes a la unidad.
+
+![Ficha de Actividad - Objetivos Educativos](./docs/manual/screenshots/081_creador_ficha_actividad_4.png)
+
+En la tarjeta del objetivo veremos primero arriba con letras en mayúsculas el **OBJETIVO TERMINAL**; más abajo cada tarjeta contiene el **objetivo educativo**, la **Unidad** a la que pertenece, el **área de desarrollo** del objetivo educativo y el **rango etario** al que pertenece ese objetivo.
+
+![Ficha de Actividad - Objetivos Educativos](./docs/manual/screenshots/081_creador_ficha_actividad_4a.png)
+
+Cuando seleccionamos un **objetivo educativo**, abajo se abre la casilla con el cuadro de texto para explicar el **¿Cómo se Cumple?** ese objetivo educativo en esa actividad específica; este texto debe ser fácil de comprender para NNJ ya que será la forma en que les podemos explicar de forma simple qué tienen que hacer para cumplir con ese objetivo educativo.
+
+![Ficha de Actividad - Objetivos Educativos](./docs/manual/screenshots/081_creador_ficha_actividad_4b.png)
+
+</details>
+
+---
 
 ### 8.2. Metadatos Educativos y Fichas en PDF
 - **Objetivos Educativos Oficiales**: Toda actividad debe vincularse con los objetivos del catálogo oficial de la progresión y detallar el campo: **"¿Cómo se cumple en esta actividad?"**.
@@ -1363,130 +1629,563 @@ El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos
 
 ## 9. Libro de Mowha / Tally y Bitácoras Juveniles
 
-![Libro de Mowha / Tally](./docs/manual/screenshots/07_libro_mowha_tally.png)
+![Libro de Mowha / Tally](./docs/manual/screenshots/09_libro_mowha_tally.png)
 *Figura 7.1: Bitácora de tradiciones y registros de patrulla con privacidad de rama.*
 
-El *Tally* es la bitácora viva donde las patrullas, seisenas y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones.
+El *Diario de Vuelo* / *Libro de Mowha* / *Tally* / *Bitácora* es el lugar donde las seisenas, patrullas, comunidades y equipos plasman sus anécdotas, crónicas de campamento, fotografías y tradiciones; para cada unidad tiene el nombre propio de su unidad.
 
 - **Creación por Beneficiarios**: Los jóvenes pueden redactar crónicas desde sus dispositivos, agregando imágenes tomadas durante las actividades.
 - **Privacidad y Mística Juvenil**:
   - Una entrada puede marcarse como **Privada de Unidad**: en este caso, queda visible solo para los integrantes de la rama y oculta para los dirigentes regulares, fomentando la intimidad de patrulla.
-  - **Supervisión de Protección**: Para salvaguardar la seguridad de los menores, los administradores maestros siempre tienen capacidad de auditoría sobre el contenido global.
+  - **Supervisión de Protección**: Para salvaguardar la seguridad de los menores, los administradores siempre tienen capacidad de auditoría sobre el contenido global, pero si un dirigente muestra a NNJ lo que puede ver ellos verán que la información es privada.
+
+<details>
+<summary><strong>Ver Detalles</strong></summary>
+
+Para escribir en el *Diario de Vuelo* / *Libro de Mowha* / *Tally* / *Bitácora* ingresamos un **Título de la aventura**, la Fecha de **¿Cuándo ocurrió?** el relato, marcamos **¿Quién lo puede ver?** (si toda la unidad o si se excluye a los adultos), el **Relato de la Historia** que será la historia que queda en el registro y las **Fotos de la Aventura** para que sea recordada.
+
+![Ingresar Bitácora](./docs/manual/screenshots/09_bitacora_1.png)
+
+</details>
 
 ---
 
-## 8. Banco de Actividades, Técnicas y Recursos (Blog Educativo)
+## 10. Progresión Personal, Evaluación de Progresión y Especialidades
 
-![Banco de Recursos y Blog](./docs/manual/screenshots/08_banco_actividades_blog.png)
-*Figura 8.1: Repositorio público e interoperable de actividades scouts.*
-
-El blog no es solo un portal de noticias, sino un banco de recursos pedagógicos para planificar el programa de sábado a sábado.
-
-### 8.1. Creación de Contenidos y Taxonomías
-
-![Formulario de Creación de Actividades](./docs/manual/screenshots/08_creador_actividades_formulario.png)
-*Figura 8.2: Editor de actividades con selección multi-categoría y objetivos educativos.*
-
-- **Categorías Estructuradas**:
-  - *Actividades*: Dinámicas, Juegos, Juegos Nocturnos, Talleres.
-  - *Técnicas*: Cabuyería, Campismo, Primeros Auxilios, Cocina, Pionerismo, Claves y Pistas, Animación.
-  - *Historia y Marco Simbólico*: Historia Scout, Historias Scouts, Biografías.
-- **Metadatos Técnicos Obligatorios**:
-  - Unidad objetivo (Manada, Compañía, Tropa, Avanzada, Clan).
-  - Áreas de desarrollo prioritarias.
-  - Duración estimada (ej: 20 minutos) y cantidad recomendada de participantes.
-  - Lugares aptos (Interior/Exterior, Campo Abierto, Salón, etc.).
-  - Lista de materiales requeridos.
-  - Variaciones y recomendaciones metodológicas de seguridad.
-
-### 8.2. Metadatos Educativos y Fichas en PDF
-- **Objetivos Educativos Oficiales**: Toda actividad debe vincularse con los objetivos del catálogo oficial de la progresión y detallar el campo: **"¿Cómo se cumple en esta actividad?"**.
-- **Generación de Ficha Técnica PDF**:
-  - Genera un documento PDF oficial con el logo institucional del grupo estampado en el encabezado.
-  - Cuenta con un selector interactivo por Rama y Área de desarrollo, garantizando que el PDF descargado solo incluya los objetivos pertinentes al momento formativo.
-
-### 8.3. Interoperabilidad (Compartir entre Grupos y Distritos)
-- Cada actividad publicada cuenta con un botón **"Compartir Ficha"**.
-- Permite transferir la actividad completa (título, descripción, HTML, objetivos, materiales y tiempos) a otro grupo o distrito mediante:
-  1. Enlace directo de importación remota.
-  2. Paquete de datos en formato JSON estructurado.
-- El sistema normaliza automáticamente objetivos, categorías y etiquetas al importarse en la plataforma receptora.
-
----
-
-## 10. Evaluación, Progresión Personal y Especialidades
-
-### 10.1. Evaluación Cualitativa Juvenil de Actividades
-- Al finalizar una reunión de sábado, **los beneficiarios evalúan la actividad jugada** (no los adultos).
-- A través de botones simples (*"Me gustó"* / *"No me gustó"* / Comentarios libres), el equipo dirigente recibe retroalimentación real sobre el impacto y diversión de su programa.
-
-### 10.2. Autoevaluación de Objetivos Educativos (Escala 1 al 8)
+En la pestaña **PROGRESIÓN** tenemos 3 subpestañas: **MI PROGRESO**, donde podemos ver la evaluación de objetivos educativos para un NNJ, evaluado por 3 partes (el o la apoderada, la o el NNJ y la guiadora o el dirigente), todo en una escala de 1 a 8 por cada objetivo educativo; **MIS ESPECIALIDADES**, donde los y las NNJ pueden llevar sus especialidades; y **CEREMONIAS E HITOS**, donde NNJ pueden ver los hitos de su progresión, fotografías de ceremonias y las fechas y lugares de las mismas.
 
 ![Seguimiento de Progresión](./docs/manual/screenshots/10_progresion_evaluacion.png)
 *Figura 10.1: Panel de progresión personal y desafíos educativos.*
 
-- Periódicamente, cada joven ingresa a su perfil de progresión y evalúa sus desafíos educativos en una **escala cuantitativa del 1 al 8**:
-  - `1 - 2`: Desafío no iniciado o en fase de descubrimiento.
-  - `3 - 4`: Desafío en práctica inicial.
-  - `5 - 6`: Conducta consolidada y demostrada habitualmente en la patrulla.
-  - `7 - 8`: Maestría y capacidad de enseñar o inspirar a otros compañeros.
+### 10.1. Asignar Etapas y Celebrar Ceremonias
 
-### 10.3. Cierre de Ciclo y Radar Comparativo (Joven, Dirigente, Apoderado)
-Al finalizar el ciclo, la plataforma genera un gráfico tipo radar sobre las 6 áreas de desarrollo (*Corporalidad, Creatividad, Carácter, Afectividad, Sociabilidad y Espiritualidad*) comparando 3 miradas:
+Para asignar una etapa de forma simple, primero seleccionamos al NNJ de la lista en la parte superior donde dice "**VER PROGRESIÓN DE:**"; luego de ello, en la esquina superior izquierda está el cuadro "**ASIGNAR ETAPA**": simplemente seleccionamos una etapa de la lista y queda asignada al NNJ.
+
+Sin embargo, la mejor manera o la manera adecuada es presionar el botón "**ENTREGAR INSIGNIA**" para que podamos colocar información de la ceremonia; eso a su vez colocará la insignia que indiquemos en la ventana que aparece. Los otros botones son para almacenar las ceremonias de cada NNJ: Promesa y Paso a la siguiente unidad.
+
+<details>
+<summary><strong>Ver Detalles</strong></summary>
+
+![Entregar Etapa](./docs/manual/screenshots/0101_progresion_etapa_1.png)
+![Entregar Etapa](./docs/manual/screenshots/0101_progresion_etapa_2.png)
+![Entregar Etapa](./docs/manual/screenshots/0101_progresion_etapa_3.png)
+![Entregar Promesa](./docs/manual/screenshots/0101_progresion_promesa.png)
+![Realizar Paso](./docs/manual/screenshots/0101_progresion_paso.png)
+
+</details>
+
+---
+
+### 10.2. Autoevaluación de Objetivos Educativos (Escala 1 al 8)
+
+- Periódicamente, cada NNJ puede ingresar a su perfil de progresión y evaluar sus desafíos educativos en una **escala cuantitativa del 1 al 8**; de la misma manera lo pueden hacer sus apoderados para hacer la misma evaluación sobre su NNJ y por supuesto que también pueden hacer lo mismo Guiadoras y Dirigentes para cada uno de los y las NNJ en su unidad:
+
+  - `1`: Siento que no se pudo ver el objetivo.
+  - `2`: Creo que la actividad algo tenía que ver con el objetivo.
+  - `3`: Sentí que en momentos desarrollé este objetivo.
+  - `4`: Desarrollo un tema en especial de este objetivo.
+  - `5`: Participé en la actividad desarrollando este objetivo.
+  - `6`: Me sentí cómodo desarrollando este objetivo y me gustó mucho.
+  - `7`: Logré desarrollar este objetivo y en conjunto con mis compañeros.
+  - `8`: Lo que logré en este objetivo se puede proyectar a mi vida.
+
+Además de evaluar en escala, la guiadora y el dirigente también pueden marcar el objetivo como logrado, esto por supuesto después de una conversación con la o el apoderado y el o la NNJ; esta acción hará avanzar el progreso del área, pero no hará lo mismo con el gráfico de radar a menos que hayan hecho una evaluación en la escala de 1 a 8.
+
+<details>
+<summary><strong>Ver Detalles</strong></summary>
+
+![Autoevaluación](./docs/manual/screenshots/0102_progresion_evaluacion_1.png)
+![Autoevaluación](./docs/manual/screenshots/0102_progresion_evaluacion_2.png)
+![Autoevaluación](./docs/manual/screenshots/0102_progresion_evaluacion_3.png)
+![Autoevaluación](./docs/manual/screenshots/0102_progresion_evaluacion_4.png)
+
+</details>
+
+---
+
+Esto también se relaciona con el proceso de [Evaluación del ciclo](#75-fase-5-evaluación-y-progresión), donde la plataforma genera un gráfico tipo radar sobre las 6 áreas de desarrollo (*Corporalidad, Creatividad, Carácter, Afectividad, Sociabilidad y Espiritualidad*) comparando 3 miradas:
 1. **La autopercepción del joven**: Su propia autoevaluación.
 2. **La mirada pedagógica del dirigente**: Calificación asignada por el equipo de unidad.
 3. **La percepción familiar**: Evaluación completada por el apoderado desde el hogar.
 
-Esta comparativa triangular permite una conversación rica y constructiva en el consejo de unidad al momento de planificar el siguiente ciclo. Al cerrar oficialmente el ciclo, los datos se archivan en el historial histórico y la unidad queda lista para un nuevo diagnóstico.
+Esta comparativa triangular permite una conversación rica y constructiva en el consejo de unidad al momento de planificar el siguiente ciclo. Al cerrar oficialmente el ciclo, los datos se archivan en el historial y la unidad queda lista para un nuevo diagnóstico.
+
+---
+
+### 10.3. Módulo de Especialidades en 4 Fases Metodológicas
+
+Las especialidades también pueden ser trabajadas a través de la aplicación: en la pestaña de progresión hacemos clic en la sub-pestaña "**MIS ESPECIALIDADES**", ahí podremos ver el listado de NNJ de la unidad y además las tutorías de especialidades que tenga o haya tomado la guiadora y/o dirigente.
+
+Para cualquier NNJ solo deben hacer clic en el botón **🎖️ Nueva Especialidad** para comenzar un proceso de especialidad; es un proceso que consta de 4 pasos que explicamos más abajo y que la aplicación maneja con un asistente donde deben completar la información.
+
+¿Qué pasa con las unidades mayores? **AVANZADA** y **CLAN** en esta pestaña pueden trabajar sus proyectos personales y colectivos también con un asistente que deben ir completando en la medida que desarrollan sus proyectos; funciona relativamente similar, por lo que explicaremos acá el proceso de especialidades y dejaremos que pioneras, pioneros y caminantes exploren la aplicación para sus proyectos.
+
+![Módulo de Especialidades](./docs/manual/screenshots/0103_progresion_especialidades_1.png)
+*Figura 10.2: Las 4 fases metodológicas de una especialidad (Sondeo, Exploración, Planificación, Ejecución).*
+
+El sistema acompaña al scout en el desarrollo de sus especialidades vocacionales mediante sus 4 etapas reglamentarias:
+1. **Exploración**: El participante elige un tema de interés (ej: Astronomía, Primeros Auxilios, Cocina, Fotografía).
+2. **Planificación**: Se asigna un **Monitor de Especialidad** (dirigente del grupo o profesional externo de la comunidad) y se pactan los objetivos a cumplir, se diseñan tareas concretas con plazos definidos y vinculación con las actividades de campamento.
+3. **Desarrollo**: El beneficiario demuestra prácticamente sus conocimientos ante su unidad o equipo y el monitor aprueba la entrega de la insignia.
+4. **Reconocimiento**: Se le entrega un diploma de certificación de la especialidad, mientras espera la ceremonia de entrega de la insignia de su unidad.
+
+La aplicación contiene un catálogo similar al que existe para cada unidad en documentos institucionales con el listado completo de especialidades estándar, pero también permitirá hacer especialidades personalizadas para cada NNJ.
+
+![Catálogo de Especialidades](./docs/manual/screenshots/0103_progresion_especialidades_2.png)
+*Figura 10.2: Catálogo de especialidades.*
+
+---
+
+#### 10.3.1. Fase 1 de la Especialidad: Exploración
+
+El paso 1 de la fase de exploración es para que NNJ puedan ver qué especialidades se motivan a realizar; lo primero es que elijan un área entre las 6 existentes:
+  - *Arte y Cultura*
+  - *Deportes y Juegos*
+  - *Ciencia y Tecnología*
+  - *Aire Libre*
+  - *Espiritualidad*
+  - *Servicio*
+
+Dentro de esas áreas aparecerán diferentes especialidades en la lista de más abajo, o pueden crear su propia especialidad; cuando seleccionamos la especialidad podremos visualizar abajo la insignia propuesta por la institución.
+
+![Fase 1 Selección de Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_1.png)
+![Fase 1 Selección de Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_1a.png)
+
+En el paso 2 las y los NNJ pueden poner qué averiguaron sobre la especialidad y tienen dos alternativas: Guardar eso para más adelante o avanzar hacia la fase de planificación. En caso de que la hayan guardado para más adelante, el progreso se guardará en la pestaña *Mis Especialidades* de él o la NNJ; esta puede ser retomada después en cualquier momento haciendo clic en la especialidad y avanzando a la siguiente fase.
+
+Si se abre desde la pestaña de *Mis Especialidades*, el o la NNJ puede hacer modificaciones a su exploración de especialidad y guardarla, eliminarla, pausarla o pasar a la siguiente fase.
+
+![Fase 1 Selección de Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_1b.png)
+![Fase 1 Selección de Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_1c.png)
+![Fase 1 Selección de Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_1d.png)
+
+---
+
+#### 10.3.2. Fase 2 de la Especialidad: Planificación
+
+La planificación es la segunda fase de la especialidad: en ella la o el NNJ elige un tutor o monitor de la especialidad, una persona que lo guíe y verifique sus pruebas; puede ser una persona del grupo o una persona externa. Si es una persona del grupo, esta persona luego la tendrá en "Mis Tutorías" para poder revisar sus pruebas.
+
+Lo primero es que el o la NNJ decida sus metas para la especialidad: ¿para qué quiere hacer la especialidad? ¿Qué espera aprender de la especialidad? Con la meta clara podemos definir las tareas; cada tarea que se decida entre el monitor y la o el NNJ queda registrada con una fecha de cumplimiento, y las fechas se pueden modificar después en caso de ser necesario.
+
+Dentro de las tareas está la casilla **¿Esta tarea involucra una actividad con la unidad? (Agendar al Calendario)**: si se marca esta casilla se agrega una actividad dentro del ciclo de la unidad en la fecha que se seleccionó para esa tarea.
+
+Se pueden agregar todas las tareas que se estime conveniente de acuerdo con la meta que se decidió para la especialidad. Finalmente, al igual que en la fase anterior, la planificación se puede guardar para después o se puede avanzar a la siguiente fase.
+
+![Fase 2 Tareas de la Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_2a.png)
+![Fase 2 Tareas de la Especialidad](./docs/manual/screenshots/0103_progresion_especialidades_fase_2b.png)
+
+---
+
+#### 10.3.3. Fase 3 de la Especialidad: Desarrollo
+
+El Desarrollo es la Fase 3, donde la o el NNJ realizará las pruebas que acordó en la Fase de Planificación; para ello entregará la evidencia compartiendo archivos o fotografía o lo que corresponda a la prueba en cuestión.
+
+Cada prueba puede ser reagendada a otra fecha, se le puede hacer una ficha para planificar una actividad o se le puede subir la evidencia de que la prueba fue cumplida; una vez que el monitor o tutor de la especialidad da su visto bueno a la prueba se pasa a la siguiente prueba, y así sucesivamente hasta cumplir con toda la especialidad.
+
+<details>
+<summary><strong>Ver Detalles</strong></summary>
+
+Subir evidencia de prueba:
+
+![Especialidad - Fase 3](./docs/manual/screenshots/0103_progresion_especialidades_fase_3a.png)
+![Especialidad - Fase 3](./docs/manual/screenshots/0103_progresion_especialidades_fase_3b.png)
+![Especialidad - Fase 3](./docs/manual/screenshots/0103_progresion_especialidades_fase_3c.png)
+
+Del lado del monitor de la especialidad, en cada avance desde que es marcado como monitor recibirá una notificación, incluida la entrega de las tareas para que pueda revisarlas.
+
+![Especialidad - Fase 3 - Notificaciones del Monitor](./docs/manual/screenshots/0103_progresion_especialidades_fase_3d.png)
+
+Luego, en la pestaña **MIS ESPECIALIDADES** -> **MIS TUTORÍAS**, el monitor podrá ver el mensaje pendiente de aprobación sobre la especialidad para poder revisarla y aprobarla. Para revisarla haga clic en el enlace que dejó el o la NNJ; luego puede aprobar o corregir o hacer una observación sobre la tarea para que la o el NNJ corrija y vuelva a entregar.
+
+![Especialidad - Fase 3 - Mis Tutorías](./docs/manual/screenshots/0103_progresion_especialidades_fase_3e.png)
+![Especialidad - Fase 3 - Mis Tutorías](./docs/manual/screenshots/0103_progresion_especialidades_fase_3f.png)
+![Especialidad - Fase 3 - Mis Tutorías](./docs/manual/screenshots/0103_progresion_especialidades_fase_3g.png)
+
+Cuando el monitor ha validado la tarea, la o el NNJ verá que la barra de progreso de su especialidad avanza.
+
+![Especialidad - Fase 3 - Mis Tutorías](./docs/manual/screenshots/0103_progresion_especialidades_fase_3h.png)
+
+Si para una tarea es necesario crear una actividad, el botón **CREAR FICHA PARA ESTA TAREA** permite crear el borrador de una actividad y luego con el botón **✏️ Editar** podemos [agregar la información necesaria](#81-creación-de-contenidos-y-taxonomías); cualquier actividad que cree un o una NNJ quedará como borrador hasta que un dirigente o guiadora apruebe su publicación. Sin embargo, crear la ficha no dará el paso de aprobación: necesitamos enviar la información de evidencia; si la evidencia era la ficha, entonces se puede colocar la URL de la ficha como evidencia, pero el comentario de Autoevaluación de el o la NNJ es vital para el progreso de la especialidad.
+
+![Especialidad - Fase 3 - Crear Ficha para esta tarea](./docs/manual/screenshots/0103_progresion_especialidades_fase_3i.png)
+![Especialidad - Fase 3 - Crear Ficha para esta tarea](./docs/manual/screenshots/0103_progresion_especialidades_fase_3j.png)
+
+También es posible hacer correcciones a través de la aplicación, solicitando gestiones por parte del monitor a la o el NNJ; en la medida que se vaya dando el flujo, los mensajes aparecerán o desaparecerán cuando el o la NNJ haga modificaciones en las entregas.
+
+![Especialidad - Fase 3 - Crear Ficha para esta tarea](./docs/manual/screenshots/0103_progresion_especialidades_fase_3k.png)
+![Especialidad - Fase 3 - Crear Ficha para esta tarea](./docs/manual/screenshots/0103_progresion_especialidades_fase_3l.png)
+![Especialidad - Fase 3 - Crear Ficha para esta tarea](./docs/manual/screenshots/0103_progresion_especialidades_fase_3m.png)
+
+Cuando todas las tareas estén aprobadas se habilitará la última fase, la ceremonia de entrega.
+
+</details>
+
+---
+
+#### 10.3.4. Fase 4 de la Especialidad: Reconocimiento
+
+La última fase se habilita después de que todas las tareas estén aprobadas; se le informa al equipo de unidad que se completó el proceso de la especialidad para que hagan la ceremonia de entrega de insignia correspondiente, pero la aplicación hace lo suyo también: entrega un diploma de Especialidad que se puede descargar mientras exista la aplicación por parte de la o el NNJ.
+
+![Fase 4 Validación de la Especialidad](./docs/manual/screenshots/0104_progresion_especialidades_fase_4a.png)
+![Fase 4 Validación de la Especialidad](./docs/manual/screenshots/0104_progresion_especialidades_fase_4b.png)
+
+Cuando el monitor presiona el botón **APROBAR ESPECIALIDAD Y FIRMAR**, la siguiente ventana le pedirá su firma; esta aparecerá luego en el diploma que genera la aplicación.
+
+![Fase 4 Validación de la Especialidad - Firma](./docs/manual/screenshots/0104_progresion_especialidades_fase_4c.png)
+
+Cuando el monitor haya firmado, el siguiente paso es del nuevo **especialista**, que simplemente debe hacer un resumen de lo que aprendió y dar una evaluación final de la especialidad y luego solicitar el reconocimiento.
+
+![Fase 4 Validación de la Especialidad - Evaluación del Especialista](./docs/manual/screenshots/0104_progresion_especialidades_fase_4d.png)
+
+Y con la evaluación final del nuevo especialista, el siguiente paso vuelve al monitor para entregar el Certificado.
+
+![Fase 4 Validación de la Especialidad - Evaluación del Especialista](./docs/manual/screenshots/0104_progresion_especialidades_fase_4e.png)
+
+Como el monitor ha aprobado la especialidad técnica, el equipo de unidad puede ingresar la fecha en la que se entregará la insignia y firmar para expedir el certificado oficial del grupo.
+
+![Fase 4 Validación de la Especialidad - Fecha de Ceremonia](./docs/manual/screenshots/0104_progresion_especialidades_fase_4f.png)
+
+Al poner la fecha y aprobar, lo siguiente será la firma de la guiadora o dirigente que también irá en el diploma de la especialidad.
+
+![Fase 4 Validación de la Especialidad - Firma Dirigente o Guiadora](./docs/manual/screenshots/0104_progresion_especialidades_fase_4g.png)
+
+Ya con eso se iniciará la descarga del PDF para que lo puedan imprimir y después tanto la o el NNJ, como sus dirigentes y guiadoras, podrán descargar el certificado.
+
+![Fase 4 Validación de la Especialidad - Descarga del Certificado](./docs/manual/screenshots/0104_progresion_especialidades_fase_4h.png)
+![Fase 4 Validación de la Especialidad - Descarga del Certificado](./docs/manual/screenshots/0104_progresion_especialidades_fase_4i.png)
+
+Así se verá el Certificado de la Especialidad:
+
+![Fase 4 Validación de la Especialidad - Certificado](./docs/manual/screenshots/0104_progresion_especialidades_fase_4j.png)
+
+---
 
 ### 10.4. Ceremonias e Hitos de Progresión
 - Registro formal de investiduras de etapas (ej. *Cernícalo, Halcón, Cóndor* en Tropa o *Pista, Senda, Rumbo* en Manada) y entrega de Promesas Scouts.
 - Se registra la fecha exacta, lugar del campamento, dirigentes presentes, testigos de patrulla y la fotografía oficial de la ceremonia.
 
-### 10.5. Módulo de Especialidades en 4 Fases Metodológicas
-
-![Módulo de Especialidades](./docs/manual/screenshots/10_especialidades_4fases.png)
-*Figura 10.2: Las 4 fases metodológicas de una especialidad (Sondeo, Exploración, Planificación, Ejecución).*
-
-El sistema acompaña al scout en el desarrollo de sus especialidades vocacionales mediante sus 4 etapas reglamentarias:
-1. **Sondeo**: El participante elige un tema de interés (ej: Astronomía, Primeros Auxilios, Cocina, Fotografía).
-2. **Exploración**: Se asigna un **Monitor de Especialidad** (dirigente del grupo o profesional externo de la comunidad) y se pactan los objetivos a cumplir.
-3. **Planificación**: Se diseñan tareas concretas con plazos definidos y vinculación con las actividades de campamento.
-4. **Ejecución**: El beneficiario demuestra prácticamente sus conocimientos ante su unidad o comunidad y el monitor aprueba la entrega de la insignia.
-
----
-
 ## 11. Inventario y Custodia de Materiales
 
-![Gestión de Inventario](./docs/manual/screenshots/06_inventario_materiales.png)
+![Gestión de Inventario](./docs/manual/screenshots/11_inventario_materiales.png)
 *Figura 6.1: Inventario institucional, estado de conservación y custodia por unidad.*
 
+El inventario funciona de forma sencilla: es una lista de artículos que se pueden crear, editar y eliminar, que almacena el estado de los objetos y dónde se encuentran ubicados. La ubicación es clave; con cada cambio o movimiento se debe registrar para que siempre se sepa en manos de quién se encuentra el objeto.
+
 Permite llevar el inventario físico del grupo sin perder rastro de los equipos de campamento:
-- **Ficha de Artículo**: Nombre, categoría (Cocina, Campamento, Herramientas, Transmisiones, Sanidad), cantidad total, modelo y número de serie.
-- **Estado de Conservación**: Clasificado en *Excelente*, *Bueno*, *En Reparación* o *Dado de Baja*.
-- **Garantías y Procedencia**: Registro de factura de compra, fecha de vencimiento de garantía o nombre del donante.
-- **Responsable de Custodia**: Dirigente o miembro del equipo asignado como guardalmacén del ítem.
+- **Ficha de Artículo**:
+  - *Nombre del Objeto*
+  - *Categoría* (Camping, Cocina, Material Didáctico, Herramientas, Uniformes, Alimentos, Otros)
+  - *Cantidad*
+  - *Marca*
+  - *Modelo*
+  - *Número de Serie*
+  - *Etiqueta del Inventario*
+- **Estado de Conservación**:
+  - *Estado Logístico* (Disponible, En Uso, En Reparación, Baja / Perdido)
+  - *Condición Física* (Nuevo, Casi Nuevo, Funcional, Deteriorado, Necesita Cambio, Roto)
+  - *Asignación* (Grupal, Bandada, Manada, Compañía, Tropa, Avanzada, Clan)
+- **Fotografía del Estado** (Permite agregar múltiples fotografías)
+- **Garantías y Procedencia**:
+  - *Origen* (Comprado, Donado)
+  - *Fecha de Adquisición*
+  - *Caducidad* (Alimentos)
+  - *¿Tiene Garantía?* (Sí, No)
+    - *Fecha Límite de Garantía*
+    - *Comprobante de Compra*
+- **Ubicación**: Una lista personalizable; puedes agregar nuevos lugares guardándolos al crear o editar un objeto del inventario.
+- **Responsable de Custodia**: Dirigente o miembro del equipo asignado como guardalmacén del ítem (Cuadro de texto libre).
+
+![Crear Objeto de Inventario](./docs/manual/screenshots/11_inventario_crear.png)
+
+Luego, para editar un objeto del inventario vamos al objeto y nos desplegamos hacia la derecha hacia los botones de **✏️** y **🗑️** para editar o eliminar el objeto respectivamente.
+
+![Editar o Eliminar Objeto de Inventario](./docs/manual/screenshots/11_inventario_editar_1.png)
+![Editar o Eliminar Objeto de Inventario](./docs/manual/screenshots/11_inventario_editar_2.png)
 
 ---
 
-## 12. Seguro Scout de Accidentes (AGSCh / MAPFRE)
+## 12. Planificación y Organización de Campamentos
 
-Ante cualquier lesión ocurrida durante una actividad oficial scout, el sistema guía al dirigente en un flujo automatizado para no perder la cobertura de la póliza nacional:
-- **Plazo Fatal**: La notificación a la Asociación Nacional debe realizarse dentro de un **plazo máximo de 8 días hábiles** desde ocurrido el siniestro.
-- **Asistente en 4 Pasos**:
-  1. Identificación del accidentado, fecha, hora y lugar geográfico del hecho.
-  2. Relato circunstanciado del accidente y registro de testigos presenciales.
-  3. Constatación de atención médica, centro asistencial, diagnóstico y médico tratante.
-  4. Firma digital del dirigente responsable en pantalla.
-- **Documentos Generados**: El sistema emite automáticamente el Formulario Oficial de Declaración de Accidentes de MAPFRE y la constancia de notificación institucional listos para ser enviados al correo oficial de seguros de la AGSCh.
+La última pestaña del panel se llama **CAMPAMENTOS** y sirve para tratar de simplificar algunas tareas repetitivas de un campamento; en concreto, para la planificación de los menús, los cronogramas de grupo y/o de unidad, el presupuesto y las compras, las visitas a lugares de campamento, entre otras cosas.
+
+**CAMPAMENTOS** nos permitirá acumular en un mismo lugar conocimientos sobre qué cosas funcionan y qué cosas no, nos permitirá simplificar la creación de menús y entender las porciones para con ello saber cuáles y qué cantidad de ingredientes comprar. Podemos crear recetas e ir colocando los ingredientes, establecer para cuántas personas es la receta y la aplicación hará el cálculo para saber cómo adaptar esa receta a la cantidad de personas que asiste a este o aquel campamento.
+
+Para crear nuestro primer campamento en la aplicación vamos a la pestaña **CAMPAMENTOS** y hacemos clic en el botón **➕ Nuevo Campamento**; eso abrirá una ventana emergente donde debemos llenar los datos básicos del campamento:
+
+- *Nombre del Campamento*: Puedes darle el nombre que quieras, pero se recomienda colocar el año para referencias posteriores.
+- *Responsable de Campamento*: Debes elegir una guiadora o dirigente de la lista desplegable; para que aparezca, el dirigente o guiadora debe estar registrado en la aplicación.
+- *Tipo de Campamento*: Elige una de las opciones; es más que nada para fines estadísticos posteriores de tu grupo.
+- *Lugar / Destino Tentativo*: En caso de que no se tenga aún un lugar específico al momento de crearlo, coloca un área donde quieren ir para colocar después las visitas a lugares.
+- *Fecha de Inicio* y *Fecha de Término*: Para calcular la cantidad de días; este es un dato crítico para todo el cálculo.
+- *Asistencia Estimada*: Para calcular porciones y espacio en el bus de traslado.
+
+Finalmente le damos al botón **COMENZAR PLANIFICACIÓN**.
+
+![Vista General de la Pestaña Campamentos](./docs/manual/screenshots/12_campamentos_gral.png)
+![Crear un nuevo campamento](./docs/manual/screenshots/12_campamentos_crear.png)
+
+Cuando hemos creado el campamento la vista será diferente; iremos viendo y explicando cada ítem acá abajo. Lo primero son las subpestañas y la información general: arriba tenemos una *lista desplegable* con todos los campamentos creados por el grupo, podemos seleccionar cualquiera de ellos. Luego tenemos 5 subpestañas:
+- *Presupuesto*: Que tendrá los costos generales del campamento.
+- *Alimentación*: Que tendrá el desglose alimentario, los ingredientes a comprar, las recetas y la asignación por día para cada comida.
+- *Transporte*: Donde podremos agregar cotizaciones de buses para elegir la mejor opción de traslado, con la correspondiente lista de chequeo de elementos por bus revisado.
+- *Lugar*: Para detallar las cotizaciones de lugares para el campamento, los costos por día por persona o por el costo total del lugar.
+- *Cronogramas*: Para colocar el cronograma grupal y/o por unidades; de esta manera sabremos los momentos de actividades grupales en caso de que existan para reservarlo en las actividades de cada unidad.
+
+![Subpestañas de Campamentos](./docs/manual/screenshots/12_campamentos_subpestanas.png)
+
+### 12.1. Presupuesto de Campamento
+
+La pestaña de **📊 PRESUPUESTO** de campamento permite una mirada rápida a los costos del campamento; en la parte superior tenemos el lugar, las fechas y el responsable del campamento.
+
+Más abajo en números grandes tenemos 4 conceptos de costos: el primero es el **costo total** del campamento, que se saca de cada una de las subpestañas mencionadas antes. El segundo es el **costo por participante**, el monto total dividido por la cantidad de personas que pagan; normalmente, por defecto la aplicación considera que los dirigentes, como voluntarios y adultos necesarios para que se pueda efectuar el campamento, no pagan, y lo mismo hace para los apoderados que vayan como voluntarios, por ejemplo, a cocinar o a apoyar en las tareas de campamento.
+
+Lo que nos lleva al tercer cuadro de presupuesto, que siempre se muestra: cuánto saldría el campamento por persona si es que los adultos voluntarios que asisten tuvieran que pagar el campamento. El último cuadro es cuánto está aportando cada persona que paga para que puedan asistir esos voluntarios al campamento.
+
+Más abajo tenemos el cuadro de **asistentes y exención para voluntarios**, donde podemos ajustar a la realidad la **cantidad de asistentes** y el **monto reservado para imprevistos** durante el campamento. Además está el cuadro de texto donde podemos indicar la cantidad que el grupo recaudó para asignarlo a todas y todos los y las NNJ; esto descontará ese valor del total del campamento. Dentro del mismo tenemos dos cuadros de check que permiten quitar la opción de que los voluntarios (por un cuadro guiadoras y dirigentes y por el otro check los apoderados) no paguen por el campamento.
+
+Más abajo en la pestaña de **📊 PRESUPUESTO** tenemos dos cuadros: el primero es la **Distribución del Presupuesto**, que permite ver cuánto se está gastando en cada ítem en general, y el segundo es **Otros Gastos y Materiales de Campamento**, que permite especificar y detallar los gastos de imprevistos de forma rápida; esto no quita la necesidad de rendir esos gastos donde corresponde en la pestaña de **[TESORERÍA](#6-tesorería-y-libro-financiero-digital)**.
+
+Al final tenemos el detalle de pagos individuales; acá podemos relacionar el campamento a una [Recaudación](#62-rendiciones-de-gastos) para que puedan dejar los comprobantes y registrar los ingresos.
+
+![Subpestaña Presupuesto](./docs/manual/screenshots/0121_campamentos_presupuesto.png)
+![Subpestaña Presupuesto](./docs/manual/screenshots/0121_campamentos_presupuesto_2.png)
+
+### 12.2. Alimentación de Campamento
+
+La subpestaña más compleja pero al mismo tiempo la más útil es la de **🍲 ALIMENTACIÓN**; en ella tenemos el **CRONOGRAMA**, las **COMPRAS** y el **PRESUPUESTO** de alimentación, cada una hace lo suyo.
+
+#### 12.2.1 CRONOGRAMA DE ALIMENTACIÓN
+
+El **CRONOGRAMA** de alimentación es el más complejo y sus funciones las detallamos acá:
+- Primero las *comidas por día de campamento*: podemos agregar o quitar las que necesitemos por día; cada comida se agrega en dos botones antes de agregarlas al cronograma, primero están las...
+- *Recetas Atómicas*, que son recetas de un solo elemento, por ejemplo, receta de arroz o carne al jugo; detallamos cómo se hace y cuántas porciones rinde. Luego tenemos...
+- Las *Plantillas de Menú*: para entenderlo, si en las recetas atómicas tenemos el arroz y la carne al jugo, acá tenemos la plantilla de la comida que pondremos en el Cronograma, es decir, Arroz con Carne al Jugo. Podemos agregar a las recetas atómicas la ensalada, el jugo, el postre, etc., y todo lo juntamos en esta *plantilla de menú* y lo colocamos en el cronograma.
+
+El **CRONOGRAMA** de alimentos en sí mismo también nos permitirá asignar turnos; por ejemplo, el día 1 el desayuno lo hace la manada, o la seisena 1, el almuerzo la tropa, etc.
+
+Como dato adicional, la aplicación ya trae algunas *Recetas Atómicas* y *Plantillas de Menú* para que sea más fácil comprender cómo funcionan; estas se pueden eliminar o editar, o agregar nuevas. Lo que viene en la aplicación fue creado aleatoriamente por lo que recomendamos que lo revise y vea las proporciones, o mejor aún que trabaje con las suyas; de todas maneras ambas se pueden compartir con otros grupos para facilitar el trabajo de todos.
+
+<details>
+<summary><strong>Ver Detalles</strong></summary>
+
+Primero en la parte superior tenemos los botones de **Recetas Atómicas** y **Plantillas de Menú**.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_1.png)
+
+Veamos primero las **Recetas Atómicas**: al presionar el botón se abrirá esta ventana. En la parte superior están los filtros: primero por tipo de horario de comida —no es lo mismo un almuerzo que un desayuno; en el desayuno encontraremos la leche, el té, el café, el pan con agregado, etc., y en el almuerzo los acompañamientos y los platos principales, etc.—; luego está el segundo filtro de detalle por categoría: el jugo, el té, el café y la leche estarán como bebidas mientras que el arroz estará como Agregado.
+
+Y si te preguntas *¿es necesario ese nivel de detalle?*, la respuesta es sí: sin ese detalle no se pueden calcular los ingredientes que hay que comprar y para qué días hay que tenerlos; por eso, aunque sea muy obvio cómo se hace, por ejemplo, un pan con paté, tenemos que colocarlo para que la aplicación pueda luego calcularlo. Y nunca olvidemos que esta aplicación se basa en la colaboración entre equipos, entre grupos, entre distritos y entre zonas; por eso lo que tú hagas hoy le facilitará el trabajo a los que vienen detrás.
+
+A la izquierda está el botón **+ Nueva Ficha** para crear una nueva ficha de receta atómica, y abajo están todas las recetas atómicas; cada receta, como se ve acá, se puede editar y eliminar.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_2.png)
+
+La edición y la creación son lo mismo en cuanto a la información que necesitamos ingresar, así que lo revisaremos a continuación editando una ficha: la primera parte es la clasificación y sin duda el campo más importante acá es el rendimiento del plato; en el ejemplo, vemos un arroz con zanahoria, calculamos que un kilo de arroz (paquete estándar) alcanza para 10 personas.
+
+Luego tenemos toda la clasificación que facilitará después encontrar la receta; el último elemento es si el plato es apto para vegetarianos, intolerantes a la lactosa y celíacos.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_3.png)
+
+La segunda sección de la *receta atómica* son los ingredientes para la preparación; acá debemos detallar con la mayor precisión posible para que la aplicación pueda después hacer el cálculo de las compras necesarias. El arroz es un buen ejemplo, porque requiere elementos que podemos pasar por alto en algunas ocasiones, como la cantidad de aceite o de sal.
+
+Cada ingrediente tiene los mismos elementos que le permitirán el cálculo a la aplicación:
+- *Ingrediente*: para poner el nombre del ingrediente.
+- *Categoría*: para ayudar a la clasificación y posterior compra.
+- *Cantidad*: que está relacionada con la *unidad* al lado.
+- *Unidad*: de a cuánto viene el contenedor del ingrediente.
+- *Contenedor de*: en referencia al formato de compra.
+- *Alcanza para*: este valor, si está vacío, tomará el valor que pusimos en la sección anterior.
+- *Valor de Referencia*: para poder hacer los cálculos en general; no es tan relevante ya que también lo detallaremos en la pestaña de *Compras*.
+- *🗑️*: para eliminar el ingrediente.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_4.png)
+
+Finalmente, las instrucciones de preparación de la receta y el botón Cerrar: instrucciones claras pueden facilitar el trabajo a quien lo prepare; no tome nada como obvio y sea detallado. En la parte superior estaba el botón **Guardar Ficha** para que pueda guardar los cambios, mientras que el botón **Volver a la Lista** le permitirá volver al listado de *recetas atómicas*.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_5.png)
+
+Veamos ahora las **PLANTILLAS DE MENÚ**: una plantilla contiene una o varias *recetas atómicas*; desde ahí es fácil comprenderlo: como ya creamos la receta del arroz, podemos utilizarla varias veces en una plantilla, porque puede ser arroz con vienesas, arroz con pollo, arroz con carne vegetal, etc.
+
+Arriba tenemos los filtros por rango horario o por comidas principales en Chile, y luego el botón para **➕ Crear Plantilla de Menú**; en cada plantilla tenemos los botones para *✏️ Editar* y para *🗑️* eliminar una plantilla, además cada plantilla detalla las **recetas atómicas** que utiliza.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_6.png)
+
+Ahora, al hacer clic en *✏️ Editar* veremos arriba primero la clasificación de la plantilla: el *Nombre*, el *Tiempo de Comida* recomendado y la *Descripción* de esta plantilla.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_7.png)
+
+Abajo tenemos los slots para cada alimento, que deberían servir para asignar distintos tipos de *recetas atómicas* por cada horario; la cantidad de slots cambia de acuerdo al **Tiempo de Comida** que hayamos seleccionado.
+
+En el cuadro de texto escribimos o seleccionamos de la lista que se despliega.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_8.png)
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_9.png)
+
+Cuando hayamos completado la plantilla iremos al **CRONOGRAMA** de Alimentos; aquí podremos eliminar un alimento —por ejemplo, el desayuno del día uno probablemente sea de viaje por lo que lo podemos quitar— o podemos agregar las comidas que estimemos necesarias; además podemos moverlas con las flechas para cambiarlas de ubicación, cada día es independiente del otro.
+
+Y lo más importante, el botón **✏️ Editar** nos permite agregar la plantilla a ese horario de colación.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_10.png)
+
+¿Qué podemos **✏️ Editar**? Todo lo que puede componer ese menú; en el ejemplo, seleccionamos editar un desayuno, por lo que solo podremos usar plantillas que se hayan clasificado con *Tiempo de Comida* Desayuno. Más abajo podemos asignar un turno para la unidad que vaya a preparar la comida de ese menú.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_11.png)
+
+¿Y qué pasa si no tenemos una plantilla de menú adecuada? Podemos configurarla aquí mismo o podemos colocar todas las *recetas atómicas* que necesitemos en los slots de más abajo, para dar la mayor flexibilidad posible a esto.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_12.png)
+
+Finalmente abajo colocamos la descripción del menú y los comentarios y presionamos el botón Guardar.
+
+![Cronograma de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_13.png)
+
+</details>
+
+#### 12.2.2 Compras de Alimentación
+
+La pestaña **COMPRAS** es para detallar las compras: cuando configuramos las recetas, las plantillas y las asignamos a un día dentro del [cronograma](#1221-cronograma-de-alimentación), la aplicación desglosa sus ingredientes indicándote cuántos necesitas comprar. Para eso está la pestaña de Compras, donde le asignas un valor a cada unidad y la aplicación realiza el cálculo para los totales.
+
+Dentro de la pestaña **COMPRAS** puedes indicar dónde realizaste las cotizaciones; para eso está el botón **proveedores**, ahí podemos indicar, por ejemplo, la página web de donde sacamos el valor de referencia o el lugar físico. Además, cuando la compra ya se ha hecho podemos marcarla como comprada con una casilla de check para que todo el equipo sepa que ya fue comprada.
+
+Finalmente, todo esto lo podemos exportar a un Excel que contenga toda la información para cuando lo podamos necesitar.
+
+![Compras de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_14.png)
+![Compras de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_15.png)
+
+#### 12.2.3 Presupuesto de Alimentación
+
+La última pestaña es la de Presupuesto; no hay mucho que decir, es un resumen del presupuesto de alimentación desglosado por ítem, y donde podemos configurar, por ejemplo, el consumo de pan por persona por día y el valor del pan por unidad. Igual de importante es el campo que indica **Margen Imprevistos (%)**: este es un porcentaje que aplica solo a la alimentación y está pensado para casos donde NNJ se pueden agregar a última hora; el valor por defecto es 5%, pero si lo estima puede dejarlo en 0 para que no sume valores adicionales como, por ejemplo, a la cantidad de panes o al valor total de la alimentación.
+
+![Compras de Alimentos](./docs/manual/screenshots/0122_campamentos_alimentacion_16.png)
+
+### 12.3 Transporte hacia el Campamento
+
+La pestaña de Transporte tiene dos botones: el primero es **📋 Realizar Inspección Técnica**, que sirve para abrir una lista de revisión sobre el estado de un bus visitado; el segundo es **➕ Nueva Cotización**, que permite agregar el valor de una cotización de buses.
+
+<details>
+<summary><strong>Ver Lista de Revisión de Buses</strong></summary>
+
+La lista incluye 23 puntos de revisión, además de la confirmación de la documentación oficial de acuerdo a la ley del tránsito; también existe la opción de descargar una versión en PDF para casos donde no exista señal de internet. La revisión también permite adjuntar imágenes de evidencia del bus.
+
+Los 23 puntos son los siguientes:
+- Inspección Visual General
+- Estado de los Neumáticos
+- Neumáticos de Repuesto
+- Fuga de Líquidos
+- Luces Bajas del Bus
+- Luces Altas del Bus
+- Luces Marcha Atrás del Bus
+- Luces de Posicionamiento del Bus
+- Luces de Freno del Bus
+- Luces Intermitentes del Bus
+- Parabrisas
+- Limpiaparabrisas y sus Plumillas
+- Ventanas del Bus
+- Salida de Emergencia del Bus
+- Asientos Anclados Firmemente
+- Todos los Cinturones de Seguridad Presentes
+- Funcionamiento Operativo de los Cinturones
+- Iluminación Interior del Bus
+- Baño Operativo y Limpio
+- Portamaletas y Cierre Adecuado
+- Niveles de Líquidos Correspondientes
+- Revisión de los Frenos del Bus
+- Capacidad Máxima de Pasajeros del Bus
+
+![Lista de Revisión de Buses](./docs/manual/screenshots/0123_campamentos_transporte_check.png)
+![Lista de Revisión de Buses](./docs/manual/screenshots/0123_campamentos_transporte_check_.png)
+
+</details>
 
 ---
 
-## 13. Planificación y Organización de Campamentos
+<details>
+<summary><strong>Ver Nueva Cotización</strong></summary>
 
-## 14. Panel de Administración del Sitio (`/administracion`)
+![Agregar Nueva Cotización de Bus](./docs/manual/screenshots/0123_campamentos_transporte_cotiza.png)
 
-![Panel de Administración CMS](./docs/manual/screenshots/12_panel_administracion_cms.png)
+</details>
+
+---
+
+De esta manera cada dirigente, guiadora o apoderado que tenga un contacto de bus puede ir dejando las cotizaciones en la aplicación para facilitar la decisión: a cada cotización se le puede inspeccionar, se puede editar o eliminar, muestra el valor del bus y el valor del bus dividido en la cantidad de asientos; la opción **✓ Seleccionada** se traspasa al presupuesto del campamento.
+
+![Vista de la pestaña Transporte con una opción seleccionada](./docs/manual/screenshots/0123_campamentos_transporte_cotizaciones.png)
+
+### 12.4 Lugar de Campamento
+
+El **Lugar** de campamento funciona relativamente similar al bus: lo que permite esta pestaña es agregar cotizaciones de lugares de campamento y elegir el más adecuado a las necesidades. Esos lugares que se cotizan quedarán almacenados en la aplicación y podrán ser utilizados posteriormente para otros campamentos en caso de que puedan ser considerados.
+
+![Vista de la pestaña lugares](./docs/manual/screenshots/0124_campamentos_lugar_1.png)
+![Crear cotización de lugar](./docs/manual/screenshots/0124_campamentos_lugar_2.png)
+
+Cuando creamos un lugar quedará en la parte de abajo para poder ser utilizado después en otros campamentos, pero también aparecerá como tarjeta para el campamento en que fue agregado, mientras que arriba, como tarjetas, estarán los lugares siendo considerados para el campamento actual.
+
+![Vista de la pestaña lugares con lugares históricos](./docs/manual/screenshots/0124_campamentos_lugar_3.png)
+
+### 12.5 Cronogramas de Campamento
+
+El cronograma funciona de forma muy simple: primero, al cronograma se pueden ingresar momentos grupales y/o momentos de unidad. Los momentos grupales pueden ser Colores, horarios de colación, momentos del creador o lo que su grupo estime, y los momentos de unidad en general deberían ser las actividades que van a realizar durante el campamento; podemos colocar ceremonias si queremos que las demás personas del grupo sepan el horario y lugar donde se realizarán, etc.
+
+Para agregar un momento grupal, vamos a la pestaña **🌟 Momentos Grupales** y presionamos el botón **+ Nuevo Momento Grupal**, o podemos hacer clic en el día en que queremos colocar el momento grupal y hacer clic en el botón **➕ Agregar Momento Grupal**. *LA REGLA* es que los momentos grupales en el cronograma están por sobre los momentos de unidad, por lo que ninguna unidad puede colocar algo en el horario y día en que hay un momento grupal.
+
+Los momentos de unidad se agregan de la misma forma, solo que se tiene que seleccionar primero la unidad a la que se agrega el momento del cronograma.
+
+<details>
+<summary><strong>Ver Vista general del cronograma de unidad</strong></summary>
+
+![Vista general del cronograma de unidad](./docs/manual/screenshots/0125_campamentos_cronograma_unidad_gral.png)
+
+</details>
+
+---
+
+![Vista general del cronograma de unidad](./docs/manual/screenshots/0125_campamentos_cronograma_grupo_gral.png)
+
+---
+
+Una vez que hayamos presionado el botón se abrirá este formulario: lo completas con los datos que solicita; si, por ejemplo, un momento se realizará todos los días a la misma hora, como Colores o la levantada, marcas todos los días e ingresas el horario y el responsable. ¿Y si el momento fuera una actividad? Entonces en la parte de más abajo del formulario puedes vincular el momento con una actividad que hayas [agregado al blog](#81-creación-de-contenidos-y-taxonomías).
+
+<details>
+<summary><strong>Ver Formulario de Momento de Unidad</strong></summary>
+
+![Formulario de Momento de Unidad](./docs/manual/screenshots/0125_campamentos_cronograma_unidad_form.png)
+
+</details>
+
+---
+
+![Formulario de Momento de Unidad](./docs/manual/screenshots/0125_campamentos_cronograma_grupo_form.png)
+
+---
+
+## 13. Panel de Administración del Sitio (`/administracion`)
+
+¿Dónde se personaliza la aplicación para que sea única para mi grupo? En la administración: acá solo puede ingresar el usuario que tenga el rol admin; cualquier otra persona que coloque `/administracion` no verá absolutamente nada.
+
+Arriba tenemos varias pestañas donde podremos realizar toda la personalización del sitio; acá las enumeramos y detallamos, pero lo mejor es que lo explores y personalices tú mismo.
+
+- **🏠 INICIO**:
+  - Acá puedes personalizar toda la página de inicio: puedes cambiar las imágenes que se muestran en la sección de *Hero*, el mensaje que aparece o directamente desactivar la sección. Cada una de las secciones del inicio son personalizables y se pueden desactivar; por ahora no es posible agregar nuevas secciones, pero sí es posible cambiar los colores de cada sección.
+- **📰 HEADER**:
+  - El Header es la barra superior que puedes ver en todas las páginas; acá puedes personalizar el nombre de la aplicación, el de tu grupo, los logos de grupo, el nombre de la personalidad jurídica, el RUT de la personalidad jurídica, la zona, el distrito, el slogan, los nombres de los botones (panel y acceder) y los colores. Hay dos header y la diferencia radica en sus colores: el segundo header se ve en los artículos y en el panel de administración, y el header original es el de la página de inicio.
+  ![Header](./docs/manual/screenshots/13_administracion_header.png)
+- **🏁 FOOTER**:
+  - El footer es la sección inferior que se ve en todas las páginas (o casi todas); acá puedes personalizar sus colores y sus textos, la *dirección* del grupo, el *mapa*, las instituciones padres y el logo que aparece abajo (te recomiendo que el logo sea más alargado y no cuadrado).
+  ![Footer](./docs/manual/screenshots/13_administracion_footer.png)
+- **🌐 GLOBAL**:
+  - Es principalmente para los colores generales de la aplicación e información sobre la aplicación cuando se instala en dispositivos.
+- **🔗 REDES SOCIALES**:
+  - Es para personalizar las redes sociales de tu grupo y en dónde van a ir ubicadas y visibles.
+- **📋 MENÚ DE NAVEGACIÓN**:
+  - Es para personalizar el menú que aparece al hacer clic en el ícono de hamburguesa (≡); se puede también restringir a usuarios que hayan ingresado o con cierto rol la visualización de elementos del menú.
+- **📄 CONTENIDO**:
+  - Acá puedes crear páginas estáticas para tu grupo como, por ejemplo, información sobre la institución patrocinante o la historia de tu grupo.
+- **⚜️ UNIDADES**:
+  - En unidades puedes personalizar las unidades que tiene tu grupo, su nombre, su logo, sus colores, etc. También puedes crear nuevas unidades; si por ejemplo hay más de una manada o más de una tropa en tu grupo, este es el lugar para crearlas.
+
+
+![Panel de Administración CMS](./docs/manual/screenshots/13_panel_administracion_cms.png)
 *Figura 12.1: Panel de administración para páginas fijas, menús y configuración distrital.*
 
 Acceso exclusivo para el Administrador de la plataforma (`rol_id = 1`) para personalizar la presencia digital del grupo o distrito:
@@ -1499,4 +2198,4 @@ Acceso exclusivo para el Administrador de la plataforma (`rol_id = 1`) para pers
 
 ---
 
-*¡Buena Caza, Buena Ruta y Siempre Listos para Servir!* ⚜️
+*¡Buena Caza, Buena Aventura y Buen Remar!* ⚜️

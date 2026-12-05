@@ -1,15 +1,20 @@
 # Plataforma Web Multi-Tenant (PWA) para Distritos de Guías y Scouts ⚜️
 
 > **Plataforma unificada para Distritos Scouts y sus Grupos federados.**  
-> Permite a una organización distrital (ej: `distritolagranja.cl`) albergar de forma autónoma, soberana y segura a todos sus grupos scouts en sus propios subdominios (`sanfrancisco.distritolagranja.cl`, `nuamana.distritolagranja.cl`), compartiendo un único servidor VPS económico sin duplicar bases de datos ni agotar la memoria RAM.
+> Permite a una organización distrital (ej: `distrito.cl`) albergar de forma autónoma, soberana y segura a todos sus grupos scouts en sus propios subdominios (`sanfrancisco.distrito.cl`, `nuamana.distrito.cl`), compartiendo un único servidor VPS económico sin duplicar bases de datos ni agotar la memoria RAM.
 
 [Basada en la arquitectura de la PWA del Grupo Guías y Scouts Nua Mana](https://nuamana.cl)
 
-> 🚀 **Documentación Técnica Específica de Infraestructura:**  
-> Consulta la **[Guía de Despliegue en Dokploy (DOKPLOY_DEPLOY.md)](DOKPLOY_DEPLOY.md)** para la configuración de Traefik, certificados SSL Wildcard Let's Encrypt con DNS-01 Challenge y variables de entorno.
+[![Manual de Uso](https://img.shields.io/badge/📘_Manual_de_Uso-MANUAL__DE__USO.md-1d4ed8?style=for-the-badge)](MANUAL_DE_USO.md)
+[![Despliegue en Dokploy](https://img.shields.io/badge/🚀_Guía_de_Despliegue-DOKPLOY__DEPLOY.md-0f766e?style=for-the-badge)](DOKPLOY_DEPLOY.md)
 
-> 📘 **Manual de Usuario por Pestañas:**  
-> Consulta el **[Manual de Uso Completo (MANUAL_DE_USO.md)](MANUAL_DE_USO.md)** para conocer a fondo cada una de las 12 pestañas del `/panel` (fichas médicas, libro de caja, actas, progresión, etc.).
+> [!TIP]
+> **📘 Manual de Uso Completo ([MANUAL_DE_USO.md](MANUAL_DE_USO.md))**  
+> Guía paso a paso con capturas de pantalla para cada módulo de `/panel` y `/administracion` (configuración inicial, fichas médicas, autorizaciones, actas, tesorería, ciclo de programa, blog educativo, bitácoras, progresión, especialidades, inventario y campamentos).
+
+> [!NOTE]
+> **🚀 Guía de Despliegue en Dokploy ([DOKPLOY_DEPLOY.md](DOKPLOY_DEPLOY.md))**  
+> Documentación técnica de infraestructura: configuración de Traefik, certificados SSL Wildcard Let's Encrypt con desafío DNS-01 en Cloudflare y variables de entorno.
 
 ---
 
@@ -36,10 +41,10 @@
 
 ```mermaid
 flowchart TD
-    DNS["Cloudflare DNS (*.distritolagranja.cl)"] --> Traefik["Traefik Proxy (Dokploy VPS)"]
-    Traefik -->|distritolagranja.cl| Apex["Portal Distrital (Directorio, Comisiones, Actas Distritales)"]
-    Traefik -->|sanfrancisco.distritolagranja.cl| GroupSF["Grupo San Francisco (Azul/Amarillo)"]
-    Traefik -->|nuamana.distritolagranja.cl| GroupNM["Grupo Nua Mana (Rojo/Amarillo)"]
+    DNS["Cloudflare DNS (*.distrito.cl)"] --> Traefik["Traefik Proxy (Dokploy VPS)"]
+    Traefik -->|distrito.cl| Apex["Portal Distrital (Directorio, Comisiones, Actas Distritales)"]
+    Traefik -->|sanfrancisco.distrito.cl| GroupSF["Grupo San Francisco (Azul/Amarillo)"]
+    Traefik -->|nuamana.distrito.cl| GroupNM["Grupo Nua Mana (Rojo/Amarillo)"]
     Apex --> SingleDB[("PostgreSQL Único con RLS + grupo_id")]
     GroupSF --> SingleDB
     GroupNM --> SingleDB
@@ -55,7 +60,7 @@ flowchart TD
 ## 🧭 PARTE I: Guía para el Encargado del Distrito
 
 ### Paso 1: Contratar VPS y Dominio Distrital
-1. **Dominio:** Registra el dominio oficial de tu distrito (ej: `distritolagranja.cl` en NIC Chile).
+1. **Dominio:** Registra el dominio oficial de tu distrito (ej: `distrito.cl` en NIC Chile).
 2. **Servidor VPS:** Contrata un servidor con Ubuntu 22.04 / 24.04 (mínimo 2 vCPU, 4 GB RAM) en Hetzner (CPX11 o CPX21), Contabo o DigitalOcean (~$4 a $7 USD/mes).
 
 ### Paso 2: Configurar Cloudflare con Wildcard
@@ -69,8 +74,8 @@ flowchart TD
 
 ### Paso 3: Configurar Resend para todo el Distrito
 1. Crea una cuenta gratuita en [Resend](https://resend.com) (3.000 correos/mes gratis).
-2. Agrega tu dominio `distritolagranja.cl`, copia los 3 registros DNS que te indica y agrégalos en Cloudflare.
-3. Genera una API Key (`re_...`). **Todos los grupos del distrito usarán esta misma cuenta**, enviando correos de bienvenida, alertas de salida y recuperaciones de contraseña desde `notificaciones@distritolagranja.cl` sin costo para los grupos.
+2. Agrega tu dominio `distrito.cl`, copia los 3 registros DNS que te indica y agrégalos en Cloudflare.
+3. Genera una API Key (`re_...`). **Todos los grupos del distrito usarán esta misma cuenta**, enviando correos de bienvenida, alertas de salida y recuperaciones de contraseña desde `notificaciones@distrito.cl` sin costo para los grupos.
 
 ### Paso 4: Desplegar en Dokploy
 1. Conéctate a tu VPS por SSH: `ssh root@IP_DE_TU_VPS`.
@@ -84,40 +89,40 @@ flowchart TD
 6. Despliega la aplicación **Next.js PWA**:
    - En Dokploy -> **Application** -> **Source**: Conecta directamente la URL del repositorio oficial (`https://github.com/nuamana/distritos-guias-scouts`) apuntando a la rama `main` (así recibirás actualizaciones con un clic).
    - **Build Type:** `Dockerfile` con ruta `frontend/Dockerfile`.
-   - **Domains:** `distritolagranja.cl, *.distritolagranja.cl` con SSL Let's Encrypt.
+   - **Domains:** `distrito.cl, *.distrito.cl` con SSL Let's Encrypt.
 
 ### Paso 5: Completar el Asistente Distrital (`/setup`)
-1. Abre en tu navegador `https://distritolagranja.cl/setup`.
+1. Abre en tu navegador `https://distrito.cl/setup`.
 2. Completa los 3 pasos:
    - *Paso 1:* Nombre oficial del Distrito, Zona Scout y Lema.
-   - *Paso 2:* Dominio distrital (`distritolagranja.cl`) y correo de contacto.
-   - *Paso 3:* Cuenta de la Jefatura Distrital (RUT, Nombres, Email, Contraseña).
+   - *Paso 2:* Dominio distrital (`distrito.cl`) y correo de contacto.
+   - *Paso 3:* Cuenta del Responsable / Administrador Distrital (RUT, Nombres, Email, Contraseña).
 3. Haz clic en **Finalizar y Crear Distrito**. El asistente quedará bloqueado permanentemente por seguridad.
 
 ### Paso 6: Crear un Grupo y Entregarle su Código de Activación
-1. Inicia sesión en `https://distritolagranja.cl/login` con el RUT y contraseña de la jefatura distrital.
+1. Inicia sesión en `https://distrito.cl/login` con el RUT y contraseña del administrador distrital.
 2. Ve a la pestaña **Grupos** (`/panel/grupos`).
 3. Haz clic en **"➕ Nuevo Grupo Scout"**:
    - Nombre: *Grupo Guía Scout San Francisco*
    - Subdominio: *sanfrancisco*
 4. El sistema creará el grupo en estado pendiente y generará un **Código de Activación Único** (ej: `DIST-SF-82A1`).
-5. Copia la plantilla de mensaje con un solo clic y envíasela por WhatsApp o correo a la Jefatura del Grupo:
-   > *"Hola Jefatura de Grupo San Francisco, ya está creada la plataforma de tu grupo en nuestro distrito. Entra a este enlace con el código DIST-SF-82A1 para configurar los colores, unidades y la cuenta de administrador de tu grupo: https://sanfrancisco.distritolagranja.cl/setup-grupo?codigo=DIST-SF-82A1"*
+5. Copia la plantilla de mensaje con un solo clic y envíasela por WhatsApp o correo al Responsable del Grupo:
+   > *"Hola Responsable de Grupo San Francisco, ya está creada la plataforma de tu grupo en nuestro distrito. Entra a este enlace con el código DIST-SF-82A1 para configurar los colores, unidades y la cuenta de administrador de tu grupo: https://sanfrancisco.distrito.cl/setup-grupo?codigo=DIST-SF-82A1"*
 
 ---
 
 ## 🏕️ PARTE II: Guía para el Encargado de Cada Grupo
 
 ### Paso 1: Recibir el Enlace y Código de Activación
-- Como Jefatura de Grupo, recibirás de tu distrito un enlace similar a:
-  `https://sanfrancisco.distritolagranja.cl/setup-grupo?codigo=DIST-SF-82A1`
+- Como Responsable de Grupo, recibirás de tu distrito un enlace similar a:
+  `https://sanfrancisco.distrito.cl/setup-grupo?codigo=DIST-SF-82A1`
 
 ### Paso 2: Completar el Asistente de Grupo (`/setup-grupo`)
 Abre el enlace en tu navegador. El asistente te guiará en 4 pasos visuales:
 1. **Identidad y Colores:** Confirma el nombre de tu grupo, slogan y selecciona los dos colores oficiales de tu pañolín (ej: azul y amarillo).
 2. **Local y Horarios:** Dirección donde se reúnen (ej: parroquia, colegio o parque) y horarios de funcionamiento (ej: sábados 15:30 a 18:30 hrs).
 3. **Unidades Activas:** Marca cuáles de las 6 ramas funcionan en tu grupo (Bandada, Manada, Compañía, Tropa, Avanzada, Clan) y personaliza el nombre de cada una.
-4. **Cuenta de Jefatura y Clave de Registro:** Ingresa tu RUT, correo real, contraseña maestra y define la clave secreta con la que tus apoderados y miembros podrán registrarse.
+4. **Cuenta de Responsable y Clave de Registro:** Ingresa tu RUT, correo real, contraseña maestra y define la clave secreta con la que tus apoderados y miembros podrán registrarse.
 5. Haz clic en **Finalizar y Entrar al Grupo**. Tu sitio y panel quedan activos al instante.
 
 ### Paso 3: Gestionar el Grupo en el `/panel`
@@ -144,7 +149,7 @@ Desde el panel, entra a `/administracion` para personalizar a tu gusto el sitio 
 Cuando el Director de Distrito redacta un acta en `distrito.cl/panel/actas` (Consejo de Distrito o Asamblea), el sistema le permite convocar automáticamente a los **Responsables de Grupo** y **Asistentes de Grupo** de todos los grupos registrados. Cada uno entra con su RUT a `distrito.cl/panel/actas` y firma digitalmente.
 
 ### ¿Cómo llegan los artículos del distrito a los grupos?
-Cualquier artículo o comunicado que la jefatura distrital publique desde el portal distrital aparece automáticamente en el blog de todos los grupos federados con la insignia oficial `⚜️ Comunicado Distrital`, manteniendo a toda la comunidad informada sin trabajo manual de copia.
+Cualquier artículo o comunicado que el equipo distrital publique desde el portal distrital aparece automáticamente en el blog de todos los grupos federados con la insignia oficial `⚜️ Comunicado Distrital`, manteniendo a toda la comunidad informada sin trabajo manual de copia.
 
 ### 🔄 ¿Cómo se actualiza la plataforma cuando hay mejoras o nuevas versiones?
 - **Actualización con 1 Clic en Dokploy:** Como conectaste el servicio a la rama `main` del repositorio oficial, cuando publiquemos una mejora o actualización de seguridad, solo debes entrar a Dokploy y presionar **"Deploy"** (o activar el webhook de auto-deploy). Dokploy compilará la nueva versión y reemplazará el contenedor sin pérdida de datos.

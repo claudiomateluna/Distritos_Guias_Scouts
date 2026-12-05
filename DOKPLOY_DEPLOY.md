@@ -102,7 +102,7 @@ Para que todos los subdominios presentes y futuros (`*.distrito.cl`) tengan HTTP
 
 ## 🗄️ 6. Desplegar Supabase en Dokploy
 
-1. En Dokploy, haz clic en **Create Project** (ej: `Distrito La Granja`).
+1. En Dokploy, haz clic en **Create Project** (ej: `Mi Distrito`).
 2. En **Services**, haz clic en **Compose** o **Open Source Templates** y selecciona **Supabase**.
 3. Despliega el template con un solo clic.
 4. Una vez desplegado, entra a la base de datos PostgreSQL e importa el archivo consolidado:

@@ -20,21 +20,25 @@ const SecondaryHeader = () => {
   const config = useSiteConfigSafe();
   const { isDistrito, distrito, grupo } = useTenant();
 
-  const nombreDistrito = distrito?.nombre
-    ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
-    : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts');
-  const sloganDistrito = ((distrito?.configuracion as any)?.slogan) || distrito?.lema || config?.branding.slogan || 'Siempre Guia - Siempre Scout';
+  const configuredNombreCorto = config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Distrito'
+    ? config.branding.nombre_corto
+    : null;
+  const nombreDistrito = configuredNombreCorto
+    || (distrito?.nombre
+      ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
+      : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts'));
+  const sloganDistrito = config?.branding.slogan || ((distrito?.configuracion as any)?.slogan) || distrito?.lema || 'Siempre Guia - Siempre Scout';
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
   const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';
 
   const pretitulo = isDistrito
-    ? 'Distrito Guías y Scouts'
-    : (config?.branding.pretitulo ?? 'Guías y Scouts');
+    ? (config?.branding.pretitulo || 'Distrito Guías y Scouts')
+    : (((grupo?.configuracion as any)?.pretitulo) || config?.branding.pretitulo || 'Guías y Scouts');
   const nombreCorto = isDistrito ? nombreDistrito : nombreGrupo;
   const slogan = isDistrito ? sloganDistrito : sloganGrupo;
   const logoHeader = isDistrito
-    ? (distrito?.logo_url || (config?.branding.logo_header ?? '/images/logos/agsch.webp'))
+    ? (config?.branding.logo_header || distrito?.logo_url || '/images/logos/agsch.webp')
     : (((grupo?.configuracion as any)?.logo_header) || (config?.branding.logo_header ?? '/images/logos/agsch.webp'));
   const [title, setTitle] = useState('');
 

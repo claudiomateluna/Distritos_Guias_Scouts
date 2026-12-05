@@ -49,21 +49,25 @@ const Header = () => {
   const config = useSiteConfigSafe();
   const { isDistrito, distrito, grupo } = useTenant();
 
-  const nombreDistrito = distrito?.nombre
-    ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
-    : (config?.branding.nombre_grupo || FALLBACK.nombre_corto);
-  const sloganDistrito = ((distrito?.configuracion as any)?.slogan) || distrito?.lema || config?.branding.slogan || FALLBACK.slogan;
+  const configuredNombreCorto = config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Distrito'
+    ? config.branding.nombre_corto
+    : null;
+  const nombreDistrito = configuredNombreCorto
+    || (distrito?.nombre
+      ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
+      : (config?.branding.nombre_grupo || FALLBACK.nombre_corto));
+  const sloganDistrito = config?.branding.slogan || ((distrito?.configuracion as any)?.slogan) || distrito?.lema || FALLBACK.slogan;
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
   const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';
 
   const pretitulo = isDistrito
-    ? 'Distrito Guías y Scouts'
-    : (config?.branding.pretitulo ?? 'Guías y Scouts');
+    ? (config?.branding.pretitulo || 'Distrito Guías y Scouts')
+    : (((grupo?.configuracion as any)?.pretitulo) || config?.branding.pretitulo || 'Guías y Scouts');
   const nombreCorto = isDistrito ? nombreDistrito : nombreGrupo;
   const slogan = isDistrito ? sloganDistrito : sloganGrupo;
   const logoHeader = isDistrito
-    ? (distrito?.logo_url || (config?.branding.logo_header ?? FALLBACK.logo_header))
+    ? (config?.branding.logo_header || distrito?.logo_url || FALLBACK.logo_header)
     : (((grupo?.configuracion as any)?.logo_header) || (config?.branding.logo_header ?? FALLBACK.logo_header));
   const labelPanel = config?.navigation.label_panel ?? FALLBACK.label_panel;
   const labelLogin = config?.navigation.label_login ?? FALLBACK.label_login;

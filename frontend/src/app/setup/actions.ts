@@ -189,6 +189,7 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
 
     // 4. Guardar configuración distrital en public.configuracion_sitio (grupo_id = NULL)
     const brandingEntries = [
+      { categoria: 'branding', clave: 'pretitulo', valor: 'Distrito Guías y Scouts', descripcion: 'Texto sobre el nombre institucional' },
       { categoria: 'branding', clave: 'nombre_grupo', valor: data.nombreDistrito.trim(), descripcion: 'Nombre del Distrito' },
       { categoria: 'branding', clave: 'nombre_corto', valor: data.nombreDistrito.trim(), descripcion: 'Nombre corto distrital' },
       { categoria: 'branding', clave: 'slogan', valor: sloganVal, descripcion: 'Slogan del encabezado' },

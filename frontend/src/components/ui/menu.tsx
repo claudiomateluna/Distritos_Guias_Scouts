@@ -134,22 +134,26 @@ const SidebarDrawer = ({ isOpen, onClose }: SidebarDrawerProps) => {
   const router = useRouter();
   const config = useSiteConfigSafe();
 
-  const nombreDistrito = distrito?.nombre
-    ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
-    : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts');
-  const sloganDistrito = ((distrito?.configuracion as any)?.slogan) || distrito?.lema || config?.branding.slogan || 'Siempre Guia - Siempre Scout';
+  const configuredNombreCorto = config?.branding.nombre_corto && config.branding.nombre_corto !== 'Mi Distrito'
+    ? config.branding.nombre_corto
+    : null;
+  const nombreDistrito = configuredNombreCorto
+    || (distrito?.nombre
+      ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
+      : (config?.branding.nombre_grupo || 'Distrito Guías y Scouts'));
+  const sloganDistrito = config?.branding.slogan || ((distrito?.configuracion as any)?.slogan) || distrito?.lema || 'Siempre Guia - Siempre Scout';
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
   const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';
 
   const pretitulo = isDistrito
-    ? 'Distrito Guías y Scouts'
-    : (config?.branding.pretitulo ?? 'Guías y Scouts');
+    ? (config?.branding.pretitulo || 'Distrito Guías y Scouts')
+    : (((grupo?.configuracion as any)?.pretitulo) || config?.branding.pretitulo || 'Guías y Scouts');
   const nombreCorto = isDistrito ? nombreDistrito : nombreGrupo;
   const slogan = isDistrito ? sloganDistrito : sloganGrupo;
   const logoSidebar = isDistrito
-    ? (distrito?.logo_url || (config?.branding.logo_sidebar ?? '/images/logos/LogoColor.svg'))
-    : (((grupo?.configuracion as any)?.logo_sidebar) || (config?.branding.logo_sidebar ?? '/images/logos/LogoColor.svg'));
+    ? (config?.branding.logo_sidebar || distrito?.logo_url || '/agsch.svg')
+    : (((grupo?.configuracion as any)?.logo_sidebar) || (config?.branding.logo_sidebar ?? '/agsch.svg'));
 
   const socialLinks = (config?.social_list?.items ?? [])
     .filter(item => item.enabled && (item.placement || '').split(',').includes('menu'))

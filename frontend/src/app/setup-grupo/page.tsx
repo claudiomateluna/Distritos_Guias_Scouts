@@ -7,12 +7,17 @@ import SecondaryHeader from '@/components/SecondaryHeader';
 import { validateGroupCodeAction, completeGroupSetupAction, type SetupGroupFormData } from './actions';
 import { validarRut } from '@/lib/validation-utils';
 import { COMUNAS_CHILE, ZONAS_AGSCH, DISTRITOS_AGSCH } from '@/lib/territorio-agsch';
+import { useSiteConfigSafe } from '@/contexts/site-config-context';
+import { useTenant } from '@/contexts/TenantContext';
 import type { Grupo } from '@/types';
 
 function SetupGrupoContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialCode = searchParams.get('codigo') || '';
+  const config = useSiteConfigSafe();
+  const { distrito } = useTenant();
+  const logoDistrito = config?.branding.logo_header || distrito?.logo_url || '/agsch.svg';
 
   const [codigoInput, setCodigoInput] = useState(initialCode);
   const [validating, setValidating] = useState(false);
@@ -49,7 +54,7 @@ function SetupGrupoContent() {
     adminEmail: '',
     adminPassword: '',
     adminTelefono: '+56 9 ',
-    claveRegistro: '2005',
+    claveRegistro: '',
   });
 
   const isRutValid = validarRut(formData.adminRut);
@@ -162,8 +167,8 @@ function SetupGrupoContent() {
         <div className="p-8 md:p-12 rounded-[2.5rem] bg-clr1 dark:bg-dclr1 border border-clr7 dark:border-dclr7 shadow-2xl">
           {/* Header */}
           <div className="text-center mb-8">
-            <span className="inline-block p-4 rounded-full bg-clr4/10 text-clr4 dark:text-dclr4 text-3xl mb-3">
-              ⚜️
+            <span className="inline-flex items-center justify-center p-2 rounded-full bg-clr4/10 mb-3">
+              <img src={logoDistrito} alt="Logo del Distrito" className="w-20 h-20 object-contain" />
             </span>
             <h1 className="text-2xl md:text-3xl font-black font-display text-clr4 dark:text-dclr4 uppercase leading-tight">
               Activación de Grupo
@@ -459,37 +464,37 @@ function SetupGrupoContent() {
                 </div>
               )}
 
-              {/* PASO 4: Jefatura de Grupo y Clave de Registro */}
+              {/* PASO 4: Responsable de Grupo y Clave de Registro */}
               {step === 4 && (
                 <div className="space-y-4 animate-in fade-in duration-300">
                   <h3 className="text-lg font-black uppercase text-clr4 dark:text-dclr4 border-b border-clr7 dark:border-dclr7 pb-2">
-                    4. Cuenta de Jefatura y Registro de Miembros
+                    4. Cuenta de Responsable de Administracion
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                        Nombres de Jefatura *
+                        Nombres de Responsable *
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.adminNombres}
                         onChange={(e) => setFormData({ ...formData, adminNombres: e.target.value })}
-                        placeholder="Ignacio"
+                        placeholder="Primer Nombre Segundo Nombre"
                         className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                       />
                     </div>
                     <div>
                       <label className="block text-[0.8em] font-black uppercase tracking-wider text-clr4 dark:text-dclr4 mb-1">
-                        Apellidos de Jefatura *
+                        Apellidos de Responsable *
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.adminApellidos}
                         onChange={(e) => setFormData({ ...formData, adminApellidos: e.target.value })}
-                        placeholder="Contreras Soto"
+                        placeholder="Primer Apellido Segundo Apellido"
                         className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                       />
                     </div>
@@ -593,7 +598,7 @@ function SetupGrupoContent() {
                       required
                       value={formData.claveRegistro}
                       onChange={(e) => setFormData({ ...formData, claveRegistro: e.target.value })}
-                      placeholder="2005"
+                      placeholder="2026"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>

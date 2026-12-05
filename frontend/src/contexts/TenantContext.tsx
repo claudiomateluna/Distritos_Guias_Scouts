@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import type { Distrito, Grupo } from '@/types'
 import { supabase } from '@/lib/supabase'
+import { getFontCssFamily, DEFAULT_FONT_DISPLAY, DEFAULT_FONT_BODY } from '@/lib/fonts-catalog'
 
 interface TenantContextType {
   isDistrito: boolean
@@ -112,9 +113,20 @@ export function TenantProvider({
     if (typeof document === 'undefined' || loading) return
 
     if (!isDistrito && grupo) {
-      const grpConfig = (grupo.configuracion || {});
+      const grpConfig = (grupo.configuracion || {}) as Record<string, any>;
       const groupTitle = grpConfig.seo?.title || `${grupo.nombre} - ${grpConfig.slogan || (grupo as any).lema || 'Guías y Scouts'}`;
       document.title = groupTitle;
+
+      const grpBranding = grpConfig.branding || {};
+      if (grpBranding.font_display) {
+        const displayCss = getFontCssFamily(grpBranding.font_display, DEFAULT_FONT_DISPLAY);
+        document.documentElement.style.setProperty('--font-display', displayCss);
+        document.documentElement.style.setProperty('--font-slab', displayCss);
+      }
+      if (grpBranding.font_body) {
+        const bodyCss = getFontCssFamily(grpBranding.font_body, DEFAULT_FONT_BODY);
+        document.documentElement.style.setProperty('--font-body', bodyCss);
+      }
     } else if (isDistrito && distrito) {
       const distConfig = (distrito.configuracion || {});
       if (distConfig.seo?.title) {

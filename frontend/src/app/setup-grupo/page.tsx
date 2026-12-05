@@ -30,10 +30,10 @@ function SetupGrupoContent() {
     colorPrimario: '#001558',
     colorSecundario: '#feb135',
     direccionLocal: '',
-    comuna: 'La Granja',
+    comuna: '',
     zona: '',
     distrito: '',
-    horariosFuncionamiento: 'Sábados de 15:30 a 18:30 hrs',
+    horariosFuncionamiento: '',
     historiaResumen: '',
     unidadesActivas: [
       { id: 6, nombre: 'Bandada de Golondrinas', activa: true },
@@ -71,7 +71,6 @@ function SetupGrupoContent() {
         setGrupoValidado(res.grupo);
         const grpConfig = (res.grupo.configuracion || {}) as Record<string, any>;
         const inheritedZona = grpConfig.branding?.zona || grpConfig.zona || '';
-        const inheritedDistrito = grpConfig.branding?.distrito || grpConfig.distrito || '';
 
         setFormData((prev) => ({
           ...prev,
@@ -79,7 +78,6 @@ function SetupGrupoContent() {
           nombreOficial: res.grupo?.nombre || prev.nombreOficial,
           nombreCorto: res.grupo?.nombre || prev.nombreCorto,
           zona: prev.zona || inheritedZona,
-          distrito: prev.distrito || inheritedDistrito,
         }));
       } else {
         setErrorMsg(res.error || 'Código inválido o ya utilizado.');
@@ -98,9 +96,19 @@ function SetupGrupoContent() {
       setErrorMsg('Ingresa el nombre oficial del grupo.');
       return;
     }
-    if (step === 2 && !formData.direccionLocal.trim()) {
-      setErrorMsg('Ingresa la dirección o local de reunión del grupo.');
-      return;
+    if (step === 2) {
+      if (!formData.direccionLocal.trim()) {
+        setErrorMsg('Ingresa la dirección o local de reunión del grupo.');
+        return;
+      }
+      if (!formData.horariosFuncionamiento.trim()) {
+        setErrorMsg('Ingresa los días y horarios de funcionamiento del grupo.');
+        return;
+      }
+      if (!formData.comuna.trim()) {
+        setErrorMsg('Selecciona la comuna de la sede o local.');
+        return;
+      }
     }
     setStep((s) => s + 1);
   };
@@ -245,7 +253,7 @@ function SetupGrupoContent() {
                         type="text"
                         value={formData.nombreCorto}
                         onChange={(e) => setFormData({ ...formData, nombreCorto: e.target.value })}
-                        placeholder="Ej: San Francisco"
+                        placeholder="Ej: Don Claudio"
                         className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                       />
                     </div>
@@ -380,10 +388,12 @@ function SetupGrupoContent() {
                         Comuna de la Sede / Local *
                       </label>
                       <select
-                        value={formData.comuna || 'La Granja'}
+                        required
+                        value={formData.comuna || ''}
                         onChange={(e) => setFormData({ ...formData, comuna: e.target.value })}
                         className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                       >
+                        <option value="">Selecciona Comuna...</option>
                         {COMUNAS_CHILE.map((c) => (
                           <option key={c} value={c}>{c}</option>
                         ))}

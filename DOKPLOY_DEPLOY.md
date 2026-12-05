@@ -1,5 +1,8 @@
 # Guía Definitiva de Despliegue Multi-Tenant en Dokploy (VPS) ⚜️
 
+[![Volver al README](https://img.shields.io/badge/🏠_Volver_al_README-README.md-334155?style=for-the-badge)](README.md)
+[![Manual de Uso](https://img.shields.io/badge/📘_Manual_de_Uso-MANUAL__DE__USO.md-1d4ed8?style=for-the-badge)](MANUAL_DE_USO.md)
+
 Esta guía detalla paso a paso cómo desplegar la plataforma **`Distritos_Guias_Scouts`** en un servidor VPS económico ($4 a $7 USD/mes) utilizando **Dokploy**, con soporte para **subdominios dinámicos ilimitados** (`grupo1.distrito.cl`, `grupo2.distrito.cl`, etc.) y certificados SSL automáticos Wildcard de Let's Encrypt.
 
 ---
@@ -53,6 +56,9 @@ graph TD
    - Usa la plantilla **Edit zone DNS**.
    - En **Zone Resources**, selecciona `Include` -> `Specific zone` -> Tu dominio (`distrito.cl`).
    - Genera el token y copia el secreto (ej: `AbC123...`).
+4. **Configurar Resend (Correos Salientes) y Email Routing (Entrantes, opcional):**
+   - **Salientes ([Resend](https://resend.com), 3.000 correos/mes gratis):** Agrega tu dominio `distrito.cl`, añade en Cloudflare los 3 registros DNS que indica (MX, SPF y DKIM) hasta verlo como *Verified*, y genera una API Key (`re_...`) para la variable `RESEND_API_KEY`.
+   - **Entrantes (Cloudflare Email Routing, gratis):** En **Email Routing** -> **Get Started** puedes redirigir casillas como `contacto@distrito.cl` hacia el correo personal de los responsables.
 
 ---
 
@@ -103,11 +109,16 @@ Para que todos los subdominios presentes y futuros (`*.distrito.cl`) tengan HTTP
 ## 🗄️ 6. Desplegar Supabase en Dokploy
 
 1. En Dokploy, haz clic en **Create Project** (ej: `Mi Distrito`).
-2. En **Services**, haz clic en **Compose** o **Open Source Templates** y selecciona **Supabase**.
-3. Despliega el template con un solo clic.
-4. Una vez desplegado, entra a la base de datos PostgreSQL e importa el archivo consolidado:
-   - Archivo: `supabase/schema.sql` (o `supabase/migrations/00000000000000_initial_schema.sql`).
-   - Opcional: ejecuta `supabase/seed.sql` para tener los grupos iniciales de prueba.
+2. En **Services**, haz clic en **Compose** o **Templates** y selecciona **Supabase**.
+3. En la pestaña **Environment**:
+   - Define contraseñas seguras para `POSTGRES_PASSWORD` y `JWT_SECRET` (32+ caracteres) y anota tu `ANON_KEY` y `SERVICE_ROLE_KEY`.
+   - Configura `API_EXTERNAL_URL=https://supabase.distrito.cl`.
+4. En la pestaña **Domains**:
+   - Agrega el dominio `supabase.distrito.cl` apuntando al contenedor de API Gateway (`kong`) en el puerto `8000` con **Let's Encrypt** (al tener el Wildcard `*` en Cloudflare no necesitas crear un registro DNS adicional).
+5. Presiona **Deploy**.
+6. Una vez desplegado, abre Supabase Studio -> **SQL Editor** e importa el archivo consolidado:
+   - Archivo: [`supabase/schema.sql`](supabase/schema.sql) (o `supabase/migrations/00000000000000_initial_schema.sql`).
+   - Opcional: ejecuta `supabase/seed.sql` para cargar datos iniciales de prueba.
 
 ---
 
@@ -171,21 +182,24 @@ Para probar los subdominios en tu máquina local sin necesidad de comprar domini
 
 ## ➕ 9. ¿Cómo agregar un nuevo Grupo Scout al Distrito?
 
-¡No necesitas tocar Dokploy ni re-compilar la aplicación! Solo inserta una fila en la tabla `public.grupos` en Supabase:
+¡No necesitas tocar Dokploy ni re-compilar la aplicación!
+
+1. **Vía Panel Web (Recomendado):** Ingresa a `https://distrito.cl/panel` -> pestaña **GRUPOS** -> **+ Nuevo Grupo Guías y Scouts**, define el nombre y subdominio, y entrega el código de activación al Responsable del Grupo para que complete `/setup-grupo` (ver detalle en [MANUAL_DE_USO.md](MANUAL_DE_USO.md#14-administración-de-los-grupos)).
+2. **Vía SQL (Avanzado):** También puedes insertar una fila directamente en `public.grupos` en Supabase:
 
 ```sql
 INSERT INTO public.grupos (distrito_id, nombre, slug, subdominio, activo, configuracion)
 VALUES (
     'd1000000-0000-0000-0000-000000000001',
-    'Grupo Guía Scout San Juan Bautista',
-    'san-juan-bautista',
-    'sanjuan',
+    'Su Grupo Guía y Scout',
+    'su-grupo',
+    'sugrupo',
     true,
-    '{"nombre_corto": "San Juan", "slogan": "Siempre Adelante", "colores": {"primario": "#1d4ed8", "secundario": "#f59e0b"}}'::jsonb
+    '{"nombre_corto": "Su Grupo", "slogan": "Siempre Adelante", "colores": {"primario": "#1d4ed8", "secundario": "#f59e0b"}}'::jsonb
 );
 ```
 
-En ese mismo instante, `https://sanjuan.distrito.cl` estará disponible con su propia plataforma activa.
+En ese mismo instante, `https://sugrupo.distrito.cl` estará disponible con su propia plataforma activa.
 
 ---
 

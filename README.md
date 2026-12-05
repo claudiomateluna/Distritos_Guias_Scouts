@@ -33,7 +33,19 @@
    - [Paso 2: Completar el Asistente de Grupo (`/setup-grupo`)](#paso-2-completar-el-asistente-de-grupo-setup-grupo)
    - [Paso 3: Gestionar el Grupo en el `/panel`](#paso-3-gestionar-el-grupo-en-el-panel)
    - [Paso 4: Personalizar la Página Web en `/administracion`](#paso-4-personalizar-la-página-web-en-administracion)
-4. [🔒 PARTE III: Preguntas Frecuentes, Seguridad y Gobernanza](#-parte-iii-preguntas-frecuentes-seguridad-y-gobernanza)
+4. [🔒 PARTE III: Preguntas Frecuentes y Gobernanza](#-parte-iii-preguntas-frecuentes-y-gobernanza)
+5. [⚜️ Consejos para los Responsables](#-consejos-para-los-responsables)
+
+---
+
+## 🧭 ¿Qué incluye la plataforma para tu Distrito y tus Grupos?
+
+- 📋 **Fichas Personales y Médicas en el Bolsillo:** Datos clínicos, alergias, previsión y contactos de emergencia disponibles incluso sin conexión a internet en salidas y campamentos.
+- ✍️ **Autorizaciones Oficiales y Seguro Scout (AGSCh / MAPFRE):** Firma digital en pantalla, aviso al distrito/Carabineros y generación de formularios MAPFRE y constancias AGSCh en PDF.
+- 📖 **Sistema de Actas y Gobernanza:** Actas distritales, de consejo de grupo, equipo y unidad con 4 niveles de confidencialidad, seguimiento de acuerdos y firmas digitales.
+- 💰 **Tesorería Autónoma (Estándar AGSCh):** Libro de control financiero, vales por, rendiciones y recaudaciones con aislamiento total por grupo (RLS).
+- ⚜️ **Ciclo de Programa, Progresión y Especialidades:** Planificación en 5 fases, evaluación triangular (1 a 8) con gráfico de radar, especialidades en 4 fases y bitácoras juveniles.
+- 🏕️ **Inventario y Campamentos:** Control de materiales, planificación de menús (recetas atómicas y plantillas), lista de compras, cotizaciones de buses/lugares y cronogramas.
 
 ---
 
@@ -71,6 +83,7 @@ flowchart TD
    > [!IMPORTANT]
    > Al poner `*`, ¡nunca más tendrás que entrar a Cloudflare a crear registros para grupos nuevos! Todos los subdominios presentes y futuros ya apuntan a tu VPS.
 3. En Cloudflare -> **Mi Perfil** -> **API Tokens** -> **Create Token** -> Plantilla **Edit zone DNS** para tu dominio distrital. Guarda este token secreto (lo necesitará Traefik para el SSL automático).
+4. *(Opcional — Correos Entrantes Gratis)* En Cloudflare -> **Email Routing** -> **Get Started**, puedes crear casillas institucionales gratuitas (ej: `contacto@distrito.cl`, `tesoreria@distrito.cl`) redirigidas al correo personal de cada responsable.
 
 ### Paso 3: Configurar Resend para todo el Distrito
 1. Crea una cuenta gratuita en [Resend](https://resend.com) (3.000 correos/mes gratis).
@@ -158,3 +171,19 @@ Cualquier artículo o comunicado que el equipo distrital publique desde el porta
   - **No usar Fork para producción:** Un fork en GitHub **NO** se actualiza automáticamente. Queda congelado en el tiempo hasta que hagas "Sync fork" manualmente, y si modificaste algún archivo te arriesgas a sufrir conflictos de código (`merge conflicts`).
   - **¿Cuándo usar un Fork?** Únicamente si eres desarrollador y deseas programar nuevas funciones para enviar Pull Requests al proyecto.
 - **Migraciones de Base de Datos:** Si una actualización incluye cambios en la base de datos (nuevas tablas o columnas), se detallará en las notas de la versión. Solo deberás copiar el archivo de la migración correspondiente desde `supabase/migrations/` y ejecutarlo en el SQL Editor de Supabase en Dokploy.
+
+---
+
+## ⚜️ Consejos para los Responsables
+
+1. **Comparte la Clave de Registro con prudencia:** Entrega la clave secreta de cada grupo solo en reuniones de apoderados o canales oficiales (si se filtra, puede cambiarse en cualquier momento desde `/administracion` → **Global**).
+2. **Validación de Dirigentes y Guiadoras:** Toda cuenta nueva de dirigente o guiadora inicia en estado *"Pendiente"* hasta que otro dirigente o responsable la pase a *"Activo"* en `/panel` (pestaña **UNIDAD** o **GRUPO**).
+3. **Fichas Médicas Vigentes:** Pide a los apoderados revisar y actualizar su ficha médica al inicio de cada ronda anual o antes de los campamentos.
+
+---
+
+## 📄 Licencia
+
+Este proyecto es software libre bajo la licencia **MIT**. Puedes usarlo, compartirlo, adaptarlo y mejorarlo con total libertad para el beneficio de tu Distrito, tus Grupos Guías y Scouts y el Escultismo en general.
+
+*¡Buena Caza y Siempre Listos para Servir!* ⚜️

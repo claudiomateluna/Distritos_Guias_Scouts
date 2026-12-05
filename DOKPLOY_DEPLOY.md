@@ -1,6 +1,6 @@
 # Guía Definitiva de Despliegue Multi-Tenant en Dokploy (VPS) ⚜️
 
-Esta guía detalla paso a paso cómo desplegar la plataforma **`Distritos_Guias_Scouts`** en un servidor VPS económico ($4 a $7 USD/mes) utilizando **Dokploy**, con soporte para **subdominios dinámicos ilimitados** (`grupo1.distritolagranja.cl`, `grupo2.distritolagranja.cl`, etc.) y certificados SSL automáticos Wildcard de Let's Encrypt.
+Esta guía detalla paso a paso cómo desplegar la plataforma **`Distritos_Guias_Scouts`** en un servidor VPS económico ($4 a $7 USD/mes) utilizando **Dokploy**, con soporte para **subdominios dinámicos ilimitados** (`grupo1.distrito.cl`, `grupo2.distrito.cl`, etc.) y certificados SSL automáticos Wildcard de Let's Encrypt.
 
 ---
 
@@ -11,8 +11,8 @@ A diferencia de levantar un contenedor y una base de datos por cada grupo (lo cu
 ```mermaid
 graph TD
     Client[Navegador / PWA] --> Traefik[Traefik Proxy Dokploy]
-    Traefik -->|distritolagranja.cl| Apex[Portal de Distrito Next.js]
-    Traefik -->|*.distritolagranja.cl| Group[Portal de Grupo Next.js]
+    Traefik -->|distrito.cl| Apex[Portal de Distrito Next.js]
+    Traefik -->|*.distrito.cl| Group[Portal de Grupo Next.js]
     Apex --> NextApp[Contenedor Next.js 16 App Router]
     Group --> NextApp
     NextApp -->|RLS + grupo_id| SupaDB[(PostgreSQL / Supabase)]
@@ -27,8 +27,8 @@ graph TD
 
 ## 📋 2. Requisitos Previos
 
-1. **Dominio Propio del Distrito:** Un dominio registrado (ej. `distritolagranja.cl` en NIC Chile o cualquier registrador).
-2. **Cuenta Gratuita en Cloudflare:** Usaremos Cloudflare como DNS para emitir el certificado Wildcard SSL (`*.distritolagranja.cl`) mediante el desafío DNS-01 de Let's Encrypt.
+1. **Dominio Propio del Distrito:** Un dominio registrado (ej. `distrito.cl` en NIC Chile o cualquier registrador).
+2. **Cuenta Gratuita en Cloudflare:** Usaremos Cloudflare como DNS para emitir el certificado Wildcard SSL (`*.distrito.cl`) mediante el desafío DNS-01 de Let's Encrypt.
 3. **Servidor VPS:**
    - **Recomendados:** Hetzner Cloud (CPX11 o CPX21), Contabo, DigitalOcean o Linode.
    - **Especificaciones mínimas:** 2 vCPU, 4 GB de RAM, 40 GB de disco SSD/NVMe, Ubuntu 22.04 / 24.04 LTS.
@@ -42,7 +42,7 @@ graph TD
 
 | Tipo | Nombre | Contenido / Destino | Proxy Status | Propósito |
 | :--- | :--- | :--- | :--- | :--- |
-| **A** | `@` | `IP_DE_TU_VPS` | **DNS only (Gris)** | Dominio principal de distrito (`distritolagranja.cl`) |
+| **A** | `@` | `IP_DE_TU_VPS` | **DNS only (Gris)** | Dominio principal de distrito (`distrito.cl`) |
 | **A** | `*` | `IP_DE_TU_VPS` | **DNS only (Gris)** | Wildcard para todos los subdominios de grupo |
 
 > [!IMPORTANT]
@@ -51,7 +51,7 @@ graph TD
 3. **Crear Token de API en Cloudflare para Let's Encrypt:**
    - En Cloudflare, ve a tu Perfil -> **API Tokens** -> **Create Token**.
    - Usa la plantilla **Edit zone DNS**.
-   - En **Zone Resources**, selecciona `Include` -> `Specific zone` -> Tu dominio (`distritolagranja.cl`).
+   - En **Zone Resources**, selecciona `Include` -> `Specific zone` -> Tu dominio (`distrito.cl`).
    - Genera el token y copia el secreto (ej: `AbC123...`).
 
 ---
@@ -76,7 +76,7 @@ Al terminar, accede a `http://IP_DE_TU_VPS:3000` en tu navegador y crea la cuent
 
 ## 🔒 5. Configurar Certificado SSL Wildcard en Dokploy (Traefik)
 
-Para que todos los subdominios presentes y futuros (`*.distritolagranja.cl`) tengan HTTPS automático con candado verde:
+Para que todos los subdominios presentes y futuros (`*.distrito.cl`) tengan HTTPS automático con candado verde:
 
 1. En el panel lateral de Dokploy, entra en **Settings** -> **Traefik**.
 2. En la sección de variables de entorno de Traefik, agrega el token de Cloudflare:
@@ -88,7 +88,7 @@ Para que todos los subdominios presentes y futuros (`*.distritolagranja.cl`) ten
    certificatesResolvers:
      letsencrypt:
        acme:
-         email: tu-email@distritolagranja.cl
+         email: tu-email@distrito.cl
          storage: /etc/dokploy/traefik/acme.json
          dnsChallenge:
            provider: cloudflare
@@ -123,22 +123,22 @@ Para que todos los subdominios presentes y futuros (`*.distritolagranja.cl`) ten
    - **Context Path:** `frontend`
 4. **Dominios y Enrutamiento (Traefik):**
    - Agrega tu dominio apex y el wildcard:
-     - `distritolagranja.cl`
-     - `*.distritolagranja.cl`
+     - `distrito.cl`
+     - `*.distrito.cl`
    - **Certificate Resolver:** Selecciona `letsencrypt`.
    - **Port:** `3000`.
 5. **Variables de Entorno (Environment Variables):**
    Configura las siguientes variables en Dokploy:
    ```env
    NODE_ENV=production
-   NEXT_PUBLIC_ROOT_DOMAIN=distritolagranja.cl
-   NEXT_PUBLIC_SITE_URL=https://distritolagranja.cl
-   NEXT_PUBLIC_SUPABASE_URL=https://supabase.distritolagranja.cl
+   NEXT_PUBLIC_ROOT_DOMAIN=distrito.cl
+   NEXT_PUBLIC_SITE_URL=https://distrito.cl
+   NEXT_PUBLIC_SUPABASE_URL=https://supabase.distrito.cl
    NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
    SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key
-   NEXT_PUBLIC_AUTH_DOMAIN=distritolagranja.cl
+   NEXT_PUBLIC_AUTH_DOMAIN=distrito.cl
    RESEND_API_KEY=re_tu_api_key_de_resend
-   RESEND_FROM_EMAIL=notificaciones@distritolagranja.cl
+   RESEND_FROM_EMAIL=notificaciones@distrito.cl
    ```
 6. Haz clic en **Deploy**. Dokploy compilará el Dockerfile multi-etapa optimizado (`standalone`) y levantará el contenedor en menos de 3 minutos.
 
@@ -185,7 +185,7 @@ VALUES (
 );
 ```
 
-En ese mismo instante, `https://sanjuan.distritolagranja.cl` estará disponible con su propia plataforma activa.
+En ese mismo instante, `https://sanjuan.distrito.cl` estará disponible con su propia plataforma activa.
 
 ---
 

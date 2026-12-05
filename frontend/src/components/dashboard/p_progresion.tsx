@@ -596,7 +596,7 @@ const fetchInitialData = useCallback(async () => {
                   {etapaActual?.nombre || 'Explorador'}
                 </h2>
                 <p className="text-[1.1em] font-bold opacity-90 uppercase leading-none mb-2" style={{ color: themeSecondary }}>
-                  {perfil.nombres} {perfil.apellidos}{edadCalculada !== null && edadCalculada !== undefined ? ` • ${edadCalculada}` : ''}
+                  {perfil.nombres} {perfil.apellidos}{edadCalculada !== null && edadCalculada !== undefined ? ` • ${edadCalculada}` : ''} Años
                 </p>
                 <div className="inline-block px-4 py-1 rounded-full text-[0.8em] font-bold uppercase tracking-widest" style={{ backgroundColor: themeSecondary, color: themePrimary }}>
                   {etapaActual?.rango_edad || (isAvanzada ? '15 a 17 años' : isClan ? '17 a 20 años' : 'Progresión')}

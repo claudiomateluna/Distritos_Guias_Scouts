@@ -325,7 +325,7 @@ export const CampamentoPlantillasModal: React.FC<Props> = ({
             </div>
 
             {/* Configuración de Slots Culinarios con Nombres Literales */}
-            <div className="space-y-4 pt-3 border-t border-pclr13 dark:border-pdclr13">
+            <div className="space-y-2 pt-2 border-t border-pclr13 dark:border-pdclr13">
               <h4 className="text-[1.05em] font-bold text-pclr4 dark:text-pdclr4">
                 Predefinir Alimentos en los Slots
               </h4>

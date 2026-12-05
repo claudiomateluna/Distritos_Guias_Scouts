@@ -14,7 +14,7 @@ export default function ProgresionLayout({ children }: { children: React.ReactNo
   const pathname = usePathname()
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
+    <div className="space-y-2 animate-in fade-in duration-500">
       {/* Selector de Unidad Activa para Dirigentes y Guiadoras con múltiples unidades a cargo */}
       <UnidadActivaSelector />
 

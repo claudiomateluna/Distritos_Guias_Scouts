@@ -101,7 +101,7 @@ export const DISTRITOS_AGSCH: string[] = Array.from(
  * Normaliza nombres históricos o abreviados a la nomenclatura oficial AGSCh.
  */
 export function normalizarZonaAGSCh(zona?: string | null): string {
-  if (!zona) return 'Santiago La Florida';
+  if (!zona) return 'Santiago Sur';
   const zTrim = zona.trim();
   if (zTrim === 'La Florida') return 'Santiago La Florida';
   if (zTrim === 'Maipo') return 'Santiago Maipo';

@@ -271,7 +271,7 @@ export default function SetupDistrictWizardPage() {
                       type="text"
                       value={formData.region}
                       onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                      placeholder="Ej: Región Metropolitana"
+                      placeholder="Ej: Región de Valparaíso"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>
@@ -326,7 +326,7 @@ export default function SetupDistrictWizardPage() {
                     required
                     value={formData.dominioRaiz}
                     onChange={(e) => setFormData({ ...formData, dominioRaiz: e.target.value })}
-                    placeholder="distritolagranja.cl"
+                    placeholder="distrito.cl"
                     className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                   />
                   <p className="text-[0.75em] text-clr2 opacity-70 mt-1">
@@ -343,7 +343,7 @@ export default function SetupDistrictWizardPage() {
                     required
                     value={formData.emailContacto}
                     onChange={(e) => setFormData({ ...formData, emailContacto: e.target.value.trim() })}
-                    placeholder="contacto@distritolagranja.cl"
+                    placeholder="contacto@distrito.cl"
                     className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
                       formData.emailContacto.length >= 3
                         ? isEmailContactoValid
@@ -361,11 +361,11 @@ export default function SetupDistrictWizardPage() {
               </div>
             )}
 
-            {/* PASO 3: Cuenta de la Jefatura Distrital */}
+            {/* PASO 3: Cuenta de la Director de Distrito */}
             {step === 3 && (
               <div className="space-y-4 animate-in fade-in duration-300">
                 <h3 className="text-lg font-black uppercase text-clr4 dark:text-dclr4 border-b border-clr7 dark:border-dclr7 pb-2">
-                  3. Jefatura Distrital (Superadministrador)
+                  3. Director(a) de Distrito o Administrador(a) del Sistema
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -377,7 +377,7 @@ export default function SetupDistrictWizardPage() {
                       required
                       value={formData.adminNombres}
                       onChange={(e) => setFormData({ ...formData, adminNombres: e.target.value })}
-                      placeholder="Carlos Andrés"
+                      placeholder="Primer Nombre Segundo Nombre"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>
@@ -390,7 +390,7 @@ export default function SetupDistrictWizardPage() {
                       required
                       value={formData.adminApellidos}
                       onChange={(e) => setFormData({ ...formData, adminApellidos: e.target.value })}
-                      placeholder="Muñoz Tapia"
+                      placeholder="Primer Apellido Segundo Apellido"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>
@@ -434,7 +434,7 @@ export default function SetupDistrictWizardPage() {
                       required 
                       value={formData.cargoDistrital}
                       onChange={(e) => setFormData({ ...formData, cargoDistrital: e.target.value })}
-                      placeholder="Director de Distrito"
+                      placeholder="Director(a) de Distrito"
                       className="w-full p-3.5 rounded-xl border border-clr7 dark:border-dclr7 bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none focus:border-clr4"
                     />
                   </div>
@@ -450,7 +450,7 @@ export default function SetupDistrictWizardPage() {
                       required
                       value={formData.adminEmail}
                       onChange={(e) => setFormData({ ...formData, adminEmail: e.target.value.trim() })}
-                      placeholder="jefatura@correo.cl"
+                      placeholder="director(a)@distrito.cl"
                       className={`w-full p-3.5 rounded-xl border bg-clr1 dark:bg-dclr1 text-clr2 dark:text-dclr2 font-bold text-[0.9em] outline-none transition-colors ${
                         formData.adminEmail.length >= 3
                           ? isAdminEmailValid
@@ -461,7 +461,7 @@ export default function SetupDistrictWizardPage() {
                     />
                     {formData.adminEmail.length >= 3 && (
                       <p className={`text-[0.75em] mt-1 font-bold ${isAdminEmailValid ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>
-                        {isAdminEmailValid ? '✓ Correo válido' : '✕ Ingresa un correo electrónico válido (ej: nombre@correo.cl)'}
+                        {isAdminEmailValid ? '✓ Correo válido' : '✕ Ingresa un correo electrónico válido (ej: director(a)@distrito.cl)'}
                       </p>
                     )}
                   </div>

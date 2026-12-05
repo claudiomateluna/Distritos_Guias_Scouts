@@ -14,14 +14,14 @@ export const getObjetivoTerm = (unidadId: number): string => {
 };
 
 export const EVAL_SCALE = [
-  { value: 1, label: "Siento que no se pudo ver el/la {term}" },
-  { value: 2, label: "Creo que la actividad algo tenía que ver con el/la {term}" },
-  { value: 3, label: "Sentí que en momentos desarrolle este/esta {term}" },
-  { value: 4, label: "Desarrollo un tema en especial de este/esta {term}" },
-  { value: 5, label: "Participe en la actividad desarrollando esta/este {term}" },
-  { value: 6, label: "Me sentí cómodo desarrollando esa/ese {term} y me gustó mucho" },
-  { value: 7, label: "Logre desarrollar esta/este {term} y en conjunto con mis compañeros" },
-  { value: 8, label: "Lo que logre en este/esta {term} se puede proyectar a mi vida" },
+  { value: 1, label: "Siento que no se pudo ver el {term}" },
+  { value: 2, label: "Creo que la actividad algo tenía que ver con el {term}" },
+  { value: 3, label: "Sentí que en momentos desarrolle este {term}" },
+  { value: 4, label: "Desarrollo un tema en especial de este {term}" },
+  { value: 5, label: "Participe en la actividad desarrollando este {term}" },
+  { value: 6, label: "Me sentí cómodo desarrollando este {term} y me gustó mucho" },
+  { value: 7, label: "Logre desarrollar este {term} y en conjunto con mis compañeros" },
+  { value: 8, label: "Lo que logre en este {term} se puede proyectar a mi vida" },
 ];
 
 export const getEvalLabel = (value: number, unidadId: number): string => {

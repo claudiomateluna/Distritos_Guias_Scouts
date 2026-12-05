@@ -36,10 +36,10 @@ export default function ProgresionEspecialidadesPage() {
   if (!perfil) return null
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-2 animate-in fade-in duration-500">
       {/* Profile selector for leaders/apoderados */}
       {(directivo || isApoderado(perfil)) && (
-        <div className="p-4 bg-pclr3 dark:bg-pdclr3 rounded-[2rem] flex flex-wrap gap-2 items-center">
+        <div className="p-2 bg-pclr3 dark:bg-pdclr3 rounded-[1rem] flex flex-wrap gap-2 items-center">
           <span className="text-[0.8em] font-black uppercase text-pclr7 dark:text-pdclr7 ml-4">Ver Especialidades de:</span>
           {(isApoderado(perfil) 
             ? pupilos 
@@ -48,14 +48,14 @@ export default function ProgresionEspecialidadesPage() {
             <button 
               key={m.id} 
               onClick={() => setSelectedProgresionPerfil(m)}
-              className={`px-4 py-2 rounded-xl text-[0.8em] font-black uppercase transition-all ${selectedProgresionPerfil?.id === m.id ? 'bg-pclr8 dark:bg-pdclr8 text-pclr12 dark:text-pdclr12 shadow-md' : 'bg-pclr1 dark:bg-pdclr1 text-pclr4 dark:text-pdclr4'}`}
+              className={`px-2 py-1 rounded-xl text-[0.8em] font-black uppercase transition-all ${selectedProgresionPerfil?.id === m.id ? 'bg-pclr8 dark:bg-pdclr8 text-pclr12 dark:text-pdclr12 shadow-md' : 'bg-pclr1 dark:bg-pdclr1 text-pclr4 dark:text-pdclr4'}`}
             >
               {m.nombres}
             </button>
           ))}
           <button 
             onClick={() => setSelectedProgresionPerfil(perfil)}
-            className={`px-4 py-2 rounded-xl text-[0.8em] font-black uppercase transition-all ${selectedProgresionPerfil?.id === perfil.id ? 'bg-pclr8 dark:bg-pdclr8 text-pclr12 dark:text-pdclr12 shadow-md' : 'bg-pclr1 dark:bg-pdclr1 text-pclr4 dark:text-pdclr4'}`}
+            className={`px-2 py-1 rounded-xl text-[0.8em] font-black uppercase transition-all ${selectedProgresionPerfil?.id === perfil.id ? 'bg-pclr8 dark:bg-pdclr8 text-pclr12 dark:text-pdclr12 shadow-md' : 'bg-pclr1 dark:bg-pdclr1 text-pclr4 dark:text-pdclr4'}`}
           >
             {directivo ? '🎓 Mis Tutorías' : 'Mis Especialidades'}
           </button>

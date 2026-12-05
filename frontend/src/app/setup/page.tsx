@@ -78,8 +78,8 @@ export default function SetupDistrictWizardPage() {
             nombreDistrito: bNombre || prev.nombreDistrito,
             sloganDistrital: bSlogan || prev.sloganDistrital,
             misionDistrital: bMision || prev.misionDistrital,
-            zona: normalizarZonaAGSCh(bZona) || prev.zona || 'Santiago Sur',
-            region: bRegion || prev.region || 'Región Metropolitana',
+            zona: bZona.trim() ? normalizarZonaAGSCh(bZona) : prev.zona,
+            region: bRegion.trim() || prev.region,
           }));
         }
       } catch {

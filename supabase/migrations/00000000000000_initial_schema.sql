@@ -5485,3 +5485,1514 @@ FOR DELETE USING (
   ((SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) <= 5)
 );
 
+-- ============================================================================
+-- Consolidated from: 20261118223500_perfiles_ficha_medica_apoderado_rls.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- MIGRATION: Permitir a apoderados y dirigentes gestionar ficha médica de pupilos
+-- ==============================================================================
+
+DROP POLICY IF EXISTS "Los usuarios pueden actualizar su propia ficha médica" ON public.perfiles_ficha_medica;
+DROP POLICY IF EXISTS "Los usuarios y apoderados pueden gestionar ficha médica" ON public.perfiles_ficha_medica;
+
+CREATE POLICY "Los usuarios y apoderados pueden gestionar ficha médica" ON public.perfiles_ficha_medica
+TO authenticated
+USING (
+  (auth.uid() = perfil_id) 
+  OR EXISTS (
+    SELECT 1 FROM public.perfiles 
+    WHERE perfiles.id = perfiles_ficha_medica.perfil_id 
+      AND perfiles.apoderado_id = auth.uid()
+  )
+  OR EXISTS (
+    SELECT 1 FROM public.perfiles 
+    WHERE perfiles.id = auth.uid() 
+      AND perfiles.rol_id <= 3
+  )
+)
+WITH CHECK (
+  (auth.uid() = perfil_id) 
+  OR EXISTS (
+    SELECT 1 FROM public.perfiles 
+    WHERE perfiles.id = perfiles_ficha_medica.perfil_id 
+      AND perfiles.apoderado_id = auth.uid()
+  )
+  OR EXISTS (
+    SELECT 1 FROM public.perfiles 
+    WHERE perfiles.id = auth.uid() 
+      AND perfiles.rol_id <= 3
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261119225500_actas_multitenant_isolation.sql
+-- ============================================================================
+
+-- Migración: Aislamiento multi-tenant en actas (Distritos y Grupos)
+-- 1. Agregar grupo_id a tabla actas
+ALTER TABLE public.actas 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_actas_grupo_id ON public.actas(grupo_id);
+
+-- 2. Backfill para actas existentes basadas en el creador
+UPDATE public.actas a
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE a.ingresado_por = p.id
+  AND a.grupo_id IS NULL
+  AND a.tipo NOT IN ('Consejo de Distrito', 'Asamblea de Distrito')
+  AND p.grupo_id IS NOT NULL;
+
+-- 3. Nueva función de visibilidad multi-tenant con aislamiento estricto
+CREATE OR REPLACE FUNCTION public.puede_ver_acta_v2(acta_id_param uuid)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_user_id UUID := auth.uid();
+  v_rol_id int;
+  v_unidad_id int;
+  v_user_grupo_id uuid;
+  v_cargo_grupo text;
+  v_es_equipo_distrital boolean;
+  v_acta record;
+  v_asistencia text;
+  v_es_participante boolean;
+BEGIN
+  -- Si no hay usuario autenticado, denegar
+  IF v_user_id IS NULL THEN RETURN FALSE; END IF;
+
+  -- Obtener datos del usuario
+  SELECT rol_id, unidad_id, grupo_id, cargo_grupo, COALESCE(es_equipo_distrital, false)
+  INTO v_rol_id, v_unidad_id, v_user_grupo_id, v_cargo_grupo, v_es_equipo_distrital 
+  FROM perfiles 
+  WHERE id = v_user_id;
+  
+  -- Obtener datos del acta
+  SELECT * INTO v_acta FROM actas WHERE id = acta_id_param;
+  IF NOT FOUND THEN RETURN FALSE; END IF;
+
+  -- 1. El autor / creador siempre ve su acta (para que INSERT ... RETURNING funcione)
+  IF v_acta.ingresado_por = v_user_id THEN RETURN TRUE; END IF;
+
+  -- 2. Administrador del sistema (rol_id = 1) ve todo
+  IF v_rol_id = 1 THEN RETURN TRUE; END IF;
+
+  -- 3. Obtener asistencia del usuario en esta acta si fue convocado
+  SELECT asistencia INTO v_asistencia 
+  FROM acta_participantes 
+  WHERE acta_id = acta_id_param AND perfil_id = v_user_id;
+
+  v_es_participante := (v_asistencia IS NOT NULL AND v_asistencia != 'No Invitado');
+
+  -- ==========================================================
+  -- CASO A: ACTA DE DISTRITO (grupo_id IS NULL o tipo distrital)
+  -- ==========================================================
+  IF v_acta.grupo_id IS NULL OR v_acta.tipo IN ('Consejo de Distrito', 'Asamblea de Distrito') THEN
+    -- Confidencial: Solo quienes estuvieron Presente o Remoto
+    IF v_acta.confidencialidad = 'Confidencial' THEN
+      RETURN v_asistencia IN ('Presente', 'Remoto');
+    END IF;
+
+    -- Restringida: Solo participantes convocados (Presente, Remoto, Ausente, Justificado)
+    IF v_acta.confidencialidad = 'Restringida' THEN
+      RETURN v_es_participante;
+    END IF;
+
+    -- Pública: Visible para todos
+    IF v_acta.confidencialidad = 'Pública' THEN
+      RETURN TRUE;
+    END IF;
+
+    -- Pública Interna: Dirigentes/guiadoras (roles 2 y 3), directivos, equipo distrital o participantes de cualquier grupo
+    IF v_acta.confidencialidad = 'Pública Interna' THEN
+      RETURN v_es_participante 
+             OR v_rol_id IN (2, 3) 
+             OR v_es_equipo_distrital 
+             OR v_cargo_grupo IN ('responsable_grupo', 'asistente_grupo');
+    END IF;
+
+    RETURN FALSE;
+  END IF;
+
+  -- ==========================================================
+  -- CASO B: ACTA DE GRUPO (v_acta.grupo_id IS NOT NULL)
+  -- ==========================================================
+  -- AISLAMIENTO ESTRICTO: Si el usuario NO pertenece al mismo grupo
+  IF v_user_grupo_id IS NULL OR v_user_grupo_id != v_acta.grupo_id THEN
+    -- Solo si fue convocado formalmente como participante externo
+    IF v_es_participante THEN
+      IF v_acta.confidencialidad = 'Confidencial' THEN
+        RETURN v_asistencia IN ('Presente', 'Remoto');
+      ELSE
+        RETURN TRUE;
+      END IF;
+    END IF;
+    -- Si no es de este grupo y no es participante: BLOQUEADO
+    RETURN FALSE;
+  END IF;
+
+  -- Si es del MISMO grupo, aplican las reglas scouts:
+  IF v_acta.confidencialidad = 'Pública' THEN
+    RETURN TRUE;
+  END IF;
+
+  IF v_acta.confidencialidad = 'Confidencial' THEN
+    RETURN v_asistencia IN ('Presente', 'Remoto');
+  END IF;
+
+  IF v_acta.confidencialidad = 'Restringida' THEN
+    RETURN v_es_participante;
+  END IF;
+
+  IF v_acta.confidencialidad = 'Pública Interna' THEN
+    CASE v_acta.tipo
+      WHEN 'Consejo de Unidad' THEN
+        RETURN v_unidad_id = v_acta.unidad_id OR v_rol_id IN (2, 3);
+      WHEN 'Reunión de Sábado' THEN
+        RETURN v_rol_id IN (2, 3);
+      WHEN 'Comité de Padres' THEN
+        RETURN v_rol_id IN (2, 3, 4, 5, 6, 7);
+      WHEN 'Reunión de Apoderados' THEN
+        RETURN v_rol_id IN (2, 3, 4, 5, 6, 7, 8);
+      WHEN 'Consejo de Grupo' THEN
+        RETURN TRUE; -- Visible para todos los miembros del mismo grupo
+      ELSE
+        RETURN FALSE;
+    END CASE;
+  END IF;
+
+  RETURN FALSE;
+END;
+$function$;
+
+-- ============================================================================
+-- Consolidated from: 20261119230500_multitenant_isolation_all_modules.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- Migración: Aislamiento Multi-Tenant Integral para Distritos_Guias_Scouts
+-- Módulos: Actividades/Campamentos, Inventario, Tesorería, Ciclos y Bitácoras
+-- ==============================================================================
+-- ------------------------------------------------------------------------------
+-- 1. ACTIVIDADES PROGRAMADAS (Campamentos / Salidas)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.actividades_programadas 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_actividades_programadas_grupo_id ON public.actividades_programadas(grupo_id);
+
+-- Backfill por creador
+UPDATE public.actividades_programadas a
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE a.creado_por = p.id AND a.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+-- Políticas RLS
+DROP POLICY IF EXISTS "Actividades programadas public read" ON public.actividades_programadas;
+DROP POLICY IF EXISTS "Manage own or leader activities" ON public.actividades_programadas;
+DROP POLICY IF EXISTS "Actividades programadas select" ON public.actividades_programadas;
+DROP POLICY IF EXISTS "Actividades programadas insert" ON public.actividades_programadas;
+DROP POLICY IF EXISTS "Actividades programadas update" ON public.actividades_programadas;
+DROP POLICY IF EXISTS "Actividades programadas delete" ON public.actividades_programadas;
+
+CREATE POLICY "Actividades programadas select" ON public.actividades_programadas
+FOR SELECT TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (grupo_id IS NULL) -- Actividad Distrital visible para todo el distrito
+  OR
+  (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+);
+
+CREATE POLICY "Actividades programadas insert" ON public.actividades_programadas
+FOR INSERT TO authenticated
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) OR perfiles.cargo_grupo IN ('responsable_grupo', 'asistente_grupo') FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+CREATE POLICY "Actividades programadas update" ON public.actividades_programadas
+FOR UPDATE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (creado_por = auth.uid())
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+CREATE POLICY "Actividades programadas delete" ON public.actividades_programadas
+FOR DELETE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (creado_por = auth.uid())
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid())
+  )
+);
+
+-- ------------------------------------------------------------------------------
+-- 2. INVENTARIO
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.inventario 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_inventario_grupo_id ON public.inventario(grupo_id);
+
+-- Backfill por responsable
+UPDATE public.inventario i
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE i.responsable_id = p.id AND i.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+-- Políticas RLS
+DROP POLICY IF EXISTS "Inventario manage" ON public.inventario;
+DROP POLICY IF EXISTS "Inventario visibility" ON public.inventario;
+DROP POLICY IF EXISTS "Inventario select" ON public.inventario;
+DROP POLICY IF EXISTS "Inventario write" ON public.inventario;
+
+CREATE POLICY "Inventario select" ON public.inventario
+FOR SELECT TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (grupo_id IS NULL AND (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3))
+  OR
+  (
+    grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid())
+    AND (
+      (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+      OR unidad_id IS NULL
+      OR unidad_id = (SELECT perfiles.unidad_id FROM perfiles WHERE perfiles.id = auth.uid())
+    )
+  )
+);
+
+CREATE POLICY "Inventario write" ON public.inventario
+FOR ALL TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- ------------------------------------------------------------------------------
+-- 3. TESORERÍA (Movimientos, Comprobantes, Rendiciones)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.tesoreria_movimientos 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_tesoreria_movimientos_grupo_id ON public.tesoreria_movimientos(grupo_id);
+
+ALTER TABLE public.tesoreria_comprobantes 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_tesoreria_comprobantes_grupo_id ON public.tesoreria_comprobantes(grupo_id);
+
+ALTER TABLE public.tesoreria_rendiciones 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_tesoreria_rendiciones_grupo_id ON public.tesoreria_rendiciones(grupo_id);
+
+-- Backfill tesorería
+UPDATE public.tesoreria_movimientos m
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE m.registrado_por = p.id AND m.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+UPDATE public.tesoreria_comprobantes c
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE c.hecho_por = p.id AND c.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+-- Políticas RLS Movimientos
+DROP POLICY IF EXISTS "Movimientos staff access final" ON public.tesoreria_movimientos;
+DROP POLICY IF EXISTS "Movimientos multitenant staff access" ON public.tesoreria_movimientos;
+
+CREATE POLICY "Movimientos multitenant staff access" ON public.tesoreria_movimientos
+FOR ALL TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- Políticas RLS Comprobantes
+DROP POLICY IF EXISTS "Comprobantes staff access" ON public.tesoreria_comprobantes;
+DROP POLICY IF EXISTS "Comprobantes multitenant staff access" ON public.tesoreria_comprobantes;
+
+CREATE POLICY "Comprobantes multitenant staff access" ON public.tesoreria_comprobantes
+FOR ALL TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- Políticas RLS Rendiciones
+DROP POLICY IF EXISTS "Rendiciones staff access" ON public.tesoreria_rendiciones;
+DROP POLICY IF EXISTS "Rendiciones multitenant staff access" ON public.tesoreria_rendiciones;
+
+CREATE POLICY "Rendiciones multitenant staff access" ON public.tesoreria_rendiciones
+FOR ALL TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 5)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM perfiles WHERE perfiles.id = auth.uid()))
+      OR
+      (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- ------------------------------------------------------------------------------
+-- 4. CICLOS DE UNIDAD
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.ciclos_unidad 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_ciclos_unidad_grupo_id ON public.ciclos_unidad(grupo_id);
+
+-- Backfill por creador
+UPDATE public.ciclos_unidad c
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE c.creado_por = p.id AND c.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+-- Políticas RLS Ciclos
+DROP POLICY IF EXISTS "Lectura de ciclos" ON public.ciclos_unidad;
+DROP POLICY IF EXISTS "Dirigentes pueden crear ciclos" ON public.ciclos_unidad;
+DROP POLICY IF EXISTS "Dirigentes pueden actualizar ciclos" ON public.ciclos_unidad;
+DROP POLICY IF EXISTS "Solo creador o admin puede borrar ciclos" ON public.ciclos_unidad;
+
+CREATE POLICY "Ciclos multitenant select" ON public.ciclos_unidad
+FOR SELECT TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+);
+
+CREATE POLICY "Ciclos multitenant insert" ON public.ciclos_unidad
+FOR INSERT TO authenticated
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+  )
+);
+
+CREATE POLICY "Ciclos multitenant update" ON public.ciclos_unidad
+FOR UPDATE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+  )
+);
+
+CREATE POLICY "Ciclos multitenant delete" ON public.ciclos_unidad
+FOR DELETE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (creado_por = auth.uid())
+  OR
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+  )
+);
+
+-- ------------------------------------------------------------------------------
+-- 5. BITÁCORAS DE UNIDAD
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.bitacoras_unidad 
+ADD COLUMN IF NOT EXISTS grupo_id UUID REFERENCES public.grupos(id) ON DELETE CASCADE;
+
+CREATE INDEX IF NOT EXISTS idx_bitacoras_unidad_grupo_id ON public.bitacoras_unidad(grupo_id);
+
+-- Backfill por autor
+UPDATE public.bitacoras_unidad b
+SET grupo_id = p.grupo_id
+FROM public.perfiles p
+WHERE b.autor_id = p.id AND b.grupo_id IS NULL AND p.grupo_id IS NOT NULL;
+
+-- Políticas RLS Bitácoras
+DROP POLICY IF EXISTS "Lectura selectiva de bitácoras" ON public.bitacoras_unidad;
+DROP POLICY IF EXISTS "NNJ y Admins pueden crear entradas" ON public.bitacoras_unidad;
+DROP POLICY IF EXISTS "Solo autor o admin actualiza" ON public.bitacoras_unidad;
+DROP POLICY IF EXISTS "Solo autor o admin elimina" ON public.bitacoras_unidad;
+
+CREATE POLICY "Bitacoras multitenant select" ON public.bitacoras_unidad
+FOR SELECT TO authenticated
+USING (
+  (
+    (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+    OR
+    (
+      grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid())
+      AND (
+        unidad_id = (SELECT perfiles.unidad_id FROM perfiles WHERE perfiles.id = auth.uid())
+        OR EXISTS (
+          SELECT 1 FROM perfiles_unidades pu
+          WHERE pu.perfil_id = auth.uid() AND pu.unidad_id = bitacoras_unidad.unidad_id
+        )
+      )
+    )
+  )
+  AND (
+    (NOT excluir_dirigentes) 
+    OR (excluir_dirigentes AND (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) > 8)
+  )
+);
+
+CREATE POLICY "Bitacoras multitenant insert" ON public.bitacoras_unidad
+FOR INSERT TO authenticated
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (
+    auth.uid() = autor_id
+    AND grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid())
+    AND (
+      unidad_id = (SELECT perfiles.unidad_id FROM perfiles WHERE perfiles.id = auth.uid())
+      OR EXISTS (
+        SELECT 1 FROM perfiles_unidades pu
+        WHERE pu.perfil_id = auth.uid() AND pu.unidad_id = bitacoras_unidad.unidad_id
+      )
+    )
+  )
+);
+
+CREATE POLICY "Bitacoras multitenant update" ON public.bitacoras_unidad
+FOR UPDATE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (auth.uid() = autor_id AND grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+);
+
+CREATE POLICY "Bitacoras multitenant delete" ON public.bitacoras_unidad
+FOR DELETE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR
+  (auth.uid() = autor_id AND grupo_id = (SELECT perfiles.grupo_id FROM perfiles WHERE perfiles.id = auth.uid()))
+);
+
+-- ============================================================================
+-- Consolidated from: 20261119232000_multitenant_progresion_autorizaciones_articulos.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- Migración: Aislamiento Multi-Tenant para Progresión, Autorizaciones,
+--            Asistencia de Actividades y Artículos (Distritos_Guias_Scouts)
+-- ==============================================================================
+-- ------------------------------------------------------------------------------
+-- 1. ÍNDICES DE RENDIMIENTO PARA TENANT LOOKUPS
+-- ------------------------------------------------------------------------------
+CREATE INDEX IF NOT EXISTS idx_autorizaciones_actividades_perfil_id 
+  ON public.autorizaciones_actividades(perfil_id);
+
+CREATE INDEX IF NOT EXISTS idx_autorizaciones_actividades_actividad_id 
+  ON public.autorizaciones_actividades(actividad_id);
+
+CREATE INDEX IF NOT EXISTS idx_asistencia_actividades_perfil_id 
+  ON public.asistencia_actividades(perfil_id);
+
+CREATE INDEX IF NOT EXISTS idx_articulos_grupo_id 
+  ON public.articulos(grupo_id);
+
+
+-- ------------------------------------------------------------------------------
+-- 2. AUTORIZACIONES DE ACTIVIDADES (Campamentos / Salidas)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.autorizaciones_actividades ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admin puede todo en autorizaciones" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "Gestión de autorizaciones propias o de pupilos" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "Insertar autorizaciones propias o de pupilos" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "Ver autorizaciones propias, de pupilos o de unidad" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "autorizaciones_select_policy" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "autorizaciones_insert_policy" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "autorizaciones_update_policy" ON public.autorizaciones_actividades;
+DROP POLICY IF EXISTS "autorizaciones_delete_policy" ON public.autorizaciones_actividades;
+
+-- SELECT: Beneficiario, firmante, apoderado, o dirigentes del mismo grupo y unidad (o distrital/admin)
+CREATE POLICY "autorizaciones_select_policy" ON public.autorizaciones_actividades
+FOR SELECT TO authenticated
+USING (
+  auth.uid() = perfil_id
+  OR auth.uid() = firmado_por_id
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = autorizaciones_actividades.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      -- Dirigente de la misma unidad y grupo
+      (
+        (SELECT perfiles.unidad_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+        (SELECT p_target.unidad_id FROM public.perfiles p_target WHERE p_target.id = autorizaciones_actividades.perfil_id)
+        AND
+        (
+          (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+          OR
+          (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+          (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = autorizaciones_actividades.perfil_id)
+        )
+      )
+      OR
+      -- O dirigente distrital con rol en la actividad
+      (
+        (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+        OR
+        (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+      )
+    )
+  )
+);
+
+-- INSERT: Usuario para sí mismo, apoderado para pupilo, dirigente de grupo para su miembro, o admin
+CREATE POLICY "autorizaciones_insert_policy" ON public.autorizaciones_actividades
+FOR INSERT TO authenticated
+WITH CHECK (
+  auth.uid() = perfil_id
+  OR auth.uid() = firmado_por_id
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = autorizaciones_actividades.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = autorizaciones_actividades.perfil_id)
+    )
+  )
+);
+
+-- UPDATE: Firmante, apoderado, dirigente del grupo del miembro o admin
+CREATE POLICY "autorizaciones_update_policy" ON public.autorizaciones_actividades
+FOR UPDATE TO authenticated
+USING (
+  auth.uid() = perfil_id
+  OR auth.uid() = firmado_por_id
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = autorizaciones_actividades.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = autorizaciones_actividades.perfil_id)
+    )
+  )
+);
+
+-- DELETE: Solo admin o dirigente del mismo grupo
+CREATE POLICY "autorizaciones_delete_policy" ON public.autorizaciones_actividades
+FOR DELETE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = autorizaciones_actividades.perfil_id)
+    )
+  )
+);
+
+
+-- ------------------------------------------------------------------------------
+-- 3. ASISTENCIA DE ACTIVIDADES (Ciclos / Salidas)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.asistencia_actividades ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Cualquiera gestiona asistencia" ON public.asistencia_actividades;
+DROP POLICY IF EXISTS "Lectura de asistencia" ON public.asistencia_actividades;
+DROP POLICY IF EXISTS "asistencia_actividades_select" ON public.asistencia_actividades;
+DROP POLICY IF EXISTS "asistencia_actividades_all" ON public.asistencia_actividades;
+
+-- SELECT: Propia, de pupilo, de miembros del mismo grupo (dirigente) o distrital/admin
+CREATE POLICY "asistencia_actividades_select" ON public.asistencia_actividades
+FOR SELECT TO authenticated
+USING (
+  perfil_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = asistencia_actividades.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = asistencia_actividades.perfil_id)
+    )
+  )
+);
+
+-- INSERT / UPDATE / DELETE: Dirigentes del mismo grupo del miembro, distritales o admin
+CREATE POLICY "asistencia_actividades_all" ON public.asistencia_actividades
+FOR ALL TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = asistencia_actividades.perfil_id)
+    )
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = asistencia_actividades.perfil_id)
+    )
+  )
+);
+
+
+-- ------------------------------------------------------------------------------
+-- 4. PROGRESIÓN DE BENEFICIARIOS (progresion_avance)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.progresion_avance ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Progresion avance access" ON public.progresion_avance;
+DROP POLICY IF EXISTS "progresion_avance_select" ON public.progresion_avance;
+DROP POLICY IF EXISTS "progresion_avance_insert" ON public.progresion_avance;
+DROP POLICY IF EXISTS "progresion_avance_update" ON public.progresion_avance;
+DROP POLICY IF EXISTS "progresion_avance_delete" ON public.progresion_avance;
+
+-- SELECT: Joven, apoderado, dirigentes del mismo grupo, o distrital/admin
+CREATE POLICY "progresion_avance_select" ON public.progresion_avance
+FOR SELECT TO authenticated
+USING (
+  perfil_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = progresion_avance.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = progresion_avance.perfil_id)
+    )
+  )
+);
+
+-- INSERT: Auto-postulación, apoderado, dirigentes del mismo grupo o admin
+CREATE POLICY "progresion_avance_insert" ON public.progresion_avance
+FOR INSERT TO authenticated
+WITH CHECK (
+  perfil_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = progresion_avance.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = progresion_avance.perfil_id)
+    )
+  )
+);
+
+-- UPDATE: Joven (auto-evaluación), apoderado, dirigentes del mismo grupo o admin
+CREATE POLICY "progresion_avance_update" ON public.progresion_avance
+FOR UPDATE TO authenticated
+USING (
+  perfil_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    auth.uid() = (
+      SELECT p_target.apoderado_id 
+      FROM public.perfiles p_target 
+      WHERE p_target.id = progresion_avance.perfil_id
+    )
+  )
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = progresion_avance.perfil_id)
+    )
+  )
+);
+
+-- DELETE: Solo dirigentes del mismo grupo, distritales o admin
+CREATE POLICY "progresion_avance_delete" ON public.progresion_avance
+FOR DELETE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+      OR
+      (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 
+      (SELECT p_target.grupo_id FROM public.perfiles p_target WHERE p_target.id = progresion_avance.perfil_id)
+    )
+  )
+);
+
+
+-- ------------------------------------------------------------------------------
+-- 5. ARTÍCULOS (Biblioteca, Fichas, Blog y Borradores)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.articulos ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Articulos delete policy" ON public.articulos;
+DROP POLICY IF EXISTS "Articulos insert policy" ON public.articulos;
+DROP POLICY IF EXISTS "Articulos public read" ON public.articulos;
+DROP POLICY IF EXISTS "Articulos update policy" ON public.articulos;
+DROP POLICY IF EXISTS "articulos_select_policy" ON public.articulos;
+DROP POLICY IF EXISTS "articulos_insert_policy" ON public.articulos;
+DROP POLICY IF EXISTS "articulos_update_policy" ON public.articulos;
+DROP POLICY IF EXISTS "articulos_delete_policy" ON public.articulos;
+
+-- SELECT: Artículos publicados son públicos; borradores aislados por autor, grupo o rol distrital/admin
+CREATE POLICY "articulos_select_policy" ON public.articulos
+FOR SELECT TO public
+USING (
+  (estado = 'publicado')
+  OR (
+    auth.uid() IS NOT NULL
+    AND (
+      autor_id = auth.uid()
+      OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+      OR (
+        (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+        AND (
+          (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+          OR (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+          OR (articulos.grupo_id IS NOT NULL AND articulos.grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+        )
+      )
+    )
+  )
+);
+
+-- INSERT: Creador con rol habilitado
+CREATE POLICY "articulos_insert_policy" ON public.articulos
+FOR INSERT TO authenticated
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 9, 10, 11, 12, 13)
+    AND (
+      -- Si especifica grupo, debe ser su propio grupo o ser distrital/admin
+      (articulos.grupo_id IS NULL AND (
+        (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+        OR (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+      ))
+      OR
+      (articulos.grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- UPDATE: Autor, admin, equipo distrital para artículos distritales, o dirigentes del mismo grupo
+CREATE POLICY "articulos_update_policy" ON public.articulos
+FOR UPDATE TO authenticated
+USING (
+  autor_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (
+        articulos.grupo_id IS NULL 
+        AND (
+          (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+          OR (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+        )
+      )
+      OR
+      (
+        articulos.grupo_id IS NOT NULL 
+        AND articulos.grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid())
+      )
+    )
+  )
+);
+
+-- DELETE: Autor, admin, equipo distrital para artículos distritales, o dirigentes del mismo grupo
+CREATE POLICY "articulos_delete_policy" ON public.articulos
+FOR DELETE TO authenticated
+USING (
+  autor_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (
+        articulos.grupo_id IS NULL 
+        AND (
+          (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+          OR (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+        )
+      )
+      OR
+      (
+        articulos.grupo_id IS NOT NULL 
+        AND articulos.grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid())
+      )
+    )
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261120022000_fix_actas_rls_insert_returning.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- Migración: Fix RLS para INSERT ... RETURNING y UPDATE en tabla actas
+-- Problema: Al ejecutar .insert(...).select().single(), PostgREST evalúa la política
+--           SELECT sobre la fila recién creada. Como puede_ver_acta_v2(id) consultaba
+--           la tabla actas dentro de su cuerpo cuando la fila aún estaba en vuelo
+--           (o no encontraba la fila en el snapshot), PostgreSQL denegaba el RETURNING
+--           con: "new row violates row-level security policy for table actas".
+-- Solución: Evaluar (ingresado_por = auth.uid() OR rol_id = 1) directamente en la cláusula
+--           USING de la política SELECT antes de invocar puede_ver_acta_v2(id).
+-- ==============================================================================
+-- 1. Política SELECT con bypass directo para autor y admin
+DROP POLICY IF EXISTS "Actas select policy" ON public.actas;
+
+CREATE POLICY "Actas select policy" ON public.actas
+FOR SELECT TO public
+USING (
+  ingresado_por = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR puede_ver_acta_v2(id)
+);
+
+-- 2. Consolidar políticas UPDATE para actas
+DROP POLICY IF EXISTS "Actas update management" ON public.actas;
+DROP POLICY IF EXISTS "Actas update policy" ON public.actas;
+DROP POLICY IF EXISTS "Actas update staff" ON public.actas;
+DROP POLICY IF EXISTS "Actas update policy v2" ON public.actas;
+
+CREATE POLICY "Actas update policy v2" ON public.actas
+FOR UPDATE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR ingresado_por = auth.uid()
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid()))
+      OR (grupo_id IS NOT NULL AND grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+  OR id IN (
+    SELECT acta_id FROM public.acta_participantes 
+    WHERE perfil_id = auth.uid() AND rol_en_reunion = 'Tomador de Notas'
+  )
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR ingresado_por = auth.uid()
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid()))
+      OR (grupo_id IS NOT NULL AND grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+  OR id IN (
+    SELECT acta_id FROM public.acta_participantes 
+    WHERE perfil_id = auth.uid() AND rol_en_reunion = 'Tomador de Notas'
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261120184000_fix_actas_infinite_recursion.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- Migración: Corrección de recursión infinita en políticas RLS de actas
+-- Problema: Las políticas heredadas "visibility" en acta_participantes, acta_acuerdos,
+--           acta_temas y acta_firmas hacían (acta_id IN (SELECT actas.id FROM actas)),
+--           y al actualizar actas se evaluaba un subquery sobre acta_participantes.
+--           Esto generaba un ciclo de recursión mutua: actas -> acta_participantes -> actas.
+-- Solución:
+--   1. Eliminar las políticas heredadas "visibility" de las 4 tablas hijas.
+--   2. Crear la función SECURITY DEFINER public.es_tomador_de_notas para consultar
+--      acta_participantes sin disparar evaluaciones recursivas de RLS.
+--   3. Actualizar la política UPDATE de actas utilizando la función helper.
+-- ==============================================================================
+-- 1. Eliminar políticas redundantes y circulares en las tablas hijas
+DROP POLICY IF EXISTS "Participantes visibility" ON public.acta_participantes;
+DROP POLICY IF EXISTS "Acuerdos visibility" ON public.acta_acuerdos;
+DROP POLICY IF EXISTS "Temas visibility" ON public.acta_temas;
+DROP POLICY IF EXISTS "Firmas visibility" ON public.acta_firmas;
+
+-- 2. Crear función helper SECURITY DEFINER para verificar rol Tomador de Notas
+CREATE OR REPLACE FUNCTION public.es_tomador_de_notas(p_acta_id uuid, p_user_id uuid)
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+STABLE
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.acta_participantes 
+    WHERE acta_id = p_acta_id 
+      AND perfil_id = p_user_id 
+      AND rol_en_reunion = 'Tomador de Notas'
+  );
+$$;
+
+-- 3. Actualizar Actas update policy v2 usando la función helper
+DROP POLICY IF EXISTS "Actas update policy v2" ON public.actas;
+
+CREATE POLICY "Actas update policy v2" ON public.actas
+FOR UPDATE TO authenticated
+USING (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR ingresado_por = auth.uid()
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid()))
+      OR (grupo_id IS NOT NULL AND grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+  OR public.es_tomador_de_notas(id, auth.uid())
+)
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR ingresado_por = auth.uid()
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+    AND (
+      (grupo_id IS NULL AND (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid()))
+      OR (grupo_id IS NOT NULL AND grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+  OR public.es_tomador_de_notas(id, auth.uid())
+);
+
+-- ============================================================================
+-- Consolidated from: 20261120191500_add_acta_acuerdos_update_policy.sql
+-- ============================================================================
+
+-- ==============================================================================
+-- Migración: Habilitar política de UPDATE en acta_acuerdos
+-- Proyecto: Distritos_Guias_Scouts
+-- Permite que el responsable asignado, el creador del acta y los dirigentes
+-- puedan actualizar el estado de los acuerdos y registrar evidencia de cumplimiento.
+-- ==============================================================================
+DROP POLICY IF EXISTS "Acuerdos update policy" ON public.acta_acuerdos;
+
+CREATE POLICY "Acuerdos update policy" ON public.acta_acuerdos
+FOR UPDATE TO authenticated
+USING (
+  responsable_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+  OR EXISTS (
+    SELECT 1 FROM public.actas 
+    WHERE actas.id = acta_acuerdos.acta_id 
+      AND actas.ingresado_por = auth.uid()
+  )
+)
+WITH CHECK (
+  responsable_id = auth.uid()
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3)
+  OR EXISTS (
+    SELECT 1 FROM public.actas 
+    WHERE actas.id = acta_acuerdos.acta_id 
+      AND actas.ingresado_por = auth.uid()
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261121000001_tesoreria_permissions_rls.sql
+-- ============================================================================
+
+-- Actualizar permisos y RLS para tesoreria_movimientos y tesoreria_comprobantes
+-- Regla: solo pueden editar/eliminar el usuario autor que generó el registro, tesorero/a (rol 5) y admin (rol 1)
+
+-- 1. tesoreria_movimientos
+DROP POLICY IF EXISTS "Movimientos staff access final" ON tesoreria_movimientos;
+DROP POLICY IF EXISTS "tesoreria_movimientos_select" ON tesoreria_movimientos;
+DROP POLICY IF EXISTS "tesoreria_movimientos_insert" ON tesoreria_movimientos;
+DROP POLICY IF EXISTS "tesoreria_movimientos_update" ON tesoreria_movimientos;
+DROP POLICY IF EXISTS "tesoreria_movimientos_delete" ON tesoreria_movimientos;
+
+ALTER TABLE tesoreria_movimientos ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "tesoreria_movimientos_select" ON tesoreria_movimientos
+FOR SELECT USING (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND (perfiles.rol_id IN (1, 2, 3, 4, 5, 6, 7, 8) OR perfiles.rol_id IS NULL)
+  )
+);
+
+CREATE POLICY "tesoreria_movimientos_insert" ON tesoreria_movimientos
+FOR INSERT WITH CHECK (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 2, 3, 5)
+  )
+);
+
+CREATE POLICY "tesoreria_movimientos_update" ON tesoreria_movimientos
+FOR UPDATE USING (
+  registrado_por = auth.uid()
+  OR EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 5)
+  )
+);
+
+CREATE POLICY "tesoreria_movimientos_delete" ON tesoreria_movimientos
+FOR DELETE USING (
+  registrado_por = auth.uid()
+  OR EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 5)
+  )
+);
+
+-- 2. tesoreria_comprobantes
+DROP POLICY IF EXISTS "Comprobantes staff access" ON tesoreria_comprobantes;
+DROP POLICY IF EXISTS "tesoreria_comprobantes_select" ON tesoreria_comprobantes;
+DROP POLICY IF EXISTS "tesoreria_comprobantes_insert" ON tesoreria_comprobantes;
+DROP POLICY IF EXISTS "tesoreria_comprobantes_update" ON tesoreria_comprobantes;
+DROP POLICY IF EXISTS "tesoreria_comprobantes_delete" ON tesoreria_comprobantes;
+
+ALTER TABLE tesoreria_comprobantes ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "tesoreria_comprobantes_select" ON tesoreria_comprobantes
+FOR SELECT USING (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND (perfiles.rol_id IN (1, 2, 3, 4, 5, 6, 7, 8) OR perfiles.rol_id IS NULL)
+  )
+);
+
+CREATE POLICY "tesoreria_comprobantes_insert" ON tesoreria_comprobantes
+FOR INSERT WITH CHECK (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 2, 3, 5)
+  )
+);
+
+CREATE POLICY "tesoreria_comprobantes_update" ON tesoreria_comprobantes
+FOR UPDATE USING (
+  hecho_por = auth.uid()
+  OR EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 5)
+  )
+);
+
+CREATE POLICY "tesoreria_comprobantes_delete" ON tesoreria_comprobantes
+FOR DELETE USING (
+  hecho_por = auth.uid()
+  OR EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 5)
+  )
+);
+
+-- 3. tesoreria_comprobante_detalles
+DROP POLICY IF EXISTS "Comprobante detalles staff access" ON tesoreria_comprobante_detalles;
+DROP POLICY IF EXISTS "tesoreria_comprobante_detalles_select" ON tesoreria_comprobante_detalles;
+DROP POLICY IF EXISTS "tesoreria_comprobante_detalles_insert" ON tesoreria_comprobante_detalles;
+DROP POLICY IF EXISTS "tesoreria_comprobante_detalles_modify" ON tesoreria_comprobante_detalles;
+
+ALTER TABLE tesoreria_comprobante_detalles ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "tesoreria_comprobante_detalles_select" ON tesoreria_comprobante_detalles
+FOR SELECT USING (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND (perfiles.rol_id IN (1, 2, 3, 4, 5, 6, 7, 8) OR perfiles.rol_id IS NULL)
+  )
+);
+
+CREATE POLICY "tesoreria_comprobante_detalles_insert" ON tesoreria_comprobante_detalles
+FOR INSERT WITH CHECK (
+  EXISTS (
+    SELECT 1 FROM perfiles
+    WHERE perfiles.id = auth.uid()
+    AND perfiles.rol_id IN (1, 2, 3, 5)
+  )
+);
+
+CREATE POLICY "tesoreria_comprobante_detalles_modify" ON tesoreria_comprobante_detalles
+FOR ALL USING (
+  EXISTS (
+    SELECT 1 FROM tesoreria_comprobantes tc
+    WHERE tc.id = tesoreria_comprobante_detalles.comprobante_id
+    AND (
+      tc.hecho_por = auth.uid()
+      OR EXISTS (
+        SELECT 1 FROM perfiles
+        WHERE perfiles.id = auth.uid()
+        AND perfiles.rol_id IN (1, 5)
+      )
+    )
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261121100000_storage_buckets_setup.sql
+-- ============================================================================
+
+-- =========================================================================
+-- STORAGE BUCKETS AND RLS POLICIES SEEDING
+-- =========================================================================
+
+-- 1. Create storage buckets
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('tesoreria', 'tesoreria', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('articulos', 'articulos', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('bitacoras', 'bitacoras', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('inventario', 'inventario', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('ceremonias', 'ceremonias', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('publicidad', 'publicidad', true)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('comprobantes_recaudacion', 'comprobantes_recaudacion', false)
+ON CONFLICT (id) DO NOTHING;
+
+-- 2. Storage security policies
+DROP POLICY IF EXISTS "Tesoreria storage access" ON storage.objects;
+CREATE POLICY "Tesoreria storage access" ON storage.objects
+FOR ALL USING (
+  bucket_id = 'tesoreria' 
+  AND (SELECT rol_id FROM public.perfiles WHERE id = auth.uid()) IN (1, 2, 3, 5)
+);
+
+DROP POLICY IF EXISTS "Allow public select on public buckets" ON storage.objects;
+CREATE POLICY "Allow public select on public buckets" ON storage.objects
+FOR SELECT USING (bucket_id IN ('articulos', 'bitacoras', 'inventario', 'ceremonias', 'publicidad'));
+
+DROP POLICY IF EXISTS "Allow authenticated manage on public buckets" ON storage.objects;
+CREATE POLICY "Allow authenticated manage on public buckets" ON storage.objects
+FOR ALL TO authenticated USING (bucket_id IN ('articulos', 'bitacoras', 'inventario', 'ceremonias', 'publicidad')) 
+WITH CHECK (bucket_id IN ('articulos', 'bitacoras', 'inventario', 'ceremonias', 'publicidad'));
+
+DROP POLICY IF EXISTS "Acceso de subida de comprobantes" ON storage.objects;
+CREATE POLICY "Acceso de subida de comprobantes" ON storage.objects
+FOR INSERT WITH CHECK (bucket_id = 'comprobantes_recaudacion' AND auth.role() = 'authenticated');
+
+DROP POLICY IF EXISTS "Lectura de comprobantes para dueños y administración" ON storage.objects;
+CREATE POLICY "Lectura de comprobantes para dueños y administración" ON storage.objects
+FOR SELECT USING (
+  bucket_id = 'comprobantes_recaudacion' AND (
+    owner = auth.uid() OR 
+    ((SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) <= 5)
+  )
+);
+
+DROP POLICY IF EXISTS "Eliminación de comprobantes por administración" ON storage.objects;
+CREATE POLICY "Eliminación de comprobantes por administración" ON storage.objects
+FOR DELETE USING (
+  bucket_id = 'comprobantes_recaudacion' AND 
+  ((SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) <= 5)
+);
+
+-- ============================================================================
+-- Consolidated from: 20261129225500_fix_trigger_and_insert_bandada_stages.sql
+-- ============================================================================
+
+-- 1. Arreglar función de clonación para evitar error 'column rama does not exist'
+CREATE OR REPLACE FUNCTION public.clonar_progresion_nueva_unidad()
+RETURNS TRIGGER AS $$
+DECLARE
+  v_base_unidad_id integer;
+BEGIN
+  SELECT id INTO v_base_unidad_id
+  FROM public.unidades
+  WHERE LOWER(nombre) = LOWER(NEW.nombre) AND id <= 6
+  ORDER BY id ASC
+  LIMIT 1;
+
+  IF v_base_unidad_id IS NOT NULL AND NEW.id != v_base_unidad_id THEN
+    INSERT INTO public.progresion_etapas (unidad_id, nombre, orden, rango_edad, color_etapa, descripcion, imagen_url)
+    SELECT NEW.id, nombre, orden, rango_edad, color_etapa, descripcion, imagen_url
+    FROM public.progresion_etapas
+    WHERE unidad_id = v_base_unidad_id
+    ON CONFLICT (unidad_id, nombre) DO NOTHING;
+
+    INSERT INTO public.progresion_objetivos (area_id, unidad_id, etapa_id, rango_edad, texto_infantil, texto_terminal)
+    SELECT area_id, NEW.id, NULL, rango_edad, texto_infantil, texto_terminal
+    FROM public.progresion_objetivos
+    WHERE unidad_id = v_base_unidad_id;
+  END IF;
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- 2. Insertar Unidad Bandada canónica (id: 6) si no existe
+INSERT INTO public.unidades (
+  id, nombre, nombre_unidad, descripcion, rango_edad, lema, marco_simbolico, colores, logo_unidad_url, logo_rama_url, bandera_url
+) VALUES (
+  6,
+  'Bandada',
+  'Kotahi Rangi',
+  'Las Golondrinas son la unidad de niñas de 7 a 11 años.',
+  '7 a 11 años',
+  '¡Siempre Mejor!',
+  'Antu y los secretos del bosque',
+  '{"primario": "#2b2c77", "secundario": "#ffffff", "textoDark": "#1b1b1b", "textoLight": "#ffffff"}'::jsonb,
+  '/images/logos/iconos_UnidadesBandada.webp',
+  '/images/logos/iconos_golondrinas.svg',
+  '/images/unidades/bandera_bandada.webp'
+)
+ON CONFLICT (id) DO UPDATE SET
+  nombre = EXCLUDED.nombre,
+  colores = EXCLUDED.colores;
+
+-- 3. Insertar las 4 Etapas oficiales de Bandada en progresion_etapas
+INSERT INTO public.progresion_etapas (id, unidad_id, nombre, orden, rango_edad, imagen_url)
+VALUES 
+  (50, 6, 'Pichón', 1, 'Infancia Media', '/images/progresion/bandada/etapa_pichon.png'),
+  (51, 6, 'Aprendiz', 2, 'Infancia Media', '/images/progresion/bandada/etapa_aprendiz.png'),
+  (52, 6, 'Viajera', 3, 'Infancia Tardía', '/images/progresion/bandada/etapa_viajera.png'),
+  (53, 6, 'Guía de Vuelo', 4, 'Infancia Tardía', '/images/progresion/bandada/etapa_guiaDeVuelo.png')
+ON CONFLICT (id) DO UPDATE SET
+  imagen_url = EXCLUDED.imagen_url,
+  nombre = EXCLUDED.nombre,
+  rango_edad = EXCLUDED.rango_edad;
+
+-- 4. Actualizar la secuencia de progresion_etapas
+SELECT pg_catalog.setval('public.progresion_etapas_id_seq', 53, true);
+
+-- 5. Poblar objetivos educativos para Bandada si no existen (mismos objetivos pedagógicos de Infancia Media e Infancia Tardía de la Rama)
+INSERT INTO public.progresion_objetivos (area_id, unidad_id, etapa_id, rango_edad, texto_infantil, texto_terminal)
+SELECT area_id, 6, NULL, rango_edad, texto_infantil, texto_terminal
+FROM public.progresion_objetivos
+WHERE unidad_id = 1
+  AND NOT EXISTS (SELECT 1 FROM public.progresion_objetivos WHERE unidad_id = 6);
+
+-- ============================================================================
+-- Consolidated from: 20261201020700_add_rol_15_to_articulos_insert_policy.sql
+-- ============================================================================
+
+-- Agregar rol_id = 15 (golondrina / Bandada) a articulos_insert_policy
+
+DROP POLICY IF EXISTS "articulos_insert_policy" ON public.articulos;
+CREATE POLICY "articulos_insert_policy" ON public.articulos
+FOR INSERT TO authenticated
+WITH CHECK (
+  (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) = 1
+  OR (
+    (SELECT perfiles.rol_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IN (2, 3, 9, 10, 11, 12, 13, 15)
+    AND (
+      (articulos.grupo_id IS NULL AND (
+        (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()) IS NULL
+        OR (SELECT COALESCE(perfiles.es_equipo_distrital, false) FROM public.perfiles WHERE perfiles.id = auth.uid())
+      ))
+      OR
+      (articulos.grupo_id = (SELECT perfiles.grupo_id FROM public.perfiles WHERE perfiles.id = auth.uid()))
+    )
+  )
+);
+
+-- ============================================================================
+-- Consolidated from: 20261201205000_add_boleta_garantia_to_inventario.sql
+-- ============================================================================
+
+-- Agregar columna para adjuntar la boleta/comprobante de compra en artículos con garantía
+ALTER TABLE public.inventario
+ADD COLUMN IF NOT EXISTS boleta_garantia_url text;
+
+-- ============================================================================
+-- Consolidated from: 20261201210800_add_tracking_fields_to_inventario.sql
+-- ============================================================================
+
+-- Agregar campos opcionales de identificación técnica al inventario
+ALTER TABLE public.inventario
+ADD COLUMN IF NOT EXISTS marca text,
+ADD COLUMN IF NOT EXISTS modelo text,
+ADD COLUMN IF NOT EXISTS numero_serie text,
+ADD COLUMN IF NOT EXISTS etiqueta_inventario text;
+

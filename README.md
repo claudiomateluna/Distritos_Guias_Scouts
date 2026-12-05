@@ -1,7 +1,7 @@
 # Plataforma Web Multi-Tenant (PWA) para Distritos de Guías y Scouts ⚜️
 
 > **Plataforma unificada para Distritos Scouts y sus Grupos federados.**  
-> Permite a una organización distrital (ej: `distrito.cl`) albergar de forma autónoma, soberana y segura a todos sus grupos scouts en sus propios subdominios (`sanfrancisco.distrito.cl`, `nuamana.distrito.cl`), compartiendo un único servidor VPS económico sin duplicar bases de datos ni agotar la memoria RAM.
+> Permite a una organización distrital (ej: `distrito.cl`) albergar de forma autónoma, soberana y segura a todos sus grupos scouts en sus propios subdominios (`sugrupo.distrito.cl`, `nuamana.distrito.cl`), compartiendo un único servidor VPS económico sin duplicar bases de datos ni agotar la memoria RAM.
 
 [Basada en la arquitectura de la PWA del Grupo Guías y Scouts Nua Mana](https://nuamana.cl)
 
@@ -43,10 +43,10 @@
 flowchart TD
     DNS["Cloudflare DNS (*.distrito.cl)"] --> Traefik["Traefik Proxy (Dokploy VPS)"]
     Traefik -->|distrito.cl| Apex["Portal Distrital (Directorio, Comisiones, Actas Distritales)"]
-    Traefik -->|sanfrancisco.distrito.cl| GroupSF["Grupo San Francisco (Azul/Amarillo)"]
+    Traefik -->|sugrupo.distrito.cl| GroupSG["Su Grupo (Azul/Amarillo)"]
     Traefik -->|nuamana.distrito.cl| GroupNM["Grupo Nua Mana (Rojo/Amarillo)"]
     Apex --> SingleDB[("PostgreSQL Único con RLS + grupo_id")]
-    GroupSF --> SingleDB
+    GroupSG --> SingleDB
     GroupNM --> SingleDB
 ```
 
@@ -103,11 +103,11 @@ flowchart TD
 1. Inicia sesión en `https://distrito.cl/login` con el RUT y contraseña del administrador distrital.
 2. Ve a la pestaña **Grupos** (`/panel/grupos`).
 3. Haz clic en **"➕ Nuevo Grupo Scout"**:
-   - Nombre: *Grupo Guía Scout San Francisco*
-   - Subdominio: *sanfrancisco*
-4. El sistema creará el grupo en estado pendiente y generará un **Código de Activación Único** (ej: `DIST-SF-82A1`).
+   - Nombre: *Su Grupo Guía y Scout*
+   - Subdominio: *sugrupo*
+4. El sistema creará el grupo en estado pendiente y generará un **Código de Activación Único** (ej: `DIST-SG-82A1`).
 5. Copia la plantilla de mensaje con un solo clic y envíasela por WhatsApp o correo al Responsable del Grupo:
-   > *"Hola Responsable de Grupo San Francisco, ya está creada la plataforma de tu grupo en nuestro distrito. Entra a este enlace con el código DIST-SF-82A1 para configurar los colores, unidades y la cuenta de administrador de tu grupo: https://sanfrancisco.distrito.cl/setup-grupo?codigo=DIST-SF-82A1"*
+   > *"Hola Responsable de Su Grupo, ya está creada la plataforma de tu grupo en nuestro distrito. Entra a este enlace con el código DIST-SG-82A1 para configurar los colores, unidades y la cuenta de administrador de tu grupo: https://sugrupo.distrito.cl/setup-grupo?codigo=DIST-SG-82A1"*
 
 ---
 
@@ -115,7 +115,7 @@ flowchart TD
 
 ### Paso 1: Recibir el Enlace y Código de Activación
 - Como Responsable de Grupo, recibirás de tu distrito un enlace similar a:
-  `https://sanfrancisco.distrito.cl/setup-grupo?codigo=DIST-SF-82A1`
+  `https://sugrupo.distrito.cl/setup-grupo?codigo=DIST-SG-82A1`
 
 ### Paso 2: Completar el Asistente de Grupo (`/setup-grupo`)
 Abre el enlace en tu navegador. El asistente te guiará en 4 pasos visuales:

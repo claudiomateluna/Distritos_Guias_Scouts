@@ -153,7 +153,7 @@ Para probar los subdominios en tu máquina local sin necesidad de comprar domini
 2. Añade las siguientes líneas al final:
    ```text
    127.0.0.1 localhost
-   127.0.0.1 sanfrancisco.localhost
+   127.0.0.1 sugrupo.localhost
    127.0.0.1 nuamana.localhost
    ```
 3. Guarda el archivo.
@@ -164,7 +164,7 @@ Para probar los subdominios en tu máquina local sin necesidad de comprar domini
    ```
 5. Abre en tu navegador:
    - `http://localhost:3000` -> Verás el **Portal de Distrito** (Directorio de grupos, comisiones de rama, actividades distritales).
-   - `http://sanfrancisco.localhost:3000` -> Verás el **Sitio Oficial del Grupo San Francisco** con su propia identidad, colores, blog e inicio de sesión.
+   - `http://sugrupo.localhost:3000` -> Verás el **Sitio Oficial de Su Grupo** con su propia identidad, colores, blog e inicio de sesión.
    - `http://nuamana.localhost:3000` -> Verás el **Sitio Oficial del Grupo Nua Mana**.
 
 ---

@@ -22,10 +22,11 @@ export default function DistrictHomePage() {
             ⚜️ Portal Institucional Distrital
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight max-w-4xl mx-auto leading-tight font-display text-clr2 dark:text-dclr2">
-            {distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Portal Distrital de Guías y Scouts'}
+            {distrito?.nombre ? `Distrito ${distrito.nombre}` : 'Distrito de Guías y Scouts'}
           </h1>
           <p className="mt-6 text-lg max-w-2xl mx-auto text-clr3 dark:text-dclr3 font-medium">
-            {distrito?.lema ||
+            {((distrito?.configuracion as any)?.mision) ||
+              distrito?.lema ||
               'Coordinando la acción educativa, el método scout y el servicio de nuestros grupos en la comunidad.'}
           </p>
         </section>

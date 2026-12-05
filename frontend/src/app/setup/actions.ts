@@ -109,6 +109,9 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
     const cleanRut = normalizeRut(data.adminRut) || data.adminRut.trim().toUpperCase().replace(/\./g, '');
     const cleanSlug = data.slugDistrito?.trim() || data.nombreDistrito.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, '-');
 
+    const sloganVal = (data.sloganDistrital || 'Siempre Guia - Siempre Scout').trim();
+    const misionVal = (data.misionDistrital || data.lemaDistrital || 'Coordinando la acción educativa y el servicio scout de nuestros grupos.').trim();
+
     // 1. Crear Distrito en public.distritos
     const { data: distritoData, error: distritoError } = await supabase
       .from('distritos')
@@ -116,12 +119,14 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
         nombre: data.nombreDistrito.trim(),
         slug: cleanSlug,
         region: data.region?.trim() || 'Región Metropolitana',
-        lema: (data.misionDistrital || data.lemaDistrital || 'Coordinando la acción educativa y el servicio scout de nuestros grupos.').trim(),
+        lema: sloganVal,
         logo_url: '/agsch.svg',
         configuracion: {
           dominio: data.dominioRaiz?.trim() || 'distrito.cl',
           email_contacto: data.emailContacto?.trim() || data.adminEmail.trim(),
           zona: data.zona?.trim() || 'Zona Scout',
+          slogan: sloganVal,
+          mision: misionVal,
         },
       })
       .select('id')
@@ -183,9 +188,6 @@ export async function completeDistrictSetupAction(data: SetupDistrictFormData): 
     }
 
     // 4. Guardar configuración distrital en public.configuracion_sitio (grupo_id = NULL)
-    const sloganVal = (data.sloganDistrital || 'Siempre Guia - Siempre Scout').trim();
-    const misionVal = (data.misionDistrital || data.lemaDistrital || 'Coordinando la acción educativa y el servicio scout de nuestros grupos.').trim();
-
     const brandingEntries = [
       { categoria: 'branding', clave: 'nombre_grupo', valor: data.nombreDistrito.trim(), descripcion: 'Nombre del Distrito' },
       { categoria: 'branding', clave: 'nombre_corto', valor: data.nombreDistrito.trim(), descripcion: 'Nombre corto distrital' },

@@ -52,7 +52,7 @@ const Header = () => {
   const nombreDistrito = distrito?.nombre
     ? (distrito.nombre.toLowerCase().startsWith('distrito') ? distrito.nombre : `Distrito ${distrito.nombre}`)
     : (config?.branding.nombre_grupo || FALLBACK.nombre_corto);
-  const sloganDistrito = distrito?.lema || config?.branding.slogan || FALLBACK.slogan;
+  const sloganDistrito = ((distrito?.configuracion as any)?.slogan) || distrito?.lema || config?.branding.slogan || FALLBACK.slogan;
 
   const nombreGrupo = (grupo?.configuracion as any)?.nombre_corto || grupo?.nombre || 'Mi Grupo';
   const sloganGrupo = (grupo?.configuracion as any)?.slogan || 'Siempre Listos';

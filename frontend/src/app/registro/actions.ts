@@ -11,6 +11,24 @@ function getAdminClient() {
   });
 }
 
+function unwrapConfigString(val: unknown): string {
+  if (val === null || val === undefined) return '';
+  let str = typeof val === 'string' ? val.trim() : String(val).trim();
+  while (str.length >= 2 && str.startsWith('"') && str.endsWith('"')) {
+    try {
+      const parsed = JSON.parse(str);
+      if (typeof parsed === 'string') {
+        str = parsed.trim();
+      } else {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+  return str;
+}
+
 export interface ValidarClaveResult {
   valid: boolean;
   error?: string;
@@ -45,9 +63,11 @@ export async function validarClaveRegistroAction(
         .eq('id', grupoId)
         .maybeSingle();
 
-      const claveGrupo = grupo?.configuracion?.clave_registro;
-      if (claveGrupo && typeof claveGrupo === 'string') {
-        if (cleanClave === claveGrupo.trim()) {
+      const claveGrupo = unwrapConfigString(
+        grupo?.configuracion?.seguridad?.clave_registro ?? grupo?.configuracion?.clave_registro
+      );
+      if (grupo && claveGrupo) {
+        if (cleanClave === claveGrupo) {
           return { valid: true, matchedGrupoId: grupo.id, matchedGrupoNombre: grupo.nombre };
         }
       }
@@ -62,8 +82,10 @@ export async function validarClaveRegistroAction(
 
     if (todosLosGrupos && todosLosGrupos.length > 0) {
       for (const g of todosLosGrupos) {
-        const claveG = g.configuracion?.clave_registro;
-        if (claveG && typeof claveG === 'string' && cleanClave === claveG.trim()) {
+        const claveG = unwrapConfigString(
+          g.configuracion?.seguridad?.clave_registro ?? g.configuracion?.clave_registro
+        );
+        if (claveG && cleanClave === claveG) {
           return { valid: true, matchedGrupoId: g.id, matchedGrupoNombre: g.nombre };
         }
       }
@@ -77,8 +99,9 @@ export async function validarClaveRegistroAction(
       .eq('clave', 'clave_registro')
       .maybeSingle();
 
-    if (configEntry?.valor && typeof configEntry.valor === 'string') {
-      if (cleanClave === configEntry.valor.trim()) {
+    const storedClave = unwrapConfigString(configEntry?.valor);
+    if (storedClave) {
+      if (cleanClave === storedClave) {
         return { valid: true };
       }
     }

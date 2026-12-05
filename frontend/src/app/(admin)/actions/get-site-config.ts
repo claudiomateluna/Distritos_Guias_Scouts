@@ -49,6 +49,10 @@ export async function getSiteConfig(grupoId?: string | null): Promise<SiteConfig
         direccion: grp.direccion_local || baseConfig.contact.direccion,
         ...(grpConfig.contact || {}),
       },
+      seguridad: {
+        ...baseConfig.seguridad,
+        clave_registro: grpConfig.seguridad?.clave_registro || grpConfig.clave_registro || baseConfig.seguridad.clave_registro,
+      },
       ...(grpConfig.theme_colors ? { theme_colors: { ...baseConfig.theme_colors, ...grpConfig.theme_colors } } : {}),
       ...(grpConfig.header_colors ? { header_colors: { ...baseConfig.header_colors, ...grpConfig.header_colors } } : {}),
       ...(grpConfig.secondary_header_colors ? { secondary_header_colors: { ...baseConfig.secondary_header_colors, ...grpConfig.secondary_header_colors } } : {}),

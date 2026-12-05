@@ -152,6 +152,12 @@ export async function saveSiteConfig(
         updates.horarios_funcionamiento = validatedData.horarios.trim();
       }
     }
+    if (category === 'seguridad') {
+      if (typeof validatedData.clave_registro === 'string' && validatedData.clave_registro.trim()) {
+        updatedConfig.clave_registro = validatedData.clave_registro.trim();
+        updatedCategoryConfig.clave_registro = validatedData.clave_registro.trim();
+      }
+    }
 
     const { error: updateErr } = await supabase
       .from('grupos')

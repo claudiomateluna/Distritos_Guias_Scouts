@@ -110,7 +110,7 @@ function SetupGrupoContent() {
         setErrorMsg('Ingresa los días y horarios de funcionamiento del grupo.');
         return;
       }
-      if (!formData.comuna.trim()) {
+      if (!formData.comuna?.trim()) {
         setErrorMsg('Selecciona la comuna de la sede o local.');
         return;
       }

@@ -12,7 +12,15 @@ import { calcularPresupuestoGlobal } from '@/utils/campamento-presupuesto-global
 import { db } from '@/lib/db'
 import { supabase } from '@/lib/supabase'
 import { useDashboardContext } from '@/contexts/DashboardContext'
+import { useTenant } from '@/contexts/TenantContext'
 import { Rol, hasRole, isAdmin, isDirectivaPadres, isDirectivo } from '@/lib/roles'
+import {
+  fetchAndSyncCampamentos,
+  fetchAndSyncMenu,
+  upsertCampamentoCloud,
+  upsertMenuCloud,
+  deleteCampamentoCloud
+} from '@/services/campamentosSyncService'
 
 export interface JefaturaResponsable {
   id: string
@@ -73,6 +81,8 @@ const CampamentosContext = createContext<CampamentosContextValue | null>(null)
 export function CampamentosProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const { perfil, directivo } = useDashboardContext()
+  const { grupo, loading: loadingTenant } = useTenant()
+  const tenantGrupoId = grupo?.id ?? null
   const esAdmin = !!perfil && isAdmin(perfil)
   const esDirectivo = directivo || (!!perfil && isDirectivo(perfil))
   const esApoderado = !!perfil && !esDirectivo && (isDirectivaPadres(perfil) || hasRole(perfil, Rol.Apoderado))
@@ -88,23 +98,34 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
   const [jefaturasDisponibles, setJefaturasDisponibles] = useState<JefaturaResponsable[]>([])
   const jefaturasCargadasRef = useRef(false)
 
-  // Cargar campamentos desde Dexie Offline
+  // Cargar campamentos desde Supabase + caché Dexie (con rescate automático de locales)
   useEffect(() => {
+    if (loadingTenant) return
     let cancelado = false
     async function initCampamentos() {
       try {
-        const guardados = await db.campamento_preparaciones.toArray()
+        const { campamentos: sincronizados, rescuedCount } = await fetchAndSyncCampamentos(currentUserId, tenantGrupoId)
         if (!cancelado) {
-          if (guardados && guardados.length > 0) {
-            setCampamentos(guardados)
-            setSelectedCampId(guardados[0].id)
+          if (sincronizados && sincronizados.length > 0) {
+            setCampamentos(sincronizados)
+            setSelectedCampId(prev =>
+              prev && sincronizados.some(c => c.id === prev) ? prev : sincronizados[0].id
+            )
+            if (rescuedCount > 0) {
+              setGuardadoStatus(
+                rescuedCount === 1
+                  ? 'Campamento local sincronizado en la nube ✓'
+                  : `${rescuedCount} campamentos locales sincronizados en la nube ✓`
+              )
+              setTimeout(() => setGuardadoStatus(null), 4000)
+            }
           } else {
             setCampamentos([])
             setSelectedCampId('')
           }
         }
       } catch (err) {
-        console.warn('Error inicializando campamentos en Dexie:', err)
+        console.warn('Error inicializando campamentos:', err)
         if (!cancelado) {
           setCampamentos([])
           setSelectedCampId('')
@@ -118,7 +139,7 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
     return () => {
       cancelado = true
     }
-  }, [])
+  }, [currentUserId, tenantGrupoId, loadingTenant])
 
   // Cargar Dirigentes y Guiadoras SOLO cuando se abre el modal de Nuevo Campamento
   const cargarJefaturasSiNecesario = useCallback(async (): Promise<JefaturaResponsable[]> => {
@@ -191,20 +212,7 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
         return
       }
       try {
-        let menuGuardado = campamentoActivo.menu_id
-          ? await db.campamento_menus.get(campamentoActivo.menu_id)
-          : undefined
-
-        if (!menuGuardado) {
-          menuGuardado = await db.campamento_menus
-            .where('actividad_id')
-            .equals(campamentoActivo.id)
-            .first()
-        }
-
-        if (!menuGuardado) {
-          menuGuardado = await db.campamento_menus.get(`menu-${campamentoActivo.id}`)
-        }
+        const menuGuardado = await fetchAndSyncMenu(campamentoActivo.id, campamentoActivo.menu_id, tenantGrupoId)
 
         if (menuGuardado) {
           // Si ya tiene un costo calculado y guardado, usarlo inmediatamente sin cargar los presets pesados
@@ -247,10 +255,16 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
             menuGuardado.costo_total_estimado !== calculo.costoTotal ||
             menuGuardado.costo_por_persona !== calculo.costoPorPersona
           ) {
+            const menuActualizado = {
+              ...menuGuardado,
+              costo_total_estimado: calculo.costoTotal,
+              costo_por_persona: calculo.costoPorPersona
+            }
             await db.campamento_menus.update(menuGuardado.id, {
               costo_total_estimado: calculo.costoTotal,
               costo_por_persona: calculo.costoPorPersona
             })
+            await upsertMenuCloud(menuActualizado, tenantGrupoId)
           }
         } else {
           if (!cancelado) setCostoAlimentacion(0)
@@ -279,12 +293,13 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
       }
       setCampamentos(prev => prev.map(c => (c.id === listo.id ? listo : c)))
       await db.campamento_preparaciones.put(listo)
-      setGuardadoStatus('Guardado offline ✓')
+      const synced = await upsertCampamentoCloud(listo, currentUserId, tenantGrupoId)
+      setGuardadoStatus(synced ? 'Guardado en la nube ✓' : 'Guardado offline ✓')
       setTimeout(() => setGuardadoStatus(null), 2500)
     } catch (err) {
-      console.error('Error guardando campamento en Dexie:', err)
+      console.error('Error guardando campamento:', err)
     }
-  }, [])
+  }, [currentUserId, tenantGrupoId])
 
   const handleUpdateCampamento = useCallback((cambios: Partial<CampamentoPreparacion>) => {
     if (!campamentoActivo) return
@@ -391,6 +406,10 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
 
     await db.campamento_menus.put(menuLimpio)
     await db.campamento_preparaciones.put(nuevo)
+    await Promise.all([
+      upsertCampamentoCloud(nuevo, currentUserId, tenantGrupoId),
+      upsertMenuCloud(menuLimpio, tenantGrupoId)
+    ])
 
     setCampamentos(prev => [nuevo, ...prev])
     setSelectedCampId(nuevo.id)
@@ -423,6 +442,7 @@ export function CampamentosProvider({ children }: { children: React.ReactNode })
         await db.campamento_menus.delete(campAEliminar.menu_id)
       }
       await db.campamento_menus.delete(`menu-${campId}`)
+      await deleteCampamentoCloud(campId, campAEliminar.menu_id, tenantGrupoId)
 
       const filtrados = campamentos.filter(c => c.id !== campId)
       setCampamentos(filtrados)

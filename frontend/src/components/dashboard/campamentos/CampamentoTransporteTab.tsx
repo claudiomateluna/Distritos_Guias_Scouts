@@ -16,6 +16,7 @@ import {
   guardarArchivoCampamento,
   obtenerDataUrlArchivo
 } from '@/utils/campamento-archivos'
+import { useTenant } from '@/contexts/TenantContext'
 
 interface Props {
   cotizaciones: CotizacionBusItem[]
@@ -55,6 +56,8 @@ export const CampamentoTransporteTab: React.FC<Props> = ({
   currentUserId,
   currentUserNombre
 }) => {
+  const { grupo } = useTenant()
+  const tenantGrupoId = grupo?.id ?? null
   const puedeCrearCotizacion = !readOnly || puedeAportarCotizaciones
   const puedeGestionarCotizacion = (cot: CotizacionBusItem) =>
     !readOnly || (puedeAportarCotizaciones && !!currentUserId && cot.creado_por_id === currentUserId)
@@ -134,7 +137,7 @@ export const CampamentoTransporteTab: React.FC<Props> = ({
         tipo_mime: mime,
         tamano_bytes: file.size,
         data_url: dataUrl
-      })
+      }, tenantGrupoId)
       nuevosAdjuntos.push({
         id: adjuntoId,
         nombre: file.name,

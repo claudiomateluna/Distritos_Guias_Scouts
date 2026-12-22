@@ -3,6 +3,13 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import type { CotizacionLugarItem, FotoCotizacionLugar } from '@/types/campamento-preparacion'
 import { db } from '@/lib/db'
+import { useTenant } from '@/contexts/TenantContext'
+import {
+  fetchAndSyncLugaresHistorico,
+  fetchAndSyncCampamentos,
+  upsertLugarHistoricoCloud,
+  deleteLugaresHistoricoCloud
+} from '@/services/campamentosSyncService'
 import { formatearFechaDDMMYYYY } from '@/utils/campamento-presupuesto-global'
 import {
   guardarArchivoCampamento,
@@ -63,6 +70,8 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
   currentUserId,
   currentUserNombre
 }) => {
+  const { grupo } = useTenant()
+  const tenantGrupoId = grupo?.id ?? null
   const puedeCrearCotizacion = !readOnly || puedeAportarCotizaciones
   const puedeGestionarCotizacion = (lugar: CotizacionLugarItem) =>
     !readOnly || (puedeAportarCotizaciones && !!currentUserId && lugar.creado_por_id === currentUserId)
@@ -80,9 +89,9 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
     let cancelado = false
     async function cargarHistorico() {
       try {
-        const [guardados, campamentos] = await Promise.all([
-          db.campamento_lugares_historico.toArray(),
-          db.campamento_preparaciones.toArray()
+        const [guardados, { campamentos }] = await Promise.all([
+          fetchAndSyncLugaresHistorico(tenantGrupoId),
+          fetchAndSyncCampamentos(undefined, tenantGrupoId)
         ])
         const todos: CotizacionLugarItem[] = [...guardados]
         campamentos.forEach(c => {
@@ -239,7 +248,7 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
         tipo_mime: mime,
         tamano_bytes: file.size,
         data_url: dataUrl
-      })
+      }, tenantGrupoId)
       nuevasCache[fotoId] = dataUrl
       nuevasFotos.push({
         id: fotoId,
@@ -331,6 +340,7 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
         .map(h => h.id)
       if (idsABorrar.length > 0) {
         await db.campamento_lugares_historico.bulkDelete(idsABorrar)
+        await deleteLugaresHistoricoCloud(idsABorrar)
       }
 
       // Quitar también del estado local del histórico
@@ -395,11 +405,12 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
             monto_total_calculado_clp: montoTotal
           }
 
-    // Persistir también en el catálogo histórico global de lugares
+    // Persistir también en el catálogo histórico global de lugares (Dexie + Supabase)
     const registroHistorico = { ...lugarListo, adjudicada: false }
     db.campamento_lugares_historico
       .put(registroHistorico)
       .catch(err => console.warn('Error guardando lugar en histórico:', err))
+    upsertLugarHistoricoCloud(registroHistorico, tenantGrupoId).catch(() => {})
 
     if (editandoDesdeHistorico) {
       setLugaresHistoricos(prev => {
@@ -449,9 +460,11 @@ export const CampamentoEstadiaTab: React.FC<Props> = ({
     if (!objetivo || !puedeGestionarCotizacion(objetivo)) return
     if (confirm('¿Quitar esta cotización del campamento actual? (El lugar permanecerá en el histórico inferior)')) {
       // Asegurar que permanezca en el histórico antes de quitarlo del campamento actual
+      const registroHist = { ...objetivo, adjudicada: false }
       db.campamento_lugares_historico
-        .put({ ...objetivo, adjudicada: false })
+        .put(registroHist)
         .catch(err => console.warn('Error respaldando lugar en histórico:', err))
+      upsertLugarHistoricoCloud(registroHist, tenantGrupoId).catch(() => {})
       const nuevas = cotizaciones.filter(l => l.id !== id)
       const nuevoAdjudicadoId = lugarAdjudicadoId === id ? undefined : lugarAdjudicadoId
       onUpdateCotizaciones(nuevas, nuevoAdjudicadoId)
